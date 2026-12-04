@@ -1,3 +1,5 @@
+import NspFormalization.CombineInjections
+import NspFormalization.OppositeTests
 import NspFormalization.RelativeCompactness
 import NspFormalization.RelativeOperations
 import NspFormalization.BinaryExtraction

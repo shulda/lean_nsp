@@ -36,3 +36,10 @@ import NspFormalization
 #print axioms NspFormalization.RelativeOperations.Chart.readout
 #print axioms NspFormalization.RelativeOperations.Chart.relative_choiceCompact
 #print axioms NspFormalization.RelativeOperations.Chart.relative_canonical_replacement
+#print axioms NspFormalization.BinaryExtraction.Context.implies_trans
+#print axioms NspFormalization.BinaryExtraction.Context.opposite_choices
+#print axioms NspFormalization.BinaryExtraction.opposite_separation
+#print axioms NspFormalization.BinaryExtraction.injective_of_lines
+#print axioms NspFormalization.BinaryExtraction.jointly_injective
+#print axioms NspFormalization.BinaryExtraction.finite_common_injection
+#print axioms NspFormalization.RelativeOperations.Chart.relative_common_injection
