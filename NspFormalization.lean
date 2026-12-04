@@ -64,3 +64,5 @@ import NspFormalization.MixedTriangles
 import NspFormalization.CutCompletion
 import NspFormalization.ExteriorProfiles
 import NspFormalization.AlternatingWalks
+
+import NspFormalization.CutRigidity
