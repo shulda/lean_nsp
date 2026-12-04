@@ -56,3 +56,8 @@ import NspFormalization
 #print axioms NspFormalization.RecurrentSeparation.canonical_separation
 #print axioms NspFormalization.RecurrentSeparation.canonical_injection_of_class
 #print axioms NspFormalization.RecurrentSeparation.relative_primitive_injection
+#print axioms NspFormalization.RelativeOperations.independent_iff
+#print axioms NspFormalization.RelativeOperations.Chart.unpinned_global_witness
+#print axioms NspFormalization.RelativeOperations.Chart.unpinned_choiceCompact
+#print axioms NspFormalization.RelativeOperations.Chart.unpinned_common_injection
+#print axioms NspFormalization.RecurrentSeparation.relative_primitive_injection_unpinned
