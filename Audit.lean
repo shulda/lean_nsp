@@ -20,3 +20,11 @@ import NspFormalization
 #print axioms NspFormalization.PPDefinition.compiled_enumeration
 #print axioms NspFormalization.BooleanHardness.compile_correct
 #print axioms NspFormalization.BooleanHardness.compile_length
+#print axioms NspFormalization.BinaryExtraction.Context.closed_finite
+#print axioms NspFormalization.BinaryExtraction.Context.extraction
+#print axioms NspFormalization.BinaryExtraction.Context.propagate_first
+#print axioms NspFormalization.BinaryExtraction.Context.propagate_second
+#print axioms NspFormalization.BinaryExtraction.Context.canonical_replacement
+#print axioms NspFormalization.BinaryExtraction.pinned_compact
+#print axioms NspFormalization.BinaryExtraction.full_edge_transitive
+#print axioms NspFormalization.BinaryExtraction.full_canonical_replacement
