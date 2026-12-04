@@ -46,3 +46,4 @@ import NspFormalization.ChildPartition
 import NspFormalization.ChildQueries
 import NspFormalization.ChildAnnotations
 import NspFormalization.EncodedChildSolver
+import NspFormalization.ParentChildBridge
