@@ -39,3 +39,6 @@ import NspFormalization.WeakRowOracle
 import NspFormalization.ChildContraction
 import NspFormalization.ChildScan
 import NspFormalization.ChildOrder
+import NspFormalization.StrictAssembly
+import NspFormalization.ChildRound
+import NspFormalization.ChildRestart
