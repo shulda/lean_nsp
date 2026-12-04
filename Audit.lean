@@ -2,3 +2,7 @@ import NspFormalization
 #print axioms NspFormalization.PairTerms.common_wnu
 #print axioms NspFormalization.PairTerms.conservative_iff_unary
 #print axioms NspFormalization.PairTerms.combine_pairs
+#print axioms NspFormalization.network_certificate
+#print axioms NspFormalization.realize_over_frame
+#print axioms NspFormalization.InverseSystem.exists_branch
+#print axioms NspFormalization.Compactness.finite_test_compactness
