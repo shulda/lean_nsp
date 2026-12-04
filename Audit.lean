@@ -405,3 +405,12 @@ import NspFormalization
 #print axioms NspFormalization.IncomparableCuts.common_anchor
 #print axioms NspFormalization.IncomparableCuts.incomparable_obstruction
 #print axioms NspFormalization.IncomparableCuts.comparable
+#print axioms NspFormalization.CutChain.comparable
+#print axioms NspFormalization.CutChain.strict_witness
+#print axioms NspFormalization.CutChain.finite_cover
+#print axioms NspFormalization.CutChain.finite_section
+#print axioms NspFormalization.CutChain.matching_refines
+#print axioms NspFormalization.CutChain.matching_unique
+#print axioms NspFormalization.CutChain.matching_least
+#print axioms NspFormalization.CutChain.finite_cuts
+#print axioms NspFormalization.CutChain.cut_structure
