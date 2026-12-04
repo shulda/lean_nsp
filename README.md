@@ -1,0 +1,89 @@
+# lean_nsp
+
+Infrastructure for the forthcoming formalization of the NSP results.
+
+## Local offline Lean experiment (2026-12-04)
+
+**Verified:** the GitHub connector can transfer workflow artifacts into the Chat
+Linux x86-64 execution container. Lean 4.34.1 and a narrow matching Mathlib
+overlay both run locally, without direct Internet access or a CI run for each
+proof edit.
+
+### Reusable artifacts
+
+The toolchain is pinned to Lean 4.34.1 (commit
+`5045d0056413266e57c625dcd7c365b10e377c52`); Mathlib is pinned to
+`d13f23b723b8a846827a245b89c10fc7d3f11612` (v4.34.1).
+
+| Artifact | GitHub artifact ID | Bytes | Expires (UTC date) |
+| --- | ---: | ---: | --- |
+| lean-core-part-00 | 15828110655 | 314573420 | 2027-01-03 |
+| lean-core-part-01 | 15827915899 | 259116834 | 2027-01-03 |
+| mathlib-overlay-linux-x86_64 | 15826308613 | 127738377 | 2026-12-18 |
+
+Source run: https://github.com/shulda/lean_nsp/actions/runs/47307683096
+Split run: https://github.com/shulda/lean_nsp/actions/runs/47307938437
+
+Do NOT download the unsplit `lean-core-linux-x86_64` artifact using the
+connector: its size (573689370 bytes) exceeds the observed per-artifact
+limit of 536870912 bytes. The two parts and the overlay can be downloaded
+individually using the connector's documented workflow artifact download
+operation. The resulting ZIP files are mounted into the local execution
+container. No credentials or proxy workarounds are needed.
+
+### Restore in a new container
+
+First check whether the current installation at
+`/mnt/data/lean-nsp-offline/lean/bin/lean` still exists. If not, download the
+three ZIP artifacts listed above, using the repository name
+`shulda/lean_nsp` and artifact IDs. Use their artifact names followed by
+`.zip` as filenames. Copy the checked-in restoration script into the
+container, then run:
+
+```bash
+bash restore-offline.sh /mnt/data/lean-nsp-offline \
+  /mnt/data/lean-core-part-00.zip \
+  /mnt/data/lean-core-part-01.zip \
+  /mnt/data/mathlib-overlay-linux-x86_64.zip
+export PATH="/mnt/data/lean-nsp-offline/lean/bin:$PATH"
+lean --version
+lake --version
+```
+
+The destination must initially be empty. All component and reassembled
+archive checksums are verified before extraction. On the first test, a
+single 45-second execution timeout interrupted the final smoke check
+after the restoration had completed; rerunning the two smoke scripts
+in the restored directory independently succeeded. If needed, separate
+restoration and smoke tests into shorter calls (or use an execution
+session).
+
+### Evidence and limitations
+
+- The original workflow verified the upstream toolchain checksum and
+  ran core and Mathlib elaboration tests in an isolated network namespace.
+- The Chat container independently verified the archives and ran both
+  smoke suites (6.2 s and 4.9 s on the first run). Core tests include
+  an imported locally built module and a deliberately invalid theorem.
+- A dependency-free local Lake project importing the precompiled
+  Mathlib overlay via sysroot symlinks built in 3.1 s, with a no-op rebuild
+  in 0.17 s and an edited leaf rebuild in 1.56 s.
+- The local installation occupies about 2.4 GiB for Lean and 546 MiB for
+  the Mathlib overlay. Stripping the native compiler and unused files did
+  not shrink the compressed core archive much compared with the
+  official release. The important improvement is the supported artifact
+  transfer and local iterative checking.
+- Mathlib is not complete. This pilot fetched
+  `Mathlib.Data.Finset.Basic`, `Mathlib.Data.Fintype.Basic`, and
+  `Mathlib.Data.Set.Finite.Basic`, plus transitive dependencies.
+  Add other actual import roots using the matching cache as needed.
+- The sysroot overlay is a local-only convenience, not a substitute
+  for a correctly pinned Mathlib dependency and independent CI in
+  the actual formalization repository. A complete Mathlib Lake project
+  or native C compilation is not tested by this experiment.
+- Artifact retention is finite; the current local container's lifetime
+  across chats is not guaranteed. Before expiry or when adding dependencies,
+  regenerate using the workflow. Future runs should split the core
+  before uploading, rather than doing the separate split run.
+
+The experiment does not yet contain any formalized NSP theorem.
