@@ -1,0 +1,60 @@
+name: Split existing offline core bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Run ID with lean-core-linux-x86_64 artifact'
+        required: true
+        default: '47307683096'
+        type: string
+  push:
+    paths:
+      - '.github/workflows/split-bundle.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  split:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-core-linux-x86_64
+          path: original
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || '47307683096' }}
+      - name: Verify and split
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd original
+          sha256sum -c lean-core.sha256
+          split -b 300M -d -a 2 lean-core.tar.zst core.part-
+          sha256sum core.part-* > parts.sha256
+          ls -lh core.part-*
+          test -f core.part-00
+          test -f core.part-01
+          test ! -f core.part-02
+          cat core.part-00 core.part-01 | sha256sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-core-part-00
+          path: |
+            original/core.part-00
+            original/parts.sha256
+            original/lean-core.sha256
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-core-part-01
+          path: |
+            original/core.part-01
+            original/parts.sha256
+            original/lean-core.sha256
+          compression-level: 0
+          retention-days: 30
