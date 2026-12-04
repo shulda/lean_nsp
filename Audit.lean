@@ -11,3 +11,8 @@ import NspFormalization
 #print axioms NspFormalization.descends_of_list_kernel
 #print axioms NspFormalization.finite_power_definition
 #print axioms NspFormalization.pp_of_finite_power
+#print axioms NspFormalization.BooleanCode.nae_pp
+#print axioms NspFormalization.BooleanCode.nae_instance_iff
+#print axioms NspFormalization.PPDefinition.compile_correct
+#print axioms NspFormalization.PPDefinition.compile_length
+#print axioms NspFormalization.BooleanCode.nae_compiled_iff
