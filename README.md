@@ -86,4 +86,36 @@ session).
   regenerate using the workflow. Future runs should split the core
   before uploading, rather than doing the separate split run.
 
-The experiment does not yet contain any formalized NSP theorem.
+## Local project builds
+
+The pilot Lean library is `NspFormalization`. Its ordinary `lakefile.toml`
+and `lake-manifest.json` pin Mathlib; the offline workspace configuration
+intentionally has no package downloads. Do not commit the scratch workspace's
+manifest or build artifacts in place of the ordinary project files.
+
+A source snapshot artifact from a Lean CI run contains `source.zip`,
+`source.sha256` and `source.commit`. Download the artifact with the GitHub
+connector, verify the SHA-256 and commit, and extract to a fresh directory.
+The archive is the public repository only. A source snapshot can be reused
+by multiple workers; check for newer changes before basing work on it.
+
+```bash
+bash tools/init-local-workspace.sh /path/to/source /path/to/worker /mnt/data/lean-nsp-offline
+/path/to/worker/lake-local --wfail build
+/path/to/worker/lake-local env lean Audit.lean
+```
+
+The initializer refuses to overwrite a nonempty workspace. Each worker
+gets its own source and `.lake` directory; the toolchain and Mathlib overlay
+are shared read-only-in-use. The scratch workspace is for iteration, not a
+replacement for an exact-head CI build with the ordinary manifest.
+
+The source transfer, two concurrent local clean builds, deliberate invalid
+proof rejection in one worker without affecting the other, and workspace
+initializer all passed on 2026-12-04. The first pilot Lean module and
+its named audit are checked in. Actual cross-chat concurrency and new-chat
+container persistence remain untested.
+
+Only Lean, technical configuration, tests and coordination infrastructure
+belong in this public repository; no private manuscript, proof notes,
+or human mathematical source mapping should be copied here.
