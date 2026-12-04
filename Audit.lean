@@ -379,3 +379,15 @@ import NspFormalization
 #print axioms NspFormalization.LargeSections.obstruction_of_three_classes
 #print axioms NspFormalization.LargeSections.obstruction_of_three_points
 #print axioms NspFormalization.LargeSections.obstruction_reduction
+#print axioms NspFormalization.ParityNetworks.State.merge_represents
+#print axioms NspFormalization.ParityNetworks.State.step_correct
+#print axioms NspFormalization.ParityNetworks.State.run_correct
+#print axioms NspFormalization.ParityNetworks.State.run_bound
+#print axioms NspFormalization.ParityNetworks.solve_correct
+#print axioms NspFormalization.ParityNetworks.SmallSort.exists_smallSort
+#print axioms NspFormalization.ParityNetworks.palette_mode
+#print axioms NspFormalization.ParityNetworks.solveLists_correct
+#print axioms NspFormalization.ParityNetworks.compile_length
+#print axioms NspFormalization.ParityNetworks.atom_wnu
+#print axioms NspFormalization.ParityNetworks.atom_conservative
+#print axioms NspFormalization.ParityNetworks.atom_triangles
