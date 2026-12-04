@@ -61,3 +61,17 @@ import NspFormalization
 #print axioms NspFormalization.RelativeOperations.Chart.unpinned_choiceCompact
 #print axioms NspFormalization.RelativeOperations.Chart.unpinned_common_injection
 #print axioms NspFormalization.RecurrentSeparation.relative_primitive_injection_unpinned
+#print axioms NspFormalization.CutGeometry.class_primitive
+#print axioms NspFormalization.CutGeometry.class_no_finite
+#print axioms NspFormalization.CutGeometry.class_strong
+#print axioms NspFormalization.CutGeometry.exists_minimalCut
+#print axioms NspFormalization.CutGeometry.minimal_least
+#print axioms NspFormalization.CoordinateCharts.Coordinate.induced_eq
+#print axioms NspFormalization.CoordinateCharts.Coordinate.class_edge_transitive
+#print axioms NspFormalization.CoordinateCharts.Coordinate.essential_or_nae
+#print axioms NspFormalization.CoordinateCharts.Coordinate.injection_or_nae
+#print axioms NspFormalization.CoordinateCharts.Coordinate.infinite_class_of_noFiniteSections
+#print axioms NspFormalization.CoordinateCharts.Coordinate.recurrent_injection_or_obstruction
+#print axioms NspFormalization.CoordinateCharts.Coordinate.injection_survives_uniform
+#print axioms NspFormalization.CoordinateCharts.Coordinate.induced_jointly_injective
+#print axioms NspFormalization.CoordinateCharts.Family.recurrent_common_or_obstruction
