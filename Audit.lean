@@ -200,3 +200,14 @@ import NspFormalization
 #print axioms NspFormalization.AlternatingWalks.orbit_step
 #print axioms NspFormalization.AlternatingWalks.positive_return
 #print axioms NspFormalization.AlternatingWalks.positive_both_directions
+#print axioms NspFormalization.CutRigidity.finitePairs_of_colours
+#print axioms NspFormalization.CutRigidity.bounded_diameter
+#print axioms NspFormalization.CutRigidity.connected_of_primitive
+#print axioms NspFormalization.CutRigidity.monotone_or_antitone
+#print axioms NspFormalization.CutRigidity.interval_walk_bound
+#print axioms NspFormalization.CutRigidity.no_displacement
+#print axioms NspFormalization.CutRigidity.rigid_dense
+#print axioms NspFormalization.CutRigidity.rigid_cut
+#print axioms NspFormalization.CutRigidity.injective_cut_of_primitive
+#print axioms NspFormalization.CutRigidity.dense_cut_of_primitive
+#print axioms NspFormalization.CutRigidity.rigid_primitive_cut
