@@ -19,10 +19,11 @@ The toolchain is pinned to Lean 4.34.1 (commit
 | --- | ---: | ---: | --- |
 | lean-core-part-00 | 15828110655 | 314573420 | 2027-01-03 |
 | lean-core-part-01 | 15827915899 | 259116834 | 2027-01-03 |
-| mathlib-overlay-linux-x86_64 | 15826308613 | 127738377 | 2026-12-18 |
+| mathlib-foundations-linux-x86_64 | 15831625574 | 147202805 | 2027-01-03 |
 
 Source run: https://github.com/shulda/lean_nsp/actions/runs/47307683096
 Split run: https://github.com/shulda/lean_nsp/actions/runs/47307938437
+Foundation overlay run: https://github.com/shulda/lean_nsp/actions/runs/47316152763
 
 Do NOT download the unsplit `lean-core-linux-x86_64` artifact using the
 connector: its size (573689370 bytes) exceeds the observed per-artifact
@@ -44,7 +45,7 @@ container, then run:
 bash restore-offline.sh /mnt/data/lean-nsp-offline \
   /mnt/data/lean-core-part-00.zip \
   /mnt/data/lean-core-part-01.zip \
-  /mnt/data/mathlib-overlay-linux-x86_64.zip
+  /mnt/data/mathlib-foundations-linux-x86_64.zip
 export PATH="/mnt/data/lean-nsp-offline/lean/bin:$PATH"
 lean --version
 lake --version
@@ -73,10 +74,14 @@ session).
   not shrink the compressed core archive much compared with the
   official release. The important improvement is the supported artifact
   transfer and local iterative checking.
-- Mathlib is not complete. This pilot fetched
-  `Mathlib.Data.Finset.Basic`, `Mathlib.Data.Fintype.Basic`, and
-  `Mathlib.Data.Set.Finite.Basic`, plus transitive dependencies.
-  Add other actual import roots using the matching cache as needed.
+- Mathlib is not complete. The initial pilot fetched three roots. The
+  expanded foundation artifact additionally includes `Mathlib.Data.Fintype.Pi`,
+  `Mathlib.Data.Fintype.Sigma`, `Mathlib.Data.Fintype.Prod` and
+  `Mathlib.Basic.Countable.Basic`, plus their transitive dependencies.
+  All 5734 overlapping files were byte-identical; 954 files were added.
+  The new artifact replaces (not supplements) the old Mathlib ZIP for a
+  fresh restoration. Add other actual import roots using the matching cache
+  as needed.
 - The sysroot overlay is a local-only convenience, not a substitute
   for a correctly pinned Mathlib dependency and independent CI in
   the actual formalization repository. A complete Mathlib Lake project
@@ -119,3 +124,8 @@ container persistence remain untested.
 Only Lean, technical configuration, tests and coordination infrastructure
 belong in this public repository; no private manuscript, proof notes,
 or human mathematical source mapping should be copied here.
+
+On 2026-12-04 the expanded bundle was restored into a fresh directory using
+`tools/restore-offline.sh` and successfully built the eight-module library
+from scratch in 10.37 seconds, then passed all named theorem audits.
+The ordinary manifest remains the independent CI authority.
