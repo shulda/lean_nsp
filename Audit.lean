@@ -316,3 +316,23 @@ import NspFormalization
 #print axioms NspFormalization.FiniteRamsey.exists_finite_bound
 #print axioms NspFormalization.FiniteRamsey.Bound.restricted
 #print axioms NspFormalization.FiniteRamsey.exists_position_bound
+
+#print axioms NspFormalization.LargeSections.GraphReduction.triangle_iff
+#print axioms NspFormalization.LargeSections.GraphReduction.vertices_cover
+#print axioms NspFormalization.LargeSections.GraphReduction.vertices_length
+#print axioms NspFormalization.LargeSections.GraphReduction.edges_bound
+#print axioms NspFormalization.LargeSections.GraphReduction.valid_iff_edges
+#print axioms NspFormalization.LargeSections.GraphReduction.nae_graph_iff
+#print axioms NspFormalization.LargeSections.Section.network_correct
+#print axioms NspFormalization.LargeSections.Section.network_counts
+#print axioms NspFormalization.LargeSections.Section.nae_reduction
+#print axioms NspFormalization.LargeSections.Section.sat_reduction
+#print axioms NspFormalization.LargeSections.cutDomainList_iff
+#print axioms NspFormalization.LargeSections.cutDiffList_iff
+#print axioms NspFormalization.LargeSections.ofCuts
+#print axioms NspFormalization.LargeSections.ofFiniteDomain
+#print axioms NspFormalization.LargeSections.obstruction_of_finite_cut
+#print axioms NspFormalization.LargeSections.obstruction_of_finite_domain
+#print axioms NspFormalization.LargeSections.obstruction_of_three_classes
+#print axioms NspFormalization.LargeSections.obstruction_of_three_points
+#print axioms NspFormalization.LargeSections.obstruction_reduction
