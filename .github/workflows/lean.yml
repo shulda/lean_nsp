@@ -1,0 +1,85 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git archive --format=zip -o source.zip HEAD
+          sha256sum source.zip > source.sha256
+          git rev-parse HEAD > source.commit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-source-snapshot
+          path: |
+            source.zip
+            source.sha256
+            source.commit
+          retention-days: 30
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Materialize pinned dependencies
+        run: |
+          lake env true
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+      - name: Fetch targeted Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t roots < <(grep -hE '^import Mathlib\.' NspFormalization.lean NspFormalization/*.lean | awk '{for (i=2;i<=NF;i++) print $i}' | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Build
+        run: lake --wfail --rehash build
+      - name: Audit
+        run: lake env lean Audit.lean
+      - name: Transitive axiom audit
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          axiom-audit: true
+          axiom-audit-root: NspFormalization
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-lake-manifest
+          path: lake-manifest.json
+          retention-days: 30
