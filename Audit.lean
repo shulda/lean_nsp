@@ -168,3 +168,12 @@ import NspFormalization
 #print axioms NspFormalization.OrderPlacement.LocalOrder.place_in_gaps
 #print axioms NspFormalization.OrderPlacement.LocalOrder.places_unframed
 #print axioms NspFormalization.OrderPlacement.LocalOrder.mixed_triangles_of_reference
+#print axioms NspFormalization.ExteriorProfiles.entry_finite
+#print axioms NspFormalization.ExteriorProfiles.Rule.profile_swap_iff
+#print axioms NspFormalization.ExteriorProfiles.Rule.includes_converse
+#print axioms NspFormalization.ExteriorProfiles.Rule.profile_iff_witness
+#print axioms NspFormalization.ExteriorProfiles.Rule.triangle_of_inclusion
+#print axioms NspFormalization.ExteriorProfiles.Rule.collect
+#print axioms NspFormalization.ExteriorProfiles.Rule.collect_over
+#print axioms NspFormalization.ExteriorProfiles.Rule.inclusion_of_preserved_spokes
+#print axioms NspFormalization.ExteriorProfiles.Rule.mixed_triangles_of_inclusion

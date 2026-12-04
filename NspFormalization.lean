@@ -60,3 +60,4 @@ import NspFormalization.BracketPlacement
 import NspFormalization.GapPlacement
 import NspFormalization.MultiGapPlacement
 import NspFormalization.MixedTriangles
+import NspFormalization.ExteriorProfiles
