@@ -47,3 +47,9 @@ import NspFormalization.ChildQueries
 import NspFormalization.ChildAnnotations
 import NspFormalization.EncodedChildSolver
 import NspFormalization.ParentChildBridge
+import NspFormalization.RecursiveSearch
+import NspFormalization.OrderPlacement
+import NspFormalization.TwoCopyGuard
+import NspFormalization.RealOrderGuard
+import NspFormalization.OrderNAE
+import NspFormalization.PrependObstruction

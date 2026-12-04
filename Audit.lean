@@ -139,3 +139,17 @@ import NspFormalization
 #print axioms NspFormalization.RowSearch.ChildEncoding.AnnotatedQuery.descent_original
 #print axioms NspFormalization.RowSearch.ChildEncoding.annotatedBase_inherits
 #print axioms NspFormalization.RowSearch.ChildEncoding.annotatedTest_inherits
+#print axioms NspFormalization.ParentSearch.solveRecursive_correct
+#print axioms NspFormalization.ParentSearch.recursive_step_bound
+#print axioms NspFormalization.OrderPlacement.refine_intervals
+#print axioms NspFormalization.OrderPlacement.DisplayTest.macro_place
+#print axioms NspFormalization.OrderPlacement.DisplayTest.isolate_failure
+#print axioms NspFormalization.OrderPlacement.DisplayTest.guard_iff
+#print axioms NspFormalization.OrderPlacement.DisplayTest.failed_prepend_guard
+#print axioms NspFormalization.PPDefinition.preserved
+#print axioms NspFormalization.OrderPlacement.RealDisplay.failure_max
+#print axioms NspFormalization.OrderPlacement.Reference.side_iff
+#print axioms NspFormalization.OrderPlacement.Reference.side_nae_preserved
+#print axioms NspFormalization.OrderPlacement.Reference.obstruction_of_clauses
+#print axioms NspFormalization.OrderPlacement.Reference.uniform_orientation
+#print axioms NspFormalization.OrderPlacement.Reference.prepend_order
