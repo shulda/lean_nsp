@@ -43,3 +43,8 @@ import NspFormalization
 #print axioms NspFormalization.BinaryExtraction.jointly_injective
 #print axioms NspFormalization.BinaryExtraction.finite_common_injection
 #print axioms NspFormalization.RelativeOperations.Chart.relative_common_injection
+#print axioms NspFormalization.SignedWalks.balanced_of_finite_colours
+#print axioms NspFormalization.SignedWalks.power_connected
+#print axioms NspFormalization.ArityReduction.rectangle_dichotomy
+#print axioms NspFormalization.ArityReduction.essential_binary
+#print axioms NspFormalization.ArityReduction.relative_essential_binary
