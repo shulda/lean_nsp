@@ -83,3 +83,15 @@ import NspFormalization
 #print axioms NspFormalization.CoordinateCharts.ParentReadout.recurrent_least_or_obstruction
 #print axioms NspFormalization.CoordinateCharts.ParentReadout.separateNetwork_sat
 #print axioms NspFormalization.CoordinateCharts.ParentReadout.least_partition_oracle
+#print axioms NspFormalization.ParentSearch.Scope.relaxed_holds
+#print axioms NspFormalization.ParentSearch.Scope.original_to_relaxed
+#print axioms NspFormalization.ParentSearch.Scope.relaxed_exact_to_original
+#print axioms NspFormalization.ParentSearch.classCount_strict
+#print axioms NspFormalization.ParentSearch.Scope.solve_correct
+#print axioms NspFormalization.ParentSearch.Scope.solve_query_bound
+#print axioms NspFormalization.ParentSearch.ProjectionBridge.least_or_obstruction
+#print axioms NspFormalization.ParentSearch.EncodedScope.decode_query
+#print axioms NspFormalization.ParentSearch.EncodedScope.query_length_bound
+#print axioms NspFormalization.ParentSearch.EncodedScope.query_palette_bound
+#print axioms NspFormalization.ParentSearch.EncodedScope.solve_correct
+#print axioms NspFormalization.ParentSearch.EncodedScope.solve_bound
