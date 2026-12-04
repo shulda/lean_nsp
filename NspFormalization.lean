@@ -1,1 +1,4 @@
+import NspFormalization.Compactness
+import NspFormalization.FiniteInverseLimit
+import NspFormalization.FiniteDiagrams
 import NspFormalization.PairTerms
