@@ -74,3 +74,6 @@ import NspFormalization.BooleanTerms
 import NspFormalization.ComponentRepair
 
 import NspFormalization.AgeExtensionSchedule
+import NspFormalization.ProfileNormalization
+
+import NspFormalization.FiniteRamsey
