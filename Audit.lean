@@ -128,3 +128,11 @@ import NspFormalization
 #print axioms NspFormalization.RowSearch.ChildEncoding.solve_calls
 #print axioms NspFormalization.RowSearch.ChildEncoding.base_length
 #print axioms NspFormalization.RowSearch.ChildEncoding.test_length
+#print axioms NspFormalization.ParentSearch.EncodedScope.protected_sat
+#print axioms NspFormalization.ParentSearch.EncodedScope.windowInput_length
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.oracle_correct
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.solve_correct
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.cachedNext_eq
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.runLower_answer
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.solveLower_correct
+#print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.solveLower_bound
