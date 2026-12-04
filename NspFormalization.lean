@@ -72,3 +72,5 @@ import NspFormalization.TwoBlockRepair
 import NspFormalization.BooleanTerms
 
 import NspFormalization.ComponentRepair
+
+import NspFormalization.FiniteRamsey

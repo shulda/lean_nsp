@@ -259,3 +259,11 @@ import NspFormalization
 #print axioms NspFormalization.ComponentRepair.Component.assemble
 #print axioms NspFormalization.ComponentRepair.Component.prepare_chart
 #print axioms NspFormalization.ComponentRepair.Component.replace_component
+#print axioms NspFormalization.FiniteRamsey.card_le_of_fibres
+#print axioms NspFormalization.FiniteRamsey.pigeonhole
+#print axioms NspFormalization.FiniteRamsey.exists_focus_bound
+#print axioms NspFormalization.FiniteRamsey.exists_bound
+#print axioms NspFormalization.FiniteRamsey.Bound.mono
+#print axioms NspFormalization.FiniteRamsey.exists_finite_bound
+#print axioms NspFormalization.FiniteRamsey.Bound.restricted
+#print axioms NspFormalization.FiniteRamsey.exists_position_bound
