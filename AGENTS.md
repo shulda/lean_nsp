@@ -3,7 +3,7 @@
 This public repository contains Lean, tests and technical coordination only.
 Human proofs, manuscript text, source mappings and mathematical checkpoints
 belong in private `shulda/NSPs`, under `notes/asymmetric/formalization/`.
-Read the private `lean-work-plan.md` and relevant checkpoints before work.
+Read the private `lean-workboard.md`, `lean-task-queue.json`, your numbered handoff and relevant checkpoints before work.
 
 ## Resume and recover (also for every “pokračuj”)
 
@@ -32,29 +32,33 @@ Read the private `lean-work-plan.md` and relevant checkpoints before work.
 
 ## Parallel workers and integration
 
-- Stable worker names A/B; separate workspace per worker/task (e.g.
-  `/mnt/data/lean-nsp-A-placement`), separate `work/A/<topic>` or
-  `work/B/<topic>` branch. Never edit another worker's branch/workspace.
-  Assume different chats have different containers. A shared offline bundle,
-  if available, is read-only during proof builds; coordinate cache upgrades.
-- Before substantial work, announce task, owned modules, base SHA and branch
-  in the worker's own private status file (`lean-worker-A.md` or
-  `lean-worker-B.md`). Read the other worker's status and open PRs; one writer
-  per module. Agree an API before crossing task boundaries. Put reusable
-  fixes in small PRs; do not silently change a shared interface.
-- Save each coherent locally checked block promptly, not only at turn end.
-  Use a branch and atomic multi-file commit; verify remote hashes. Label any
-  incomplete recovery as WIP and keep it out of main. Each PR records exact
-  source head, local build/audit, and technical scope; mathematical caveats
-  and next steps go in the private status/checkpoint. Never force-push.
-- A is initially integration coordinator: only the coordinator merges to
-  main, after independent pinned CI and full allowlisted axiom audit on the
-  intended merge tree, checking the expected PR head and current main. If
-  main changed, reconcile and recheck; no blind overwrite. Workers can append
-  their own imports and audit entries on their branches; the coordinator
-  reconciles root `NspFormalization.lean` and `Audit.lean` by union, never by
-  dropping the other branch. Each task should end with a handoff status and
-  explicit unproved obligations. No automatic chat-to-chat messaging is assumed.
+- Permanent worker identities 1/2, not fixed mathematical topics. The private
+  workboard and task queue are authoritative. Resume a claimed batch; if idle,
+  atomically claim one available batch using the current queue file's blob SHA.
+  Reserve specific module paths. On a stale SHA, reread and reconsider. Do not
+  automatically steal or expire claims.
+- Separate workspace per worker/task (e.g. /mnt/data/lean-nsp-1/<task>-<base>)
+  and separate work/1/<task>-<unique> or work/2/<task>-<unique> branch.
+  Never edit another worker's branch/workspace or reserved paths. Assume
+  separate containers; shared offline bundles only if available, read-only
+  during proof builds. Coordinate cache and shared interface changes.
+- Record current batch, owned modules, base/snapshot, branch/head/PR,
+  checked results and outstanding hypotheses in your own private
+  lean-worker-1.md or lean-worker-2.md. Read both handoffs and open PRs.
+  One active batch per worker; review batches retain path reservations.
+- Save coherent checked increments promptly on a named remote branch;
+  verify exact blobs. Label incomplete recovery as WIP, keep it out of main.
+  PRs record technical scope and checks. Private handoffs record mathematical
+  caveats. Never force-push. Mark a batch review when ready, done only once
+  its checked result is integrated. Record precise blockers and split
+  oversized tasks rather than repeatedly tackling an unbounded problem.
+- The integration steward, initially worker 1 and changeable in the private
+  queue, merges after independent pinned CI and full allowlisted axiom audit
+  on the intended merge tree, checking expected PR head and current main.
+  If main changed, reconcile and recheck. Root NspFormalization.lean and
+  Audit.lean additions are the shared append-only exception; merge by union
+  and deduplication, not dropping another worker's imports. No automatic
+  chat-to-chat messaging is assumed.
 
 ## Faster source transfer (optional)
 
@@ -65,7 +69,7 @@ that exact temporary Library record after verifying the GitHub blobs/commit.
 The ordinary connector text/base64 transfer remains a fallback.
 
 ```bash
-python tools/export_sources.py WORKSPACE /mnt/data/worker-A-packet.json \
+python tools/export_sources.py WORKSPACE /mnt/data/worker-1-packet.json \
   --base-commit FULL_PARENT_SHA NspFormalization/NewModule.lean Audit.lean
 ```
 
