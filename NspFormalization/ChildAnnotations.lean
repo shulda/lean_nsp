@@ -102,26 +102,53 @@ theorem index_holds (E : PaletteEnumeration A) (i : Indices N) (a : BackgroundWi
     colour lists that enforce the current annotations. -/
 structure AnnotatedQuery (N : ParentSearch.EncodedInput A) where
   indices : Indices N
-  constraints : List (NspFormalization.EncodedConstraint A N.base.Var)
+  source : List (NspFormalization.EncodedConstraint A N.base.Var)
+  hard : List (NspFormalization.EncodedConstraint A N.base.Var)
 
 namespace AnnotatedQuery
 
+def constraints (q : AnnotatedQuery N) := q.source ++ q.hard
+
 def network (q : AnnotatedQuery N) : EncodedNetwork A := {N.base with constraints := q.constraints}
+
+/-- The recursive input retains all inherited and newly fixed constraints
+    as protected lists, while the remaining source lists may be relaxed. -/
+abbrev descentInput (q : AnnotatedQuery N) : ParentSearch.EncodedInput A :=
+  ⟨{N.base with constraints := q.source},q.hard⟩
+
+omit [DecidableEq (Variables N)] in
+@[simp] theorem descent_original (q : AnnotatedQuery N) :
+    q.descentInput.original = q.network := rfl
 
 end AnnotatedQuery
 
 def annotatedBase (E : PaletteEnumeration A) (p : Q.Partition) : AnnotatedQuery N :=
-  ⟨Q.baseIndex p,Q.baseConstraints E p ++ Q.indexConstraints E (Q.baseIndex p)⟩
+  ⟨Q.baseIndex p,Q.kept p,N.background ++ Q.ties E p ++ Q.indexConstraints E (Q.baseIndex p)⟩
 
 def annotatedTest (E : PaletteEnumeration A) (p : Q.Partition) (d : D) (x : Variables N)
     (C T : List (Variables N)) : AnnotatedQuery N :=
-  ⟨Q.testIndex p d x C,Q.testConstraints E p x C T ++ Q.indexConstraints E (Q.testIndex p d x C)⟩
+  ⟨Q.testIndex p d x C,Q.kept p ++ Q.restored p x (C++T),
+    N.background ++ Q.ties E p ++ C.map (fun y => Q.signConstraint E x y .eq) ++
+      T.map (fun y => Q.signConstraint E x y .lt) ++ Q.indexConstraints E (Q.testIndex p d x C)⟩
+
+/-- The compiler never moves inherited protected lists back into the source. -/
+theorem annotatedBase_inherits (E : PaletteEnumeration A) (p : Q.Partition) :
+    N.background ⊆ (Q.annotatedBase E p).descentInput.background := by
+  intro c hc
+  simp only [annotatedBase,List.mem_append]
+  tauto
+
+theorem annotatedTest_inherits (E : PaletteEnumeration A) (p : Q.Partition) (d : D) (x : Variables N) (C T : List (Variables N)) :
+    N.background ⊆ (Q.annotatedTest E p d x C T).descentInput.background := by
+  intro c hc
+  simp only [annotatedTest,List.mem_append]
+  tauto
 
 omit [DecidableEq (Variables N)] in
 /-- Generic interpretation of the additional index constraints. -/
 theorem augmented_sat (E : PaletteEnumeration A) (cs : List (NspFormalization.EncodedConstraint A N.base.Var))
     (i : Indices N) (hbg : N.background ⊆ cs) :
-    (AnnotatedQuery.network (⟨i,cs ++ Q.indexConstraints E i⟩ : AnnotatedQuery N)).decode.Sat ↔
+    ({N.base with constraints := cs ++ Q.indexConstraints E i} : EncodedNetwork A).decode.Sat ↔
       ∃ a : BackgroundWitness N, (∀ c ∈ cs, c.decode.Holds a.val) ∧ Q.RespectsIndices i a := by
   constructor
   · rintro ⟨a,ha⟩
@@ -140,15 +167,29 @@ theorem augmented_sat (E : PaletteEnumeration A) (cs : List (NspFormalization.En
 
 theorem annotatedBase_sat (E : PaletteEnumeration A) (p : Q.Partition) :
     (Q.annotatedBase E p).network.decode.Sat ↔ ∃ a : BackgroundWitness N, Q.data.base p a ∧ Q.RespectsIndices (Q.baseIndex p) a := by
-  unfold annotatedBase
-  rw [Q.augmented_sat E _ _ (by intro c hc; simp only [baseConstraints,List.mem_append]; tauto)]
+  have h : (Q.annotatedBase E p).network.decode.Sat ↔
+      ({N.base with constraints := Q.baseConstraints E p ++ Q.indexConstraints E (Q.baseIndex p)} : EncodedNetwork A).decode.Sat := by
+    change (∃ a : Assignment N.base.Var X, ∀ c ∈ (Q.kept p ++ (N.background ++ Q.ties E p ++ Q.indexConstraints E (Q.baseIndex p))).map EncodedConstraint.decode, c.Holds a) ↔
+      (∃ a : Assignment N.base.Var X, ∀ c ∈ (Q.baseConstraints E p ++ Q.indexConstraints E (Q.baseIndex p)).map EncodedConstraint.decode, c.Holds a)
+    apply exists_congr
+    intro a
+    simp only [baseConstraints,List.map_append,List.forall_mem_append]
+    tauto
+  rw [h,Q.augmented_sat E _ _ (by intro c hc; simp only [baseConstraints,List.mem_append]; tauto)]
   exact exists_congr (fun a => and_congr (Q.base_holds E p a) Iff.rfl)
 
 theorem annotatedTest_sat (E : PaletteEnumeration A) (p : Q.Partition) (d : D) (x : Variables N) (C T : List (Variables N)) :
     (Q.annotatedTest E p d x C T).network.decode.Sat ↔ ∃ a : BackgroundWitness N,
       (Q.data.row p d x).Test C T a ∧ Q.RespectsIndices (Q.testIndex p d x C) a := by
-  unfold annotatedTest
-  rw [Q.augmented_sat E _ _ (by intro c hc; simp only [testConstraints,baseConstraints,List.mem_append]; tauto)]
+  have h : (Q.annotatedTest E p d x C T).network.decode.Sat ↔
+      ({N.base with constraints := Q.testConstraints E p x C T ++ Q.indexConstraints E (Q.testIndex p d x C)} : EncodedNetwork A).decode.Sat := by
+    change (∃ a : Assignment N.base.Var X, ∀ c ∈ ((Q.kept p ++ Q.restored p x (C++T)) ++ (N.background ++ Q.ties E p ++ C.map (fun y => Q.signConstraint E x y .eq) ++ T.map (fun y => Q.signConstraint E x y .lt) ++ Q.indexConstraints E (Q.testIndex p d x C))).map EncodedConstraint.decode, c.Holds a) ↔
+      (∃ a : Assignment N.base.Var X, ∀ c ∈ (Q.testConstraints E p x C T ++ Q.indexConstraints E (Q.testIndex p d x C)).map EncodedConstraint.decode, c.Holds a)
+    apply exists_congr
+    intro a
+    simp only [testConstraints,baseConstraints,List.map_append,List.forall_mem_append]
+    tauto
+  rw [h,Q.augmented_sat E _ _ (by intro c hc; simp only [testConstraints,baseConstraints,List.mem_append]; tauto)]
   exact exists_congr (fun a => and_congr (Q.test_holds E p d x C T a) Iff.rfl)
 
 /-- The exact remaining geometric placement input. Its conclusion refers
