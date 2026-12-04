@@ -129,3 +129,43 @@ On 2026-12-04 the expanded bundle was restored into a fresh directory using
 `tools/restore-offline.sh` and successfully built the eight-module library
 from scratch in 10.37 seconds, then passed all named theorem audits.
 The ordinary manifest remains the independent CI authority.
+
+## Continuation and parallel workers
+
+Read [AGENTS.md](AGENTS.md) at the start of each continuation. Do not assume
+that the container or local working tree is fresh. Before creating a new
+workspace, locate any existing `lake-local` and `NspFormalization.lean`
+under `/mnt/data`; inspect their source files and preserve uncommitted
+work. The latest main or worker head is determined through GitHub, not
+from a previous chat report.
+
+The read-only comparison helper checks all non-hidden Lean files and the
+toolchain pin against a verified CI snapshot (including source.commit and
+source.sha256):
+
+```bash
+python3 tools/workspace-status.py WORKSPACE ARTIFACT.zip EXPECTED_COMMIT
+```
+
+With the original snapshot from which the workspace was created, add
+`--base OLD_ARTIFACT.zip --base-commit OLD_COMMIT` for a three-way comparison
+(local changes, upstream changes, conflicts). Missing local files are NOT
+automatically deletions to publish. Keep each worker's baseline commit,
+snapshot filename and work branch in its private handoff. Put temporary
+probes in a hidden .scratch directory. The tool does not copy, delete,
+overwrite or push anything. It compares Lean sources, not arbitrary
+configuration or notes; inspect other meaningful local files separately.
+
+For a pull request, the CI checkout may be a merge-test commit, not the
+PR head; always inspect source.commit. If no exact snapshot of a desired
+head is available, compare with its actual Git tree/blob SHAs. Reuse an
+existing branch/PR with the same checked tree after an interruption.
+Creating blobs or a detached commit is not a completed checkpoint: ensure
+a named remote branch references the commit and verify it through GitHub.
+
+Use separate workspaces per chat, a shared toolchain only if actually
+available, and separate branches. Never require access to another chat's
+container. Keep a single designated integration worker, recheck current
+main and CI before merge, and resolve root import/audit conflicts without
+dropping either worker's modules. Checkpoint frequently, so loss of a
+container need not lose a whole work window.
