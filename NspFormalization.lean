@@ -62,3 +62,5 @@ import NspFormalization.MultiGapPlacement
 import NspFormalization.MixedTriangles
 
 import NspFormalization.CutCompletion
+import NspFormalization.ExteriorProfiles
+import NspFormalization.AlternatingWalks
