@@ -106,3 +106,9 @@ import NspFormalization
 #print axioms NspFormalization.RowSearch.Family.rowCache_correct
 #print axioms NspFormalization.RowSearch.Family.trial_spec
 #print axioms NspFormalization.RowSearch.Family.trial_bound
+#print axioms NspFormalization.RowSearch.Assembly.strict_row_first
+#print axioms NspFormalization.RowSearch.Assembly.assemble
+#print axioms NspFormalization.RowSearch.Assembly.round_correct
+#print axioms NspFormalization.RowSearch.Assembly.round_bound
+#print axioms NspFormalization.RowSearch.System.solve_correct
+#print axioms NspFormalization.RowSearch.System.solve_bound
