@@ -13,3 +13,5 @@ import NspFormalization.Compactness
 import NspFormalization.FiniteInverseLimit
 import NspFormalization.FiniteDiagrams
 import NspFormalization.PairTerms
+import NspFormalization.SignedWalks
+import NspFormalization.ArityReduction
