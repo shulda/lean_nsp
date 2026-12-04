@@ -186,3 +186,17 @@ import NspFormalization
 #print axioms NspFormalization.DenseCutEmbedding.inverseEmbedding
 #print axioms NspFormalization.DenseCutEmbedding.comp
 #print axioms NspFormalization.DenseCutEmbedding.antiCompletionIso_principal
+#print axioms NspFormalization.ExteriorProfiles.entry_finite
+#print axioms NspFormalization.ExteriorProfiles.Rule.profile_swap_iff
+#print axioms NspFormalization.ExteriorProfiles.Rule.includes_converse
+#print axioms NspFormalization.ExteriorProfiles.Rule.profile_iff_witness
+#print axioms NspFormalization.ExteriorProfiles.Rule.triangle_of_inclusion
+#print axioms NspFormalization.ExteriorProfiles.Rule.collect
+#print axioms NspFormalization.ExteriorProfiles.Rule.collect_over
+#print axioms NspFormalization.ExteriorProfiles.Rule.inclusion_of_preserved_spokes
+#print axioms NspFormalization.ExteriorProfiles.Rule.mixed_triangles_of_inclusion
+#print axioms NspFormalization.AlternatingWalks.Walk.reverse
+#print axioms NspFormalization.AlternatingWalks.step_nonempty
+#print axioms NspFormalization.AlternatingWalks.orbit_step
+#print axioms NspFormalization.AlternatingWalks.positive_return
+#print axioms NspFormalization.AlternatingWalks.positive_both_directions
