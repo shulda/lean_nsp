@@ -6,3 +6,8 @@ import NspFormalization
 #print axioms NspFormalization.realize_over_frame
 #print axioms NspFormalization.InverseSystem.exists_branch
 #print axioms NspFormalization.Compactness.finite_test_compactness
+#print axioms NspFormalization.listPreserving_iff
+#print axioms NspFormalization.operation_compactness
+#print axioms NspFormalization.descends_of_list_kernel
+#print axioms NspFormalization.finite_power_definition
+#print axioms NspFormalization.pp_of_finite_power
