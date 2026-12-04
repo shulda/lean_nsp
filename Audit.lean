@@ -48,3 +48,11 @@ import NspFormalization
 #print axioms NspFormalization.ArityReduction.rectangle_dichotomy
 #print axioms NspFormalization.ArityReduction.essential_binary
 #print axioms NspFormalization.ArityReduction.relative_essential_binary
+#print axioms NspFormalization.DirectedWalks.consecutive_returns
+#print axioms NspFormalization.DirectedWalks.eventually_of_balanced
+#print axioms NspFormalization.DirectedWalks.product_return
+#print axioms NspFormalization.RecurrentSeparation.orbital_eventually
+#print axioms NspFormalization.RecurrentSeparation.compatible_of_essential
+#print axioms NspFormalization.RecurrentSeparation.canonical_separation
+#print axioms NspFormalization.RecurrentSeparation.canonical_injection_of_class
+#print axioms NspFormalization.RecurrentSeparation.relative_primitive_injection

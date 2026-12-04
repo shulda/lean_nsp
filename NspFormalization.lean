@@ -15,3 +15,5 @@ import NspFormalization.FiniteDiagrams
 import NspFormalization.PairTerms
 import NspFormalization.SignedWalks
 import NspFormalization.ArityReduction
+import NspFormalization.DirectedWalks
+import NspFormalization.RecurrentSeparation
