@@ -53,3 +53,10 @@ import NspFormalization.TwoCopyGuard
 import NspFormalization.RealOrderGuard
 import NspFormalization.OrderNAE
 import NspFormalization.PrependObstruction
+import NspFormalization.LocalOrder
+import NspFormalization.ThreeLists
+import NspFormalization.DiagramGlue
+import NspFormalization.BracketPlacement
+import NspFormalization.GapPlacement
+import NspFormalization.MultiGapPlacement
+import NspFormalization.MixedTriangles
