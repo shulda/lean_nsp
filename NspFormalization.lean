@@ -1,3 +1,5 @@
+import NspFormalization.PPGadgets
+import NspFormalization.BooleanCode
 import NspFormalization.FinitePower
 import NspFormalization.Operations
 import NspFormalization.Compactness
