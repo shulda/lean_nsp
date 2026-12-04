@@ -77,3 +77,4 @@ import NspFormalization.AgeExtensionSchedule
 import NspFormalization.ProfileNormalization
 
 import NspFormalization.FiniteRamsey
+import NspFormalization.PacketSwaps

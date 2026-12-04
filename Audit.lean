@@ -316,3 +316,13 @@ import NspFormalization
 #print axioms NspFormalization.FiniteRamsey.exists_finite_bound
 #print axioms NspFormalization.FiniteRamsey.Bound.restricted
 #print axioms NspFormalization.FiniteRamsey.exists_position_bound
+#print axioms NspFormalization.PacketSwaps.Packet.ofCut
+#print axioms NspFormalization.PacketSwaps.Packet.ofCut_domain_iff
+#print axioms NspFormalization.PacketSwaps.Packet.swap_actual
+#print axioms NspFormalization.PacketSwaps.Packet.swap_involutive
+#print axioms NspFormalization.PacketSwaps.Packet.test_iff
+#print axioms NspFormalization.PacketSwaps.Packet.naeDefinition
+#print axioms NspFormalization.PacketSwaps.Packet.obstruction
+#print axioms NspFormalization.PacketSwaps.Packet.single_transposition
+#print axioms NspFormalization.PacketSwaps.Packet.external_left
+#print axioms NspFormalization.PacketSwaps.Packet.external_right
