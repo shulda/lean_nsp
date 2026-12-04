@@ -95,3 +95,14 @@ import NspFormalization
 #print axioms NspFormalization.ParentSearch.EncodedScope.query_palette_bound
 #print axioms NspFormalization.ParentSearch.EncodedScope.solve_correct
 #print axioms NspFormalization.ParentSearch.EncodedScope.solve_bound
+#print axioms NspFormalization.RowSearch.minimalFailed_spec
+#print axioms NspFormalization.RowSearch.Row.minimal_forces_ties
+#print axioms NspFormalization.RowSearch.Row.solve_correct
+#print axioms NspFormalization.RowSearch.Row.solve_bound
+#print axioms NspFormalization.RowSearch.Family.minimal_closed_tied
+#print axioms NspFormalization.RowSearch.Family.no_closed_unsat
+#print axioms NspFormalization.RowSearch.Family.reach_spec
+#print axioms NspFormalization.RowSearch.Family.scan_correct
+#print axioms NspFormalization.RowSearch.Family.rowCache_correct
+#print axioms NspFormalization.RowSearch.Family.trial_spec
+#print axioms NspFormalization.RowSearch.Family.trial_bound

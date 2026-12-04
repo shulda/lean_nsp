@@ -33,3 +33,9 @@ import NspFormalization.ParentOracle
 import NspFormalization.ParentProjection
 import NspFormalization.EncodedNetwork
 import NspFormalization.ParentSearchTests
+import NspFormalization.MinimalFailedTest
+import NspFormalization.WeakRow
+import NspFormalization.WeakRowOracle
+import NspFormalization.ChildContraction
+import NspFormalization.ChildScan
+import NspFormalization.ChildOrder
