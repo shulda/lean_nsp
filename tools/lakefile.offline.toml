@@ -1,0 +1,9 @@
+name = "nsp_formalization"
+version = "0.1.0"
+defaultTargets = ["NspFormalization"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "NspFormalization"
