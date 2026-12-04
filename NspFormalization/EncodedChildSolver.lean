@@ -123,7 +123,7 @@ theorem base_length (E : PaletteEnumeration A) (p : Q.Partition) :
   have ht : (Q.ties E p).length ≤ (pairs (N := N)).length := by simp only [ties,List.length_map]; exact List.length_filter_le _ _
   have hi : (Q.indexConstraints E (Q.baseIndex p)).length ≤ (pairs (N := N)).length := by
     simp only [indexConstraints,List.length_map]; exact List.length_filter_le _ _
-  simp only [annotatedBase,baseConstraints,List.length_append]
+  simp only [annotatedBase,AnnotatedQuery.constraints,List.length_append]
   rw [pairs_length] at ht hi
   omega
 
@@ -135,7 +135,7 @@ theorem test_length (E : PaletteEnumeration A) (p : Q.Partition) (d : D) (x : Va
   have ht : (Q.ties E p).length ≤ (pairs (N := N)).length := by simp only [ties,List.length_map]; exact List.length_filter_le _ _
   have hi : (Q.indexConstraints E (Q.testIndex p d x C)).length ≤ (pairs (N := N)).length := by
     simp only [indexConstraints,List.length_map]; exact List.length_filter_le _ _
-  simp only [annotatedTest,testConstraints,baseConstraints,List.length_append,List.length_map]
+  simp only [annotatedTest,AnnotatedQuery.constraints,List.length_append,List.length_map]
   rw [pairs_length] at ht hi
   omega
 

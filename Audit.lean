@@ -136,3 +136,6 @@ import NspFormalization
 #print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.runLower_answer
 #print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.solveLower_correct
 #print axioms NspFormalization.ParentSearch.EncodedScope.WindowFamily.solveLower_bound
+#print axioms NspFormalization.RowSearch.ChildEncoding.AnnotatedQuery.descent_original
+#print axioms NspFormalization.RowSearch.ChildEncoding.annotatedBase_inherits
+#print axioms NspFormalization.RowSearch.ChildEncoding.annotatedTest_inherits
