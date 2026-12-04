@@ -1,3 +1,4 @@
+import NspFormalization.NetworkCertificate
 import NspFormalization.PPGadgets
 import NspFormalization.BooleanCode
 import NspFormalization.FinitePower
