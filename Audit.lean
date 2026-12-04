@@ -316,3 +316,15 @@ import NspFormalization
 #print axioms NspFormalization.FiniteRamsey.exists_finite_bound
 #print axioms NspFormalization.FiniteRamsey.Bound.restricted
 #print axioms NspFormalization.FiniteRamsey.exists_position_bound
+
+#print axioms NspFormalization.HomogeneousLimit.Partial.exists_forth
+#print axioms NspFormalization.HomogeneousLimit.Partial.exists_back
+#print axioms NspFormalization.HomogeneousLimit.Partial.stage_mono
+#print axioms NspFormalization.HomogeneousLimit.Partial.union_functional
+#print axioms NspFormalization.HomogeneousLimit.Partial.union_injective
+#print axioms NspFormalization.HomogeneousLimit.Partial.union_preserves
+#print axioms NspFormalization.HomogeneousLimit.Partial.union_forth
+#print axioms NspFormalization.HomogeneousLimit.Partial.union_back
+#print axioms NspFormalization.HomogeneousLimit.Partial.extends_iso
+#print axioms NspFormalization.HomogeneousLimit.extendsFiniteIsomorphisms
+#print axioms NspFormalization.HomogeneousLimit.exists_homogeneous_limit
