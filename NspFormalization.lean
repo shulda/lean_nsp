@@ -1,3 +1,8 @@
+import NspFormalization.CoordinateCombination
+import NspFormalization.CoordinateInjection
+import NspFormalization.CoordinateEssentiality
+import NspFormalization.CoordinateCharts
+import NspFormalization.CutGeometry
 import NspFormalization.CombineInjections
 import NspFormalization.OppositeTests
 import NspFormalization.RelativeCompactness
