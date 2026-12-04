@@ -1,3 +1,5 @@
+import NspFormalization.FinitePower
+import NspFormalization.Operations
 import NspFormalization.Compactness
 import NspFormalization.FiniteInverseLimit
 import NspFormalization.FiniteDiagrams
