@@ -18,3 +18,5 @@ import NspFormalization
 #print axioms NspFormalization.BooleanCode.nae_compiled_iff
 #print axioms NspFormalization.list_network_certificate
 #print axioms NspFormalization.PPDefinition.compiled_enumeration
+#print axioms NspFormalization.BooleanHardness.compile_correct
+#print axioms NspFormalization.BooleanHardness.compile_length
