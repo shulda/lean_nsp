@@ -28,3 +28,11 @@ import NspFormalization
 #print axioms NspFormalization.BinaryExtraction.pinned_compact
 #print axioms NspFormalization.BinaryExtraction.full_edge_transitive
 #print axioms NspFormalization.BinaryExtraction.full_canonical_replacement
+#print axioms NspFormalization.RelativeOperations.Chart.local_compose
+#print axioms NspFormalization.RelativeOperations.Chart.local_preserves
+#print axioms NspFormalization.RelativeOperations.Chart.local_post
+#print axioms NspFormalization.RelativeOperations.require_iff
+#print axioms NspFormalization.RelativeOperations.Chart.global_witness
+#print axioms NspFormalization.RelativeOperations.Chart.readout
+#print axioms NspFormalization.RelativeOperations.Chart.relative_choiceCompact
+#print axioms NspFormalization.RelativeOperations.Chart.relative_canonical_replacement

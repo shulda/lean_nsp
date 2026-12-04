@@ -1,3 +1,5 @@
+import NspFormalization.RelativeCompactness
+import NspFormalization.RelativeOperations
 import NspFormalization.BinaryExtraction
 import NspFormalization.BooleanHardness
 import NspFormalization.NetworkCertificate
