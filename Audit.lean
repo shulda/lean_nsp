@@ -391,3 +391,17 @@ import NspFormalization
 #print axioms NspFormalization.ParityNetworks.atom_wnu
 #print axioms NspFormalization.ParityNetworks.atom_conservative
 #print axioms NspFormalization.ParityNetworks.atom_triangles
+#print axioms NspFormalization.IncomparableCuts.safe_bridge
+#print axioms NspFormalization.IncomparableCuts.bridge_sound
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.witness_sound
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.witness_safe
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.config_sound
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.config_complete
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.ppDefinition
+#print axioms NspFormalization.IncomparableCuts.TwoClasses.obstruction
+#print axioms NspFormalization.IncomparableCuts.ofDifferences
+#print axioms NspFormalization.IncomparableCuts.singleton_obstruction
+#print axioms NspFormalization.IncomparableCuts.obstruction_of_differences
+#print axioms NspFormalization.IncomparableCuts.common_anchor
+#print axioms NspFormalization.IncomparableCuts.incomparable_obstruction
+#print axioms NspFormalization.IncomparableCuts.comparable
