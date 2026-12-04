@@ -42,3 +42,7 @@ import NspFormalization.ChildOrder
 import NspFormalization.StrictAssembly
 import NspFormalization.ChildRound
 import NspFormalization.ChildRestart
+import NspFormalization.ChildPartition
+import NspFormalization.ChildQueries
+import NspFormalization.ChildAnnotations
+import NspFormalization.EncodedChildSolver
