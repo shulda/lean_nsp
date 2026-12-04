@@ -75,3 +75,11 @@ import NspFormalization
 #print axioms NspFormalization.CoordinateCharts.Coordinate.injection_survives_uniform
 #print axioms NspFormalization.CoordinateCharts.Coordinate.induced_jointly_injective
 #print axioms NspFormalization.CoordinateCharts.Family.recurrent_common_or_obstruction
+#print axioms NspFormalization.FiniteListNetwork.certificate
+#print axioms NspFormalization.CoordinateCharts.Coordinate.obstruction_reduction
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.transfer_of_overlap
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.equal_fold
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.least_partition
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.recurrent_least_or_obstruction
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.separateNetwork_sat
+#print axioms NspFormalization.CoordinateCharts.ParentReadout.least_partition_oracle

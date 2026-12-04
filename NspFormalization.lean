@@ -24,3 +24,6 @@ import NspFormalization.DirectedWalks
 import NspFormalization.RecurrentSeparation
 
 import NspFormalization.UnpinnedCompactness
+
+import NspFormalization.ObstructionReduction
+import NspFormalization.ParentFolding
