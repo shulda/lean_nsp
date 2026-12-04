@@ -82,3 +82,6 @@ import NspFormalization.HomogeneousLimit
 
 import NspFormalization.BinarySections
 import NspFormalization.PacketSwaps
+import NspFormalization.OrbitAvoidance
+
+import NspFormalization.LargeSections
