@@ -316,3 +316,17 @@ import NspFormalization
 #print axioms NspFormalization.FiniteRamsey.exists_finite_bound
 #print axioms NspFormalization.FiniteRamsey.Bound.restricted
 #print axioms NspFormalization.FiniteRamsey.exists_position_bound
+
+#print axioms NspFormalization.BinarySections.Section.nae_of_witness
+#print axioms NspFormalization.BinarySections.Section.witness_of_nae
+#print axioms NspFormalization.BinarySections.Section.eqOrCross_iff
+#print axioms NspFormalization.BinarySections.Section.constraints_iff
+#print axioms NspFormalization.BinarySections.Section.ppDefinition
+#print axioms NspFormalization.BinarySections.Section.obstruction
+#print axioms NspFormalization.BinarySections.Section.reduction
+#print axioms NspFormalization.BinarySections.cutList_iff
+#print axioms NspFormalization.BinarySections.ofCuts
+#print axioms NspFormalization.BinarySections.other_of_nontrivial
+#print axioms NspFormalization.BinarySections.obstruction_of_cuts
+#print axioms NspFormalization.BinarySections.pointAlign_of_homogeneous
+#print axioms NspFormalization.BinarySections.obstruction_of_cuts_homogeneous
