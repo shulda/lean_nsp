@@ -66,3 +66,7 @@ import NspFormalization.ExteriorProfiles
 import NspFormalization.AlternatingWalks
 
 import NspFormalization.CutRigidity
+
+import NspFormalization.TwoBlockRepair
+
+import NspFormalization.BooleanTerms
