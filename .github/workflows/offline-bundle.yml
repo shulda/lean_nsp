@@ -1,0 +1,173 @@
+name: Offline Lean bundle experiment
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/offline-bundle.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-lean-bundle
+  cancel-in-progress: true
+
+jobs:
+  transfer-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Make a tiny artifact with known content
+        run: |
+          printf 'lean_nsp offline transfer probe v1\n' > probe.txt
+          sha256sum probe.txt > probe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-probe
+          path: |
+            probe.txt
+            probe.sha256
+          retention-days: 7
+
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: '4.34.1'
+      LEAN_SHA256: '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4'
+      MATHLIB_REV: 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+    steps:
+      - name: Download and verify official toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          echo "$LEAN_SHA256  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/full" "$RUNNER_TEMP/offline/lean/lib/lean" "$RUNNER_TEMP/offline/lean/bin" "$RUNNER_TEMP/out" "$RUNNER_TEMP/empty-home"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/full"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          "$RUNNER_TEMP/full/bin/lean" --version
+          du -sh "$RUNNER_TEMP/full"
+          echo "$RUNNER_TEMP/full/bin" >> "$GITHUB_PATH"
+      - name: Assemble CLI-only toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          full="$RUNNER_TEMP/full"
+          b="$RUNNER_TEMP/offline"
+          cp -a "$full/bin/lean" "$full/bin/lake" "$b/lean/bin/"
+          # Retain all core module variants and interpreter IR. No C archives,
+          # native compiler, headers, source distribution or editor.
+          rsync -a --prune-empty-dirs --include='*/' --include='*.olean*' --include='*.ilean' --include='*.ir' --include='*.ir.sig' --include='*.so*' --exclude='*' "$full/lib/lean/" "$b/lean/lib/lean/"
+          find "$full/lib" -maxdepth 1 \( -type f -o -type l \) -name '*.so*' ! -name '*LLVM*' ! -name '*clang*' -exec cp -a {} "$b/lean/lib/" \;
+          for f in LICENSE LICENSES; do
+            if [ -e "$full/$f" ]; then cp -a "$full/$f" "$b/lean/"; fi
+          done
+          ldd "$b/lean/bin/lean"
+          cat > "$b/smoke-core.sh" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+          lean="$root/lean/bin/lean"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          cd "$tmp"
+          export LEAN_PATH="$tmp"
+          "$lean" --version
+          "$root/lean/bin/lake" --version
+          cat > Probe.lean <<'LEAN'
+          import Lean
+          import Std
+          theorem localSmoke (n : Nat) : n + 0 = n := by simp
+          example (n : Nat) : n < n + 1 := by omega
+          #eval (List.range 10).foldl (· + ·) 0
+          #print axioms localSmoke
+          LEAN
+          "$lean" -o Probe.olean Probe.lean
+          printf 'import Probe\nexample : 12 + 0 = 12 := localSmoke 12\n' > Consumer.lean
+          "$lean" Consumer.lean
+          printf 'example : False := by trivial\n' > Broken.lean
+          if "$lean" Broken.lean; then echo 'FAIL: invalid theorem accepted'; exit 1; fi
+          echo 'CORE_OFFLINE_OK'
+          SH
+          chmod +x "$b/smoke-core.sh"
+          du -sh "$b"
+      - name: Verify core in isolated network namespace
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo unshare --net -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin bash "$RUNNER_TEMP/offline/smoke-core.sh"
+      - name: Pack core toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/out"
+          tar -I 'zstd -T2 -8' -cf lean-core.tar.zst -C "$RUNNER_TEMP/offline" .
+          sha256sum lean-core.tar.zst > lean-core.sha256
+          du -h lean-core.tar.zst
+          echo "Core bundle: $(stat -c %s lean-core.tar.zst) bytes" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-core-linux-x86_64
+          path: |
+            ${{ runner.temp }}/out/lean-core.tar.zst
+            ${{ runner.temp }}/out/lean-core.sha256
+          compression-level: 0
+          retention-days: 14
+      - name: Fetch a narrow Mathlib cache
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch "v$LEAN_VERSION" https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
+          lake exe cache get Mathlib.Data.Finset.Basic Mathlib.Data.Fintype.Basic Mathlib.Data.Set.Finite.Basic
+      - name: Assemble and verify Mathlib overlay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          b="$RUNNER_TEMP/offline"
+          math="$RUNNER_TEMP/mathlib"
+          mkdir -p "$b/mathlib"
+          for lib in "$math/.lake/build/lib/lean" "$math"/.lake/packages/*/.lake/build/lib/lean; do
+            if [ -d "$lib" ]; then
+              rsync -a --prune-empty-dirs --include='*/' --include='*.olean*' --include='*.ilean' --include='*.ir' --include='*.ir.sig' --include='*.so*' --exclude='*' "$lib/" "$b/mathlib/"
+            fi
+          done
+          cp "$math/LICENSE" "$b/mathlib/LICENSE.mathlib"
+          cat > "$b/smoke-mathlib.sh" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          cd "$tmp"
+          export LEAN_PATH="$root/mathlib:$tmp"
+          cat > Probe.lean <<'LEAN'
+          import Mathlib.Data.Finset.Basic
+          import Mathlib.Data.Fintype.Basic
+          import Mathlib.Data.Set.Finite.Basic
+          theorem finiteSmoke (s : Finset Nat) : s ∪ ∅ = s := by simp
+          #print axioms finiteSmoke
+          LEAN
+          "$root/lean/bin/lean" -o Probe.olean Probe.lean
+          printf 'import Probe\nexample (s : Finset Nat) : s ∪ ∅ = s := finiteSmoke s\n' > Consumer.lean
+          "$root/lean/bin/lean" Consumer.lean
+          echo 'MATHLIB_OFFLINE_OK'
+          SH
+          chmod +x "$b/smoke-mathlib.sh"
+          sudo unshare --net -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin bash "$b/smoke-mathlib.sh"
+          cd "$RUNNER_TEMP/out"
+          tar -I 'zstd -T2 -8' -cf mathlib-overlay.tar.zst -C "$b" mathlib smoke-mathlib.sh
+          sha256sum mathlib-overlay.tar.zst > mathlib-overlay.sha256
+          du -h mathlib-overlay.tar.zst
+          echo "Mathlib overlay: $(stat -c %s mathlib-overlay.tar.zst) bytes" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathlib-overlay-linux-x86_64
+          path: |
+            ${{ runner.temp }}/out/mathlib-overlay.tar.zst
+            ${{ runner.temp }}/out/mathlib-overlay.sha256
+          compression-level: 0
+          retention-days: 14
