@@ -107,3 +107,6 @@ import NspFormalization.StandardHardTime
 import NspFormalization.StandardPPTime
 import NspFormalization.BipartiteComponents
 import NspFormalization.ModuleDecomposition
+import NspFormalization.RootedSquares
+import NspFormalization.StandardNonhard
+import NspFormalization.ModuleFactors
