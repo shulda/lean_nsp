@@ -613,3 +613,10 @@ import NspFormalization
 #print axioms NspFormalization.StrongModules.real_triple_align
 #print axioms NspFormalization.StrongModules.real_strong_cut
 #print axioms NspFormalization.StrongModules.proper_strong_cut
+
+#print axioms NspFormalization.RootedSquares.sameRoot_iff_orbit
+#print axioms NspFormalization.RootedSquares.common_neighbour
+#print axioms NspFormalization.RootedSquares.restricted_square_reverse
+#print axioms NspFormalization.RootedSquares.restricted_square
+#print axioms NspFormalization.RootedSquares.rooted_total
+#print axioms NspFormalization.RootedSquares.rooted_squares
