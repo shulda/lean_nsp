@@ -152,3 +152,5 @@ import NspFormalization.StandardTopSlice
 import NspFormalization.StandardRootedCuts
 
 import NspFormalization.RealAlgebraicity
+
+import NspFormalization.OwnerFrameAlgebraicity

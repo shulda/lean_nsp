@@ -1036,3 +1036,13 @@ import NspFormalization
 #print axioms NspFormalization.RealAlgebraicity.orbitEquiv
 #print axioms NspFormalization.RealAlgebraicity.liftFrame
 #print axioms NspFormalization.RealAlgebraicity.fibreRead
+
+#print axioms NspFormalization.OwnerFrameAlgebraicity.fixingTuple
+#print axioms NspFormalization.OwnerFrameAlgebraicity.orbit_finite_mono
+#print axioms NspFormalization.OwnerFrameAlgebraicity.orbit_finite_transport
+#print axioms NspFormalization.OwnerFrameAlgebraicity.lift_unary
+#print axioms NspFormalization.OwnerFrameAlgebraicity.unary_algebraic_finite
+#print axioms NspFormalization.OwnerFrameAlgebraicity.owner_frame_unary
+#print axioms NspFormalization.OwnerFrameAlgebraicity.real_map_unique
+#print axioms NspFormalization.OwnerFrameAlgebraicity.real_anchor_fixed
+#print axioms NspFormalization.OwnerFrameAlgebraicity.unary_owner_iff_map
