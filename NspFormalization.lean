@@ -103,3 +103,7 @@ import NspFormalization.StandardHardSource
 import NspFormalization.StandardCertificateTime
 
 import NspFormalization.StrongModules
+import NspFormalization.StandardHardTime
+import NspFormalization.StandardPPTime
+import NspFormalization.BipartiteComponents
+import NspFormalization.ModuleDecomposition
