@@ -990,3 +990,5 @@ import NspFormalization
 #print axioms NspFormalization.ActualCutForest.CutIndex.kind_finite
 #print axioms NspFormalization.ActualCutForest.CutIndex.upper_chain
 #print axioms NspFormalization.ActualCutForest.CutIndex.cutEquiv_of_maps
+
+#print axioms NspFormalization.StandardRootedCuts.rooted_cut
