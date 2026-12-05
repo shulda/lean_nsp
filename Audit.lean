@@ -1036,3 +1036,6 @@ import NspFormalization
 #print axioms NspFormalization.RealAlgebraicity.orbitEquiv
 #print axioms NspFormalization.RealAlgebraicity.liftFrame
 #print axioms NspFormalization.RealAlgebraicity.fibreRead
+
+#print axioms NspFormalization.UnaryRealAlgebraicity.bounded
+#print axioms NspFormalization.UnaryRealAlgebraicity.unary_algebraicity
