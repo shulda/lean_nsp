@@ -1074,3 +1074,19 @@ import NspFormalization
 #print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
 #print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
 #print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
+
+#print axioms NspFormalization.TransversalAge.model_finite
+#print axioms NspFormalization.TransversalAge.inclusion
+#print axioms NspFormalization.TransversalAge.strong_amalgam
+#print axioms NspFormalization.TransversalAge.toAmbient
+#print axioms NspFormalization.TransversalAge.chart_iff
+#print axioms NspFormalization.TransversalAge.index_countable
+#print axioms NspFormalization.TransversalAge.emptyEmb
+#print axioms NspFormalization.TransversalAge.age
+#print axioms NspFormalization.TransversalAge.hereditary
+#print axioms NspFormalization.TransversalAge.exists_transversal
+#print axioms NspFormalization.TransversalAge.lift_finite
+#print axioms NspFormalization.TransversalAge.lift_triple
+#print axioms NspFormalization.TransversalAge.normal_of_exactAge
+#print axioms NspFormalization.TransversalAge.exists_normal_transversal
+#print axioms NspFormalization.TransversalAge.infinite_of_exactAge
