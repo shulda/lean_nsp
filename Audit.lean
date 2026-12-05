@@ -1055,3 +1055,14 @@ import NspFormalization
 #print axioms NspFormalization.RealFrameActions.mem_tupleFrame
 #print axioms NspFormalization.RealFrameActions.fixes_tupleFrame
 #print axioms NspFormalization.RealFrameActions.tuple_unary
+
+#print axioms NspFormalization.RootedInduced.restrict
+#print axioms NspFormalization.RootedInduced.normal
+#print axioms NspFormalization.RootedInduced.homogeneous
+#print axioms NspFormalization.RootedInduced.primitive
+#print axioms NspFormalization.StandardRootedInduced.spokes_eq
+#print axioms NspFormalization.StandardRootedInduced.wellFormed
+#print axioms NspFormalization.StandardRootedInduced.correct
+#print axioms NspFormalization.StandardRootedInduced.compile_time
+#print axioms NspFormalization.StandardRootedInduced.reducible
+#print axioms NspFormalization.StandardRootedInduced.nonhard
