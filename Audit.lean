@@ -547,3 +547,11 @@ import NspFormalization
 #print axioms NspFormalization.StandardCertificate.compileTotal_correct
 #print axioms NspFormalization.StandardCertificate.dense_vars
 #print axioms NspFormalization.StandardCertificate.encoding
+
+#print axioms NspFormalization.StandardCertificateTime.tags_eq
+#print axioms NspFormalization.StandardCertificateTime.raw_eq
+#print axioms NspFormalization.StandardCertificateTime.compile_eq
+#print axioms NspFormalization.StandardCertificateTime.compile_time
+#print axioms NspFormalization.StandardCertificateTime.compileTotal_time
+#print axioms NspFormalization.StandardCertificateTime.polyTimeReducible
+#print axioms NspFormalization.StandardCertificateTime.mem_NP

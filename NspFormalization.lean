@@ -98,3 +98,5 @@ import NspFormalization.SortAliases
 import NspFormalization.StandardNetwork
 import NspFormalization.OwnerQuotient
 import NspFormalization.StandardCertificate
+
+import NspFormalization.StandardCertificateTime
