@@ -838,3 +838,18 @@ import NspFormalization
 #print axioms NspFormalization.SelfSquares.quotientCombine
 #print axioms NspFormalization.SelfSquares.quotientCombine_injective
 #print axioms NspFormalization.SelfSquares.rooted_grid
+
+#print axioms NspFormalization.StandardSortFactors.pullRel_arity
+#print axioms NspFormalization.StandardSortFactors.translate_wellFormed
+#print axioms NspFormalization.StandardSortFactors.project_tag
+#print axioms NspFormalization.StandardSortFactors.translate_correct
+#print axioms NspFormalization.StandardSortFactors.translate_time
+#print axioms NspFormalization.StandardSortFactors.reducible
+#print axioms NspFormalization.StandardSortFactors.nonhard
+#print axioms NspFormalization.StandardSortFactors.self_normal
+#print axioms NspFormalization.StandardSortFactors.self_homogeneous
+#print axioms NspFormalization.StandardSortFactors.self_nonhard
+#print axioms NspFormalization.StandardSortFactors.owner_infinite
+#print axioms NspFormalization.StandardSortFactors.owner_nonhard
+#print axioms NspFormalization.StandardSortFactors.self_injection
+#print axioms NspFormalization.StandardSortFactors.owner_injection

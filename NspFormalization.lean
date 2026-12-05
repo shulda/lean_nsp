@@ -121,3 +121,5 @@ import NspFormalization.RootedCopy
 
 import NspFormalization.RootedTransport
 import NspFormalization.SelfSquares
+
+import NspFormalization.StandardSortFactors
