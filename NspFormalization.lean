@@ -92,3 +92,5 @@ import NspFormalization.IncomparableCuts
 import NspFormalization.CutChain
 import NspFormalization.FiniteSortDetachment
 import NspFormalization.MixedFiniteFibres
+
+import NspFormalization.StandardLeafTable
