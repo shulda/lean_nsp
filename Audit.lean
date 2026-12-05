@@ -908,3 +908,7 @@ import NspFormalization
 #print axioms NspFormalization.PacketSquares.largest_external_square
 #print axioms NspFormalization.PacketSquares.max_square_above_packet
 #print axioms NspFormalization.PacketSquares.external_square_dominance
+
+#print axioms NspFormalization.StandardRootedBridge.injection_cases
+#print axioms NspFormalization.StandardRootedBridge.small_rooted_cut
+#print axioms NspFormalization.StandardRootedBridge.rooted_bridge
