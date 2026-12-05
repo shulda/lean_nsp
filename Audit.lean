@@ -613,3 +613,19 @@ import NspFormalization
 #print axioms NspFormalization.StrongModules.real_triple_align
 #print axioms NspFormalization.StrongModules.real_strong_cut
 #print axioms NspFormalization.StrongModules.proper_strong_cut
+
+#print axioms NspFormalization.BipartiteComponents.components_least
+#print axioms NspFormalization.BipartiteComponents.cross_iff
+#print axioms NspFormalization.BipartiteComponents.Total.componentEquiv
+#print axioms NspFormalization.BipartiteComponents.Total.equiv_edge
+#print axioms NspFormalization.BipartiteComponents.componentEquiv_equivariant
+#print axioms NspFormalization.BipartiteComponents.Total.compatible_iff_map
+#print axioms NspFormalization.BipartiteComponents.Total.respects_unique
+#print axioms NspFormalization.BipartiteComponents.Total.transportCutEquiv
+#print axioms NspFormalization.BipartiteComponents.Total.transportCutEquiv_edge
+#print axioms NspFormalization.BipartiteComponents.respects_equivariant
+#print axioms NspFormalization.BipartiteComponents.orbital_total
+#print axioms NspFormalization.BipartiteComponents.left_colourInvariant
+#print axioms NspFormalization.BipartiteComponents.right_colourInvariant
+#print axioms NspFormalization.BipartiteComponents.orbitalEquiv_equivariant
+#print axioms NspFormalization.BipartiteComponents.orbital_transportCut_invariant
