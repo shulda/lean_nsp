@@ -613,3 +613,14 @@ import NspFormalization
 #print axioms NspFormalization.StrongModules.real_triple_align
 #print axioms NspFormalization.StrongModules.real_strong_cut
 #print axioms NspFormalization.StrongModules.proper_strong_cut
+
+#print axioms NspFormalization.StandardPPTime.positive_correct
+#print axioms NspFormalization.StandardPPTime.positive_time
+#print axioms NspFormalization.StandardPPTime.raw_correct
+#print axioms NspFormalization.StandardPPTime.raw_time
+#print axioms NspFormalization.StandardPPTime.compile_correct
+#print axioms NspFormalization.StandardPPTime.compile_time
+#print axioms NspFormalization.StandardPPTime.reducible
+#print axioms NspFormalization.StandardPPTime.nae_hard
+#print axioms NspFormalization.StandardPPTime.nae_complete
+#print axioms Cslib.Complexity.NAEEUThreeSAT_npHard
