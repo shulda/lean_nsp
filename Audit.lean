@@ -1074,3 +1074,24 @@ import NspFormalization
 #print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
 #print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
 #print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
+
+#print axioms NspFormalization.PrimitiveForks.slice_full
+#print axioms NspFormalization.PrimitiveForks.all_slices
+#print axioms NspFormalization.PrimitiveForks.orbital_equivalence_full
+#print axioms NspFormalization.PrimitiveForks.weak_trans
+#print axioms NspFormalization.PrimitiveForks.lower_chain_of_no_fork
+#print axioms NspFormalization.PrimitiveForks.downset_same
+#print axioms NspFormalization.PrimitiveForks.rectangle
+#print axioms NspFormalization.PrimitiveForks.down_fork
+#print axioms NspFormalization.PrimitiveForks.up_fork
+#print axioms NspFormalization.PrimitiveForks.head_move_exists
+#print axioms NspFormalization.PrimitiveForks.tail_move_exists
+#print axioms NspFormalization.PrimitiveForks.move_symm
+#print axioms NspFormalization.PrimitiveForks.endpoint_connected
+#print axioms NspFormalization.PrimitiveForks.fresh_over_two
+#print axioms NspFormalization.PrimitiveForks.native_endpoint_connected
+#print axioms NspFormalization.PrimitiveForks.closure_edge
+#print axioms NspFormalization.PrimitiveForks.closure_le
+#print axioms NspFormalization.PrimitiveForks.closure_strict
+#print axioms NspFormalization.PrimitiveForks.closure_invariant
+#print axioms NspFormalization.PrimitiveForks.closure_choice
