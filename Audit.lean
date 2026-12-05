@@ -945,3 +945,20 @@ import NspFormalization
 #print axioms NspFormalization.TopCuts.quotient_map_unique
 #print axioms NspFormalization.TopCuts.top_transport_unique
 #print axioms NspFormalization.TopCuts.proper_quotient_infinite
+
+#print axioms NspFormalization.ActualCutForest.CutIndex.invariant
+#print axioms NspFormalization.ActualCutForest.CutIndex.floor
+#print axioms NspFormalization.ActualCutForest.CutIndex.proper
+#print axioms NspFormalization.ActualCutForest.CutIndex.finite
+#print axioms NspFormalization.ActualCutForest.CutIndex.transitive
+#print axioms NspFormalization.ActualCutForest.CutIndex.nonempty
+#print axioms NspFormalization.ActualCutForest.CutIndex.map_surj
+#print axioms NspFormalization.ActualCutForest.CutIndex.factor_alternatives
+#print axioms NspFormalization.ActualCutForest.CutIndex.map_unique
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_refl
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_trans
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_chain
+#print axioms NspFormalization.ActualCutForest.CutIndex.kind_eq_iff
+#print axioms NspFormalization.ActualCutForest.CutIndex.kind_finite
+#print axioms NspFormalization.ActualCutForest.CutIndex.upper_chain
+#print axioms NspFormalization.ActualCutForest.CutIndex.cutEquiv_of_maps
