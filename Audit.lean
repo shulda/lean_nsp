@@ -1046,3 +1046,12 @@ import NspFormalization
 #print axioms NspFormalization.OwnerFrameAlgebraicity.real_map_unique
 #print axioms NspFormalization.OwnerFrameAlgebraicity.real_anchor_fixed
 #print axioms NspFormalization.OwnerFrameAlgebraicity.unary_owner_iff_map
+
+#print axioms NspFormalization.UnaryRealAlgebraicity.bounded
+#print axioms NspFormalization.UnaryRealAlgebraicity.unary_algebraicity
+
+#print axioms NspFormalization.RealFrameActions.alg_iff_orbit
+#print axioms NspFormalization.RealFrameActions.tupleFrame
+#print axioms NspFormalization.RealFrameActions.mem_tupleFrame
+#print axioms NspFormalization.RealFrameActions.fixes_tupleFrame
+#print axioms NspFormalization.RealFrameActions.tuple_unary
