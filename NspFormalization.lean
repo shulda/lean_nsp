@@ -128,3 +128,9 @@ import NspFormalization.StandardSortFactors
 import NspFormalization.RootedPacketGrid
 
 import NspFormalization.PacketSquares
+
+import NspFormalization.RootedMaps
+
+import NspFormalization.RootedPacketCuts
+
+import NspFormalization.TopCuts
