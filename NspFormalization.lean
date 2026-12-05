@@ -94,3 +94,5 @@ import NspFormalization.FiniteSortDetachment
 import NspFormalization.MixedFiniteFibres
 
 import NspFormalization.StandardLeafTable
+import NspFormalization.SortAliases
+import NspFormalization.StandardNetwork
