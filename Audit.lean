@@ -945,3 +945,7 @@ import NspFormalization
 #print axioms NspFormalization.TopCuts.quotient_map_unique
 #print axioms NspFormalization.TopCuts.top_transport_unique
 #print axioms NspFormalization.TopCuts.proper_quotient_infinite
+
+#print axioms NspFormalization.RootedOwnerOrbits.lines_outside
+#print axioms NspFormalization.RootedOwnerOrbits.finite_owner_orbit_singleton
+#print axioms NspFormalization.RootedOwnerOrbits.owner_fixed
