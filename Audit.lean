@@ -945,3 +945,31 @@ import NspFormalization
 #print axioms NspFormalization.TopCuts.quotient_map_unique
 #print axioms NspFormalization.TopCuts.top_transport_unique
 #print axioms NspFormalization.TopCuts.proper_quotient_infinite
+
+#print axioms NspFormalization.StandardRootedBridge.injection_cases
+#print axioms NspFormalization.StandardRootedBridge.small_rooted_cut
+#print axioms NspFormalization.StandardRootedBridge.rooted_bridge
+
+#print axioms NspFormalization.TopSlice.Chart.forward_value
+#print axioms NspFormalization.TopSlice.Chart.backward_value
+#print axioms NspFormalization.TopSlice.Chart.move_preserves
+#print axioms NspFormalization.TopSlice.Chart.pair_same_value
+#print axioms NspFormalization.TopSlice.Chart.triangleNormal
+#print axioms NspFormalization.TopSlice.Chart.homogeneous
+#print axioms NspFormalization.TopSlice.Chart.kernel_invariant
+#print axioms NspFormalization.TopSlice.Chart.liftCut_refines
+#print axioms NspFormalization.TopSlice.Chart.liftCut_restrict
+#print axioms NspFormalization.TopSlice.Chart.liftCut_injective
+#print axioms NspFormalization.TopSlice.Chart.cutCount_decreases
+#print axioms NspFormalization.TopSlice.Chart.cutCount_le
+#print axioms NspFormalization.TopSlice.Chart.totalCutCount_decreases
+
+#print axioms NspFormalization.TopLocalization.fixed_iff_root_constant
+#print axioms NspFormalization.TopLocalization.infinite_source_of_equiv
+#print axioms NspFormalization.TopLocalization.matched_top_of_fixed
+#print axioms NspFormalization.TopLocalization.indispensable_anchor
+#print axioms NspFormalization.TopLocalization.coherent
+
+#print axioms NspFormalization.RootedOwnerOrbits.lines_outside
+#print axioms NspFormalization.RootedOwnerOrbits.finite_owner_orbit_singleton
+#print axioms NspFormalization.RootedOwnerOrbits.owner_fixed
