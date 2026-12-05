@@ -1,0 +1,8 @@
+{
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "lean_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+  "linux_release_sha256": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d",
+  "frontier_commit": "1ad13ad53edd5ed9a18d9ad0979226b169304bbd",
+  "cslib_commit": "5d861be63267a0680e6123f6a0e90a56b4c9fc22",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+}

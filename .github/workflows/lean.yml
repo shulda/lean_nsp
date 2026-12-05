@@ -1,5 +1,4 @@
 name: Lean CI
-
 on:
   push:
     branches: [main]
@@ -8,18 +7,16 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
+      - 'tools/**'
       - '.github/workflows/lean.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: lean-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-
 jobs:
   source-snapshot:
     runs-on: ubuntu-24.04
@@ -40,10 +37,26 @@ jobs:
           retention-days: 30
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          fetch-depth: 0
+      - name: Determine whether to refresh the offline bundle
+        id: refresh
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          refresh=false
+          if [[ "$EVENT" == workflow_dispatch || -z "$BASE" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            refresh=true
+          elif git diff --name-only "$BASE" HEAD | grep -E '^(lean-toolchain|lakefile\.toml|lake-manifest\.json|ExternalSmoke\.lean|tools/(toolchain-lock\.json|offline-imports\.txt|dependency-roots\.py|verify-pins\.py|prepare-dependencies\.sh|pack-offline\.py|link-offline\.sh|restore-offline-v2\.sh|init-local-workspace\.sh|package-and-test-offline\.sh|check-external-axioms\.py)|\.github/workflows/lean\.yml)$' > /dev/null; then
+            refresh=true
+          fi
+          echo "bundle=$refresh" >> "$GITHUB_OUTPUT"
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865
         with:
           auto-config: false
           build: false
@@ -51,23 +64,28 @@ jobs:
           lint: false
           use-github-cache: false
           use-mathlib-cache: false
-      - name: Materialize pinned dependencies
-        run: |
-          lake env true
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
-      - name: Fetch targeted Mathlib cache
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t roots < <(grep -hE '^import Mathlib\.' NspFormalization.lean NspFormalization/*.lean | awk '{for (i=2;i<=NF;i++) print $i}' | sort -u)
-          test "${#roots[@]}" -gt 0
-          lake exe cache get "${roots[@]}"
+      - name: Materialize dependency sources
+        run: lake env true
+      - uses: actions/cache/restore@v4
+        id: dep-cache
+        with:
+          path: .lake/packages/*/.lake/build
+          key: nsp-deps-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('tools/offline-imports.txt') }}
+          restore-keys: |
+            nsp-deps-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Prepare pinned dependency closure
+        run: bash tools/prepare-dependencies.sh
       - name: Build
         run: lake --wfail --rehash build
       - name: Audit
         run: lake env lean Audit.lean
+      - name: External theorem smoke and axiom audit
+        run: |
+          set -o pipefail
+          lake env lean ExternalSmoke.lean | tee external-audit.log
+          python3 tools/check-external-axioms.py ExternalSmoke.lean external-audit.log
       - name: Transitive axiom audit
-        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865
         with:
           auto-config: false
           build: false
@@ -78,8 +96,129 @@ jobs:
           axiom-audit: true
           axiom-audit-root: NspFormalization
           axiom-audit-allow: propext,Classical.choice,Quot.sound
+      - uses: actions/cache/save@v4
+        if: steps.dep-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: .lake/packages/*/.lake/build
+          key: ${{ steps.dep-cache.outputs.cache-primary-key }}
+      - name: Build and verify offline bundle in clean network namespace
+        if: steps.refresh.outputs.bundle == 'true'
+        id: bundle
+        run: bash tools/package-and-test-offline.sh
       - uses: actions/upload-artifact@v4
         with:
           name: pinned-lake-manifest
-          path: lake-manifest.json
+          path: |
+            lake-manifest.json
+            tools/toolchain-lock.json
+            external-audit.log
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 0
+        with:
+          name: offline-v2-part-00
+          path: .offline-out/part-00/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 1
+        with:
+          name: offline-v2-part-01
+          path: .offline-out/part-01/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 2
+        with:
+          name: offline-v2-part-02
+          path: .offline-out/part-02/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 3
+        with:
+          name: offline-v2-part-03
+          path: .offline-out/part-03/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 4
+        with:
+          name: offline-v2-part-04
+          path: .offline-out/part-04/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 5
+        with:
+          name: offline-v2-part-05
+          path: .offline-out/part-05/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 6
+        with:
+          name: offline-v2-part-06
+          path: .offline-out/part-06/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 7
+        with:
+          name: offline-v2-part-07
+          path: .offline-out/part-07/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 8
+        with:
+          name: offline-v2-part-08
+          path: .offline-out/part-08/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 9
+        with:
+          name: offline-v2-part-09
+          path: .offline-out/part-09/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 10
+        with:
+          name: offline-v2-part-10
+          path: .offline-out/part-10/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.parts != '' && fromJSON(steps.bundle.outputs.parts) > 11
+        with:
+          name: offline-v2-part-11
+          path: .offline-out/part-11/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

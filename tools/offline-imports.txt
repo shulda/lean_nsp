@@ -1,0 +1,10 @@
+# Additional modules to prebuild and export, one full module name per line.
+# Direct external imports in NspFormalization/*.lean are included automatically.
+CslibFrontier.Computability.Complexity.Problems.ThreeSAT
+CslibFrontier.Computability.Complexity.Problems.NAEThreeSAT
+CslibFrontier.Computability.Complexity.Problems.Coloring
+CslibFrontier.Computability.Complexity.Problems.CSP.FiniteDomain.Basic
+CslibFrontier.Computability.Complexity.Problems.CSP.FiniteDomain.InvPol
+CslibFrontier.Computability.Complexity.Problems.CSP.FiniteDomain.Reduction
+CslibFrontier.Computability.Complexity.Problems.CSP.Schaefer
+CslibFrontier.Logics.Polymorphism
