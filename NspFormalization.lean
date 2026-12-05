@@ -134,3 +134,5 @@ import NspFormalization.RootedMaps
 import NspFormalization.RootedPacketCuts
 
 import NspFormalization.TopCuts
+
+import NspFormalization.TopLocalization

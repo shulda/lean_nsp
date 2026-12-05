@@ -945,3 +945,9 @@ import NspFormalization
 #print axioms NspFormalization.TopCuts.quotient_map_unique
 #print axioms NspFormalization.TopCuts.top_transport_unique
 #print axioms NspFormalization.TopCuts.proper_quotient_infinite
+
+#print axioms NspFormalization.TopLocalization.fixed_iff_root_constant
+#print axioms NspFormalization.TopLocalization.infinite_source_of_equiv
+#print axioms NspFormalization.TopLocalization.matched_top_of_fixed
+#print axioms NspFormalization.TopLocalization.indispensable_anchor
+#print axioms NspFormalization.TopLocalization.coherent
