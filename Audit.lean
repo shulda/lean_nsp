@@ -708,3 +708,21 @@ import NspFormalization
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_preserves
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_injective
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_canonical
+
+#print axioms NspFormalization.RootedComponents.RootConnected.root
+#print axioms NspFormalization.RootedComponents.RootConnected.global
+#print axioms NspFormalization.RootedComponents.cross_iff_rooted
+#print axioms NspFormalization.RootedComponents.defect_cross
+#print axioms NspFormalization.RootedComponents.defect_along
+#print axioms NspFormalization.RootedComponents.good_along
+#print axioms NspFormalization.RootedComponents.good_cross
+#print axioms NspFormalization.RootedComponents.all_good
+#print axioms NspFormalization.RootedComponents.square_of_two
+#print axioms NspFormalization.RootedComponents.good_of_two
+#print axioms NspFormalization.RootedComponents.restricted_total
+#print axioms NspFormalization.RootedComponents.restricted_iff
+#print axioms NspFormalization.RootedComponents.bridge_of_good
+#print axioms NspFormalization.RootedComponents.inclusion
+#print axioms NspFormalization.RootedComponents.componentEquiv_commutes
+#print axioms NspFormalization.RootedComponents.rooting
+#print axioms NspFormalization.RootedComponents.actual_bridge
