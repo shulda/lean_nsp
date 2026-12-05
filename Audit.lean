@@ -945,3 +945,21 @@ import NspFormalization
 #print axioms NspFormalization.TopCuts.quotient_map_unique
 #print axioms NspFormalization.TopCuts.top_transport_unique
 #print axioms NspFormalization.TopCuts.proper_quotient_infinite
+
+#print axioms NspFormalization.StandardRootedBridge.injection_cases
+#print axioms NspFormalization.StandardRootedBridge.small_rooted_cut
+#print axioms NspFormalization.StandardRootedBridge.rooted_bridge
+
+#print axioms NspFormalization.TopSlice.Chart.forward_value
+#print axioms NspFormalization.TopSlice.Chart.backward_value
+#print axioms NspFormalization.TopSlice.Chart.move_preserves
+#print axioms NspFormalization.TopSlice.Chart.pair_same_value
+#print axioms NspFormalization.TopSlice.Chart.triangleNormal
+#print axioms NspFormalization.TopSlice.Chart.homogeneous
+#print axioms NspFormalization.TopSlice.Chart.kernel_invariant
+#print axioms NspFormalization.TopSlice.Chart.liftCut_refines
+#print axioms NspFormalization.TopSlice.Chart.liftCut_restrict
+#print axioms NspFormalization.TopSlice.Chart.liftCut_injective
+#print axioms NspFormalization.TopSlice.Chart.cutCount_decreases
+#print axioms NspFormalization.TopSlice.Chart.cutCount_le
+#print axioms NspFormalization.TopSlice.Chart.totalCutCount_decreases
