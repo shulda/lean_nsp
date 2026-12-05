@@ -405,3 +405,15 @@ import NspFormalization
 #print axioms NspFormalization.IncomparableCuts.common_anchor
 #print axioms NspFormalization.IncomparableCuts.incomparable_obstruction
 #print axioms NspFormalization.IncomparableCuts.comparable
+#print axioms NspFormalization.FiniteSortDetachment.finite_no_three
+#print axioms NspFormalization.FiniteSortDetachment.finite_small
+#print axioms NspFormalization.FiniteSortDetachment.profile_relabel
+#print axioms NspFormalization.FiniteSortDetachment.profile_invariant
+#print axioms NspFormalization.FiniteSortDetachment.two_permutation
+#print axioms NspFormalization.FiniteSortDetachment.two_profiles_obstruction
+#print axioms NspFormalization.FiniteSortDetachment.mixed_constant_small
+#print axioms NspFormalization.FiniteSortDetachment.mixed_constant
+#print axioms NspFormalization.FiniteSortDetachment.mixed_constant_converse
+#print axioms NspFormalization.FiniteSortDetachment.restrict_witness
+#print axioms NspFormalization.FiniteSortDetachment.restrict_sat_iff
+#print axioms NspFormalization.FiniteSortDetachment.finite_infinite_sat_iff
