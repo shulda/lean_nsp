@@ -990,3 +990,22 @@ import NspFormalization
 #print axioms NspFormalization.ActualCutForest.CutIndex.kind_finite
 #print axioms NspFormalization.ActualCutForest.CutIndex.upper_chain
 #print axioms NspFormalization.ActualCutForest.CutIndex.cutEquiv_of_maps
+#print axioms NspFormalization.TopCharts.Match.infinite
+#print axioms NspFormalization.TopCharts.chart_absent
+#print axioms NspFormalization.TopCharts.chart_value
+#print axioms NspFormalization.TopCharts.target_value
+#print axioms NspFormalization.TopCharts.chart_transitive
+#print axioms NspFormalization.TopCharts.targetPoint
+#print axioms NspFormalization.TopCharts.target_kernel
+#print axioms NspFormalization.TopCharts.matched_point
+#print axioms NspFormalization.TopCharts.descent
+#print axioms NspFormalization.StandardTopSlice.extras_atom
+#print axioms NspFormalization.StandardTopSlice.wellFormed
+#print axioms NspFormalization.StandardTopSlice.forget_sem
+#print axioms NspFormalization.StandardTopSlice.act_sem
+#print axioms NspFormalization.StandardTopSlice.correct
+#print axioms NspFormalization.StandardTopSlice.compile_time
+#print axioms NspFormalization.StandardTopSlice.reducible
+#print axioms NspFormalization.StandardTopSlice.nonhard
+
+#print axioms NspFormalization.StandardRootedCuts.rooted_cut
