@@ -990,3 +990,13 @@ import NspFormalization
 #print axioms NspFormalization.ActualCutForest.CutIndex.kind_finite
 #print axioms NspFormalization.ActualCutForest.CutIndex.upper_chain
 #print axioms NspFormalization.ActualCutForest.CutIndex.cutEquiv_of_maps
+
+#print axioms NspFormalization.OwnerFrameAlgebraicity.fixingTuple
+#print axioms NspFormalization.OwnerFrameAlgebraicity.orbit_finite_mono
+#print axioms NspFormalization.OwnerFrameAlgebraicity.orbit_finite_transport
+#print axioms NspFormalization.OwnerFrameAlgebraicity.lift_unary
+#print axioms NspFormalization.OwnerFrameAlgebraicity.unary_algebraic_finite
+#print axioms NspFormalization.OwnerFrameAlgebraicity.owner_frame_unary
+#print axioms NspFormalization.OwnerFrameAlgebraicity.real_map_unique
+#print axioms NspFormalization.OwnerFrameAlgebraicity.real_anchor_fixed
+#print axioms NspFormalization.OwnerFrameAlgebraicity.unary_owner_iff_map

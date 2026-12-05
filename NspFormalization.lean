@@ -144,3 +144,5 @@ import NspFormalization.TopLocalization
 import NspFormalization.RootedOwnerOrbits
 
 import NspFormalization.ActualCutForest
+
+import NspFormalization.OwnerFrameAlgebraicity
