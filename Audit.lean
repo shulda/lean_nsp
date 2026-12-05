@@ -1074,3 +1074,15 @@ import NspFormalization
 #print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
 #print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
 #print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
+
+#print axioms NspFormalization.OrderedRootActions.no_endpoints
+#print axioms NspFormalization.OrderedRootActions.intrinsic_dense
+#print axioms NspFormalization.OrderedRootActions.rootAction_val
+#print axioms NspFormalization.OrderedRootActions.pair_align
+#print axioms NspFormalization.OrderedRootActions.root_transitive
+#print axioms NspFormalization.OrderedRootActions.root_finite_pairs
+#print axioms NspFormalization.OrderedRootActions.root_primitive
+#print axioms NspFormalization.OrderedRootActions.root_intrinsic_dense
+#print axioms NspFormalization.OrderedRootActions.root_no_endpoints
+#print axioms NspFormalization.OrderedRootActions.root_infinite
+#print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
