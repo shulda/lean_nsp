@@ -1074,3 +1074,19 @@ import NspFormalization
 #print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
 #print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
 #print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
+
+#print axioms NspFormalization.DenseGapCuts.mem_pull
+#print axioms NspFormalization.DenseGapCuts.pull_injective
+#print axioms NspFormalization.DenseGapCuts.pull_equivariant
+#print axioms NspFormalization.DenseGapCuts.dense_order
+#print axioms NspFormalization.DenseGapCuts.no_min_order
+#print axioms NspFormalization.DenseGapCuts.no_max_order
+#print axioms NspFormalization.DenseGapCuts.cut_eq_principal
+#print axioms NspFormalization.DenseGapCuts.bounded_above_all
+#print axioms NspFormalization.DenseGapCuts.bounded_below_all
+#print axioms NspFormalization.DenseGapCuts.sup_equivariant
+#print axioms NspFormalization.DenseGapCuts.inf_equivariant
+#print axioms NspFormalization.DenseGapCuts.ends_right
+#print axioms NspFormalization.DenseGapCuts.ends_left
+#print axioms NspFormalization.DenseGapCuts.same_colour_inside
+#print axioms NspFormalization.DenseGapCuts.dense_partition
