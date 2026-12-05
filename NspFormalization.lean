@@ -150,3 +150,5 @@ import NspFormalization.TopCharts
 import NspFormalization.StandardTopSlice
 
 import NspFormalization.StandardRootedCuts
+
+import NspFormalization.RealAlgebraicity
