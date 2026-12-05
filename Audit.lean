@@ -1111,3 +1111,10 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveForks.closure_strict
 #print axioms NspFormalization.PrimitiveForks.closure_invariant
 #print axioms NspFormalization.PrimitiveForks.closure_choice
+
+#print axioms NspFormalization.PrimitiveForkSigns.sign_stable
+#print axioms NspFormalization.PrimitiveForkSigns.replace_walk
+#print axioms NspFormalization.PrimitiveForkSigns.sign_uniform
+#print axioms NspFormalization.PrimitiveForkSigns.realize_sign_triangle
+#print axioms NspFormalization.PrimitiveForkSigns.rule_nae
+#print axioms NspFormalization.PrimitiveForkSigns.partial_order_total
