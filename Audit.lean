@@ -838,3 +838,22 @@ import NspFormalization
 #print axioms NspFormalization.SelfSquares.quotientCombine
 #print axioms NspFormalization.SelfSquares.quotientCombine_injective
 #print axioms NspFormalization.SelfSquares.rooted_grid
+
+#print axioms NspFormalization.RootedCuts.generated
+#print axioms NspFormalization.RootedCuts.generated_edge
+#print axioms NspFormalization.RootedCuts.generated_least
+#print axioms NspFormalization.RootedCuts.generated_invariant
+#print axioms NspFormalization.RootedCuts.square_le_generated
+#print axioms NspFormalization.RootedCuts.GoodType
+#print axioms NspFormalization.RootedCuts.copy_inside
+#print axioms NspFormalization.RootedCuts.identifies_generated
+#print axioms NspFormalization.RootedCuts.pair_align_rooted
+#print axioms NspFormalization.RootedCuts.RootInvariant
+#print axioms NspFormalization.RootedCuts.colour_invariant_of_rootInvariant
+#print axioms NspFormalization.RootedCuts.classify
+#print axioms NspFormalization.RootedCuts.localPalette
+#print axioms NspFormalization.RootedCuts.pair_align
+#print axioms NspFormalization.RootedCuts.goodType_of_injection
+#print axioms NspFormalization.RootedCuts.rooted_cut
+#print axioms NspFormalization.RootedCuts.bipartite_good_of_goodType
+#print axioms NspFormalization.RootedCuts.rooted_bridge
