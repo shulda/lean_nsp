@@ -1055,3 +1055,7 @@ import NspFormalization
 #print axioms NspFormalization.RealFrameActions.mem_tupleFrame
 #print axioms NspFormalization.RealFrameActions.fixes_tupleFrame
 #print axioms NspFormalization.RealFrameActions.tuple_unary
+
+#print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
+#print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
+#print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
