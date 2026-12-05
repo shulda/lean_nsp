@@ -442,3 +442,23 @@ import NspFormalization
 #print axioms NspFormalization.MixedFiniteFibres.algebraic_refl
 #print axioms NspFormalization.MixedFiniteFibres.algebraic_trans
 #print axioms NspFormalization.MixedFiniteFibres.algebraic_of_equivariant
+
+#print axioms NspFormalization.StandardNetwork.encRel
+#print axioms NspFormalization.StandardNetwork.encoding
+#print axioms NspFormalization.StandardNetwork.guard_iff
+#print axioms NspFormalization.StandardNetwork.edge_iff
+#print axioms NspFormalization.StandardNetwork.compileWith_correct
+#print axioms NspFormalization.StandardNetwork.name_injective
+#print axioms NspFormalization.StandardNetwork.name_lt
+#print axioms NspFormalization.StandardNetwork.compile_correct
+#print axioms NspFormalization.StandardNetwork.empty_problem
+#print axioms NspFormalization.StandardNetwork.sat_empty_carrier
+#print axioms NspFormalization.StandardNetwork.Atom.parse_of_arity
+#print axioms NspFormalization.StandardNetwork.atoms_roundtrip
+#print axioms NspFormalization.StandardNetwork.tagsAgree_iff
+#print axioms NspFormalization.StandardNetwork.nameOf_injective
+#print axioms NspFormalization.StandardNetwork.atoms_correct
+#print axioms NspFormalization.StandardNetwork.problem_iff
+#print axioms NspFormalization.StandardNetwork.problem_iff_valid
+#print axioms NspFormalization.StandardNetwork.decode_enum_length_le
+#print axioms NspFormalization.StandardNetwork.compileEncodedWith_correct
