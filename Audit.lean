@@ -1059,3 +1059,18 @@ import NspFormalization
 #print axioms NspFormalization.UnaryOwnerAlgebraicity.unary_algebraicity
 #print axioms NspFormalization.UnaryOwnerAlgebraicity.global_map_of_frame_fixed
 #print axioms NspFormalization.UnaryOwnerAlgebraicity.rooted_map_extends
+
+#print axioms NspFormalization.RootedInduced.restrict
+#print axioms NspFormalization.RootedInduced.normal
+#print axioms NspFormalization.RootedInduced.homogeneous
+#print axioms NspFormalization.RootedInduced.primitive
+#print axioms NspFormalization.StandardRootedInduced.spokes_eq
+#print axioms NspFormalization.StandardRootedInduced.wellFormed
+#print axioms NspFormalization.StandardRootedInduced.correct
+#print axioms NspFormalization.StandardRootedInduced.compile_time
+#print axioms NspFormalization.StandardRootedInduced.reducible
+#print axioms NspFormalization.StandardRootedInduced.nonhard
+
+#print axioms NspFormalization.SelfOwnerFreshness.algebraic_iff_frame
+#print axioms NspFormalization.SelfOwnerFreshness.infinite_owner_orbit
+#print axioms NspFormalization.SelfOwnerFreshness.avoid_owners
