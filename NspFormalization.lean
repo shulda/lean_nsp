@@ -160,3 +160,8 @@ import NspFormalization.UnaryRealAlgebraicity
 import NspFormalization.RealFrameActions
 
 import NspFormalization.UnaryOwnerAlgebraicity
+
+import NspFormalization.RootedInduced
+import NspFormalization.StandardRootedInduced
+
+import NspFormalization.SelfOwnerFreshness
