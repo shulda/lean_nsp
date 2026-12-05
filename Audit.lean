@@ -908,3 +908,8 @@ import NspFormalization
 #print axioms NspFormalization.PacketSquares.largest_external_square
 #print axioms NspFormalization.PacketSquares.max_square_above_packet
 #print axioms NspFormalization.PacketSquares.external_square_dominance
+
+#print axioms NspFormalization.RootedPacketCuts.generated_mate
+#print axioms NspFormalization.RootedPacketCuts.generated_identity
+#print axioms NspFormalization.RootedPacketCuts.identifies_external_generated
+#print axioms NspFormalization.RootedPacketCuts.rooted_cut
