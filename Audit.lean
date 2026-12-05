@@ -973,3 +973,20 @@ import NspFormalization
 #print axioms NspFormalization.RootedOwnerOrbits.lines_outside
 #print axioms NspFormalization.RootedOwnerOrbits.finite_owner_orbit_singleton
 #print axioms NspFormalization.RootedOwnerOrbits.owner_fixed
+
+#print axioms NspFormalization.ActualCutForest.CutIndex.invariant
+#print axioms NspFormalization.ActualCutForest.CutIndex.floor
+#print axioms NspFormalization.ActualCutForest.CutIndex.proper
+#print axioms NspFormalization.ActualCutForest.CutIndex.finite
+#print axioms NspFormalization.ActualCutForest.CutIndex.transitive
+#print axioms NspFormalization.ActualCutForest.CutIndex.nonempty
+#print axioms NspFormalization.ActualCutForest.CutIndex.map_surj
+#print axioms NspFormalization.ActualCutForest.CutIndex.factor_alternatives
+#print axioms NspFormalization.ActualCutForest.CutIndex.map_unique
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_refl
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_trans
+#print axioms NspFormalization.ActualCutForest.CutIndex.ancestor_chain
+#print axioms NspFormalization.ActualCutForest.CutIndex.kind_eq_iff
+#print axioms NspFormalization.ActualCutForest.CutIndex.kind_finite
+#print axioms NspFormalization.ActualCutForest.CutIndex.upper_chain
+#print axioms NspFormalization.ActualCutForest.CutIndex.cutEquiv_of_maps
