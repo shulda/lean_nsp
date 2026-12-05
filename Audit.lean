@@ -908,3 +908,17 @@ import NspFormalization
 #print axioms NspFormalization.PacketSquares.largest_external_square
 #print axioms NspFormalization.PacketSquares.max_square_above_packet
 #print axioms NspFormalization.PacketSquares.external_square_dominance
+
+#print axioms NspFormalization.TopSlice.Chart.forward_value
+#print axioms NspFormalization.TopSlice.Chart.backward_value
+#print axioms NspFormalization.TopSlice.Chart.move_preserves
+#print axioms NspFormalization.TopSlice.Chart.pair_same_value
+#print axioms NspFormalization.TopSlice.Chart.triangleNormal
+#print axioms NspFormalization.TopSlice.Chart.homogeneous
+#print axioms NspFormalization.TopSlice.Chart.kernel_invariant
+#print axioms NspFormalization.TopSlice.Chart.liftCut_refines
+#print axioms NspFormalization.TopSlice.Chart.liftCut_restrict
+#print axioms NspFormalization.TopSlice.Chart.liftCut_injective
+#print axioms NspFormalization.TopSlice.Chart.cutCount_decreases
+#print axioms NspFormalization.TopSlice.Chart.cutCount_le
+#print axioms NspFormalization.TopSlice.Chart.totalCutCount_decreases
