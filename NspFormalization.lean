@@ -144,3 +144,9 @@ import NspFormalization.TopLocalization
 import NspFormalization.RootedOwnerOrbits
 
 import NspFormalization.ActualCutForest
+
+import NspFormalization.TopCharts
+
+import NspFormalization.StandardTopSlice
+
+import NspFormalization.StandardRootedCuts
