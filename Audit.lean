@@ -838,3 +838,21 @@ import NspFormalization
 #print axioms NspFormalization.SelfSquares.quotientCombine
 #print axioms NspFormalization.SelfSquares.quotientCombine_injective
 #print axioms NspFormalization.SelfSquares.rooted_grid
+
+#print axioms NspFormalization.RootedPacketGrid.ownerCut
+#print axioms NspFormalization.RootedPacketGrid.representative_related
+#print axioms NspFormalization.RootedPacketGrid.ownerCut_iff
+#print axioms NspFormalization.RootedPacketGrid.ownerCut_invariant
+#print axioms NspFormalization.RootedPacketGrid.external_colour
+#print axioms NspFormalization.RootedPacketGrid.GoodOutside
+#print axioms NspFormalization.RootedPacketGrid.goodOutside_of_injection
+#print axioms NspFormalization.RootedPacketGrid.pinnedSection
+#print axioms NspFormalization.RootedPacketGrid.owner_pinnedSection
+#print axioms NspFormalization.RootedPacketGrid.pinnedSection_left
+#print axioms NspFormalization.RootedPacketGrid.pinnedSection_right
+#print axioms NspFormalization.RootedPacketGrid.section_walk
+#print axioms NspFormalization.RootedPacketGrid.copy_distinct_owners
+#print axioms NspFormalization.RootedPacketGrid.packet_refines_of_external
+#print axioms NspFormalization.RootedPacketGrid.external_neighbour
+#print axioms NspFormalization.RootedPacketGrid.bipartite_good_of_goodOutside
+#print axioms NspFormalization.RootedPacketGrid.rooted_bridge
