@@ -114,3 +114,5 @@ import NspFormalization.RootedGrid
 import NspFormalization.RootedComponents
 import NspFormalization.StandardModuleFactors
 import NspFormalization.ModuleFreeInjection
+
+import NspFormalization.OneSortInjection

@@ -780,3 +780,6 @@ import NspFormalization
 #print axioms NspFormalization.ModuleFreeInjection.lexTarget_order
 #print axioms NspFormalization.ModuleFreeInjection.pure_order_injection
 #print axioms NspFormalization.ModuleFreeInjection.base_injection
+
+#print axioms NspFormalization.OneSortInjection.injection_of_nonhard
+#print axioms NspFormalization.OneSortInjection.injection_of_nonhard_no_matching
