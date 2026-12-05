@@ -662,3 +662,9 @@ import NspFormalization
 #print axioms NspFormalization.ModuleDecomposition.singleton_pure
 #print axioms NspFormalization.ModuleDecomposition.real_components_invariant
 #print axioms NspFormalization.ModuleDecomposition.decompose
+#print axioms NspFormalization.RootedSquares.sameRoot_iff_orbit
+#print axioms NspFormalization.RootedSquares.common_neighbour
+#print axioms NspFormalization.RootedSquares.restricted_square_reverse
+#print axioms NspFormalization.RootedSquares.restricted_square
+#print axioms NspFormalization.RootedSquares.rooted_total
+#print axioms NspFormalization.RootedSquares.rooted_squares
