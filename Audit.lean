@@ -1055,3 +1055,7 @@ import NspFormalization
 #print axioms NspFormalization.RealFrameActions.mem_tupleFrame
 #print axioms NspFormalization.RealFrameActions.fixes_tupleFrame
 #print axioms NspFormalization.RealFrameActions.tuple_unary
+
+#print axioms NspFormalization.UnaryOwnerAlgebraicity.unary_algebraicity
+#print axioms NspFormalization.UnaryOwnerAlgebraicity.global_map_of_frame_fixed
+#print axioms NspFormalization.UnaryOwnerAlgebraicity.rooted_map_extends
