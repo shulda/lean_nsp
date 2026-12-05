@@ -662,3 +662,14 @@ import NspFormalization
 #print axioms NspFormalization.ModuleDecomposition.singleton_pure
 #print axioms NspFormalization.ModuleDecomposition.real_components_invariant
 #print axioms NspFormalization.ModuleDecomposition.decompose
+
+#print axioms NspFormalization.StandardNonhard.not_hard_of_not_complete
+#print axioms NspFormalization.StandardNonhard.no_nae
+#print axioms NspFormalization.StandardNonhard.no_mixed_colouring
+#print axioms NspFormalization.StandardNonhard.obstructionFree
+#print axioms NspFormalization.StandardNonhard.detachmentFree
+#print axioms NspFormalization.StandardNonhard.comparable
+#print axioms NspFormalization.StandardNonhard.finite_no_three
+#print axioms NspFormalization.StandardNonhard.mixed_constant
+#print axioms NspFormalization.StandardNonhard.algebraic_no_three
+#print axioms NspFormalization.StandardNonhard.exclusions_of_not_complete
