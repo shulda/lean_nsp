@@ -708,3 +708,15 @@ import NspFormalization
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_preserves
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_injective
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_canonical
+
+#print axioms NspFormalization.StandardModuleFactors.translate_wellFormed
+#print axioms NspFormalization.StandardModuleFactors.translate_correct
+#print axioms NspFormalization.StandardModuleFactors.translate_time
+#print axioms NspFormalization.StandardModuleFactors.class_correct
+#print axioms NspFormalization.StandardModuleFactors.quotient_reducible
+#print axioms NspFormalization.StandardModuleFactors.classCompile_time
+#print axioms NspFormalization.StandardModuleFactors.class_reducible
+#print axioms NspFormalization.StandardModuleFactors.quotient_nonhard
+#print axioms NspFormalization.StandardModuleFactors.class_nonhard
+#print axioms NspFormalization.StandardModuleFactors.quotient_obstructionFree
+#print axioms NspFormalization.StandardModuleFactors.class_obstructionFree
