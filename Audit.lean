@@ -599,3 +599,17 @@ import NspFormalization
 #print axioms NspFormalization.StandardCertificateTime.compileTotal_time
 #print axioms NspFormalization.StandardCertificateTime.polyTimeReducible
 #print axioms NspFormalization.StandardCertificateTime.mem_NP
+
+#print axioms NspFormalization.StrongModules.module_translate
+#print axioms NspFormalization.StrongModules.strong_translate
+#print axioms NspFormalization.StrongModules.commonSetoid
+#print axioms NspFormalization.StrongModules.common_module
+#print axioms NspFormalization.StrongModules.chain_of_common
+#print axioms NspFormalization.StrongModules.earlier_colours
+#print axioms NspFormalization.StrongModules.increasing_colours
+#print axioms NspFormalization.StrongModules.tail_module
+#print axioms NspFormalization.StrongModules.common_class_eq
+#print axioms NspFormalization.StrongModules.strong_block
+#print axioms NspFormalization.StrongModules.real_triple_align
+#print axioms NspFormalization.StrongModules.real_strong_cut
+#print axioms NspFormalization.StrongModules.proper_strong_cut
