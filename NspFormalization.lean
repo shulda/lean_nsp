@@ -110,3 +110,7 @@ import NspFormalization.ModuleDecomposition
 import NspFormalization.RootedSquares
 import NspFormalization.StandardNonhard
 import NspFormalization.ModuleFactors
+import NspFormalization.RootedGrid
+import NspFormalization.RootedComponents
+import NspFormalization.StandardModuleFactors
+import NspFormalization.ModuleFreeInjection
