@@ -872,3 +872,21 @@ import NspFormalization
 #print axioms NspFormalization.StandardSortFactors.owner_nonhard
 #print axioms NspFormalization.StandardSortFactors.self_injection
 #print axioms NspFormalization.StandardSortFactors.owner_injection
+
+#print axioms NspFormalization.PacketSquares.external_iff
+#print axioms NspFormalization.PacketSquares.occurs_iff
+#print axioms NspFormalization.PacketSquares.out_pullback
+#print axioms NspFormalization.PacketSquares.in_pullback
+#print axioms NspFormalization.PacketSquares.mate_square
+#print axioms NspFormalization.PacketSquares.packet_le_out
+#print axioms NspFormalization.PacketSquares.packet_le_in
+#print axioms NspFormalization.PacketSquares.external_out_contains
+#print axioms NspFormalization.PacketSquares.external_in_contains
+#print axioms NspFormalization.PacketSquares.external_squares_equal
+#print axioms NspFormalization.PacketSquares.external_squares_nested
+#print axioms NspFormalization.PacketSquares.external_monoLine_three
+#print axioms NspFormalization.PacketSquares.external_monoLine
+#print axioms NspFormalization.PacketSquares.external_class_monoLine
+#print axioms NspFormalization.PacketSquares.largest_external_square
+#print axioms NspFormalization.PacketSquares.max_square_above_packet
+#print axioms NspFormalization.PacketSquares.external_square_dominance
