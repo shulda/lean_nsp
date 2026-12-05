@@ -125,3 +125,5 @@ import NspFormalization.SelfSquares
 import NspFormalization.RootedCuts
 
 import NspFormalization.StandardSortFactors
+
+import NspFormalization.RootedMaps

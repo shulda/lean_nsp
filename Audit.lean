@@ -872,3 +872,15 @@ import NspFormalization
 #print axioms NspFormalization.StandardSortFactors.owner_nonhard
 #print axioms NspFormalization.StandardSortFactors.self_injection
 #print axioms NspFormalization.StandardSortFactors.owner_injection
+#print axioms NspFormalization.RootedMaps.restrictedCut
+#print axioms NspFormalization.RootedMaps.read
+#print axioms NspFormalization.RootedMaps.read_injective
+#print axioms NspFormalization.RootedMaps.rootProjection
+#print axioms NspFormalization.RootedMaps.align_pair
+#print axioms NspFormalization.RootedMaps.ReadsEdges
+#print axioms NspFormalization.RootedMaps.map_of_fixed
+#print axioms NspFormalization.RootedMaps.choose_coarsening
+#print axioms NspFormalization.RootedMaps.cutAction
+#print axioms NspFormalization.RootedMaps.NormalForm
+#print axioms NspFormalization.RootedMaps.normal_form
+#print axioms NspFormalization.RootedMaps.proper_of_nonconstant
