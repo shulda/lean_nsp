@@ -973,3 +973,11 @@ import NspFormalization
 #print axioms NspFormalization.RootedOwnerOrbits.lines_outside
 #print axioms NspFormalization.RootedOwnerOrbits.finite_owner_orbit_singleton
 #print axioms NspFormalization.RootedOwnerOrbits.owner_fixed
+#print axioms NspFormalization.StandardTopSlice.extras_atom
+#print axioms NspFormalization.StandardTopSlice.wellFormed
+#print axioms NspFormalization.StandardTopSlice.forget_sem
+#print axioms NspFormalization.StandardTopSlice.act_sem
+#print axioms NspFormalization.StandardTopSlice.correct
+#print axioms NspFormalization.StandardTopSlice.compile_time
+#print axioms NspFormalization.StandardTopSlice.reducible
+#print axioms NspFormalization.StandardTopSlice.nonhard
