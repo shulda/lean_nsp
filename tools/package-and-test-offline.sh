@@ -28,7 +28,7 @@ for p in "${parts[@]}"; do
 done
 rm "$out/bundle.tar.zst"
 # CI verifies restoration and local Lake with networking disabled. Fresh HOME and no online packages.
-sudo unshare --net -- env -i HOME="$scratch/home" PATH=/usr/bin:/bin bash -c '
+sudo unshare --net -- runuser -u "$(id -un)" -- env -i HOME="$scratch/home" PATH=/usr/bin:/bin bash -c '
   set -euo pipefail
   mkdir -p "$1/home"
   bash "$2/tools/restore-offline-v2.sh" "$1/bundle" "$1"/bundle.part-*.zip
