@@ -7,3 +7,4 @@ autoImplicit = false
 
 [[lean_lib]]
 name = "NspFormalization"
+allowNonModules = true

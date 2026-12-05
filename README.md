@@ -1,131 +1,103 @@
 # lean_nsp
 
-Infrastructure for the forthcoming formalization of the NSP results.
+Lean formalization infrastructure. Public files are Lean, tests and technical
+coordination only. Mathematical notes and task records stay in the private
+repository.
 
-## Local offline Lean experiment (2026-12-04)
+## Pinned toolchain and dependencies
 
-**Verified:** the GitHub connector can transfer workflow artifacts into the Chat
-Linux x86-64 execution container. Lean 4.34.1 and a narrow matching Mathlib
-overlay both run locally, without direct Internet access or a CI run for each
-proof edit.
-
-### Reusable artifacts
-
-The toolchain is pinned to Lean 4.34.1 (commit
-`5045d0056413266e57c625dcd7c365b10e377c52`); Mathlib is pinned to
-`d13f23b723b8a846827a245b89c10fc7d3f11612` (v4.34.1).
-
-| Artifact | GitHub artifact ID | Bytes | Expires (UTC date) |
-| --- | ---: | ---: | --- |
-| lean-core-part-00 | 15828110655 | 314573420 | 2027-01-03 |
-| lean-core-part-01 | 15827915899 | 259116834 | 2027-01-03 |
-| mathlib-foundations-linux-x86_64 | 15831625574 | 147202805 | 2027-01-03 |
-
-Source run: https://github.com/shulda/lean_nsp/actions/runs/47307683096
-Split run: https://github.com/shulda/lean_nsp/actions/runs/47307938437
-Foundation overlay run: https://github.com/shulda/lean_nsp/actions/runs/47316152763
-
-Do NOT download the unsplit `lean-core-linux-x86_64` artifact using the
-connector: its size (573689370 bytes) exceeds the observed per-artifact
-limit of 536870912 bytes. The two parts and the overlay can be downloaded
-individually using the connector's documented workflow artifact download
-operation. The resulting ZIP files are mounted into the local execution
-container. No credentials or proxy workarounds are needed.
-
-### Restore in a new container
-
-First check whether the current installation at
-`/mnt/data/lean-nsp-offline/lean/bin/lean` still exists. If not, download the
-three ZIP artifacts listed above, using the repository name
-`shulda/lean_nsp` and artifact IDs. Use their artifact names followed by
-`.zip` as filenames. Copy the checked-in restoration script into the
-container, then run:
+The ordinary Lake configuration pins **Lean 4.37.0-rc1** and CSLib Frontier.
+The latter provides the matching CSLib and Mathlib revisions. See
+`tools/toolchain-lock.json` and `lake-manifest.json` for the precise commits.
+The manifest is authoritative; never run `lake update` in an ordinary proof
+batch. The full public project is checked in hosted Lean CI, including a
+transitive allowlisted axiom audit and the named `ExternalSmoke.lean` audit.
+Do not confuse an external theorem's availability with a completed adapter or
+unconditional theorem in this repository.
 
 ```bash
-bash restore-offline.sh /mnt/data/lean-nsp-offline \
-  /mnt/data/lean-core-part-00.zip \
-  /mnt/data/lean-core-part-01.zip \
-  /mnt/data/mathlib-foundations-linux-x86_64.zip
-export PATH="/mnt/data/lean-nsp-offline/lean/bin:$PATH"
-lean --version
-lake --version
+bash tools/prepare-dependencies.sh
+lake --wfail --rehash build
+lake env lean Audit.lean
+lake env lean ExternalSmoke.lean | tee external-audit.log
+python3 tools/check-external-axioms.py ExternalSmoke.lean external-audit.log
 ```
 
-The destination must initially be empty. All component and reassembled
-archive checksums are verified before extraction. On the first test, a
-single 45-second execution timeout interrupted the final smoke check
-after the restoration had completed; rerunning the two smoke scripts
-in the restored directory independently succeeded. If needed, separate
-restoration and smoke tests into shorter calls (or use an execution
-session).
+The dependency helper verifies every pinned Git checkout and toolchain,
+fetches only the relevant Mathlib cache, and builds only requested CSLib /
+Frontier modules. The main library does not import the entire Frontier
+aggregate. `tools/offline-imports.txt` lists additional external modules to
+prebuild; existing actual direct imports are detected automatically. The
+ordinary CI is the authority for whether an import is valid.
 
-### Evidence and limitations
+## Restore a local offline workspace (Chat container)
 
-- The original workflow verified the upstream toolchain checksum and
-  ran core and Mathlib elaboration tests in an isolated network namespace.
-- The Chat container independently verified the archives and ran both
-  smoke suites (6.2 s and 4.9 s on the first run). Core tests include
-  an imported locally built module and a deliberately invalid theorem.
-- A dependency-free local Lake project importing the precompiled
-  Mathlib overlay via sysroot symlinks built in 3.1 s, with a no-op rebuild
-  in 0.17 s and an edited leaf rebuild in 1.56 s.
-- The local installation occupies about 2.4 GiB for Lean and 546 MiB for
-  the Mathlib overlay. Stripping the native compiler and unused files did
-  not shrink the compressed core archive much compared with the
-  official release. The important improvement is the supported artifact
-  transfer and local iterative checking.
-- Mathlib is not complete. The initial pilot fetched three roots. The
-  expanded foundation artifact additionally includes `Mathlib.Data.Fintype.Pi`,
-  `Mathlib.Data.Fintype.Sigma`, `Mathlib.Data.Fintype.Prod` and
-  `Mathlib.Basic.Countable.Basic`, plus their transitive dependencies.
-  All 5734 overlapping files were byte-identical; 954 files were added.
-  The new artifact replaces (not supplements) the old Mathlib ZIP for a
-  fresh restoration. Add other actual import roots using the matching cache
-  as needed.
-- The sysroot overlay is a local-only convenience, not a substitute
-  for a correctly pinned Mathlib dependency and independent CI in
-  the actual formalization repository. A complete Mathlib Lake project
-  or native C compilation is not tested by this experiment.
-- Artifact retention is finite; the current local container's lifetime
-  across chats is not guaranteed. Before expiry or when adding dependencies,
-  regenerate using the workflow. Future runs should split the core
-  before uploading, rather than doing the separate split run.
+The new bundle is generated by Lean CI on changes to pins, explicit import
+roots, smoke tests or the bundle tooling (also on workflow_dispatch). On a
+new chat, inspect surviving workspaces and installed bundles **before**
+restoring. Never mix v1 (4.34.1) and v2 (4.37.0-rc1) compiled files.
 
-## Local project builds
-
-The pilot Lean library is `NspFormalization`. Its ordinary `lakefile.toml`
-and `lake-manifest.json` pin Mathlib; the offline workspace configuration
-intentionally has no package downloads. Do not commit the scratch workspace's
-manifest or build artifacts in place of the ordinary project files.
-
-A source snapshot artifact from a Lean CI run contains `source.zip`,
-`source.sha256` and `source.commit`. Download the artifact with the GitHub
-connector, verify the SHA-256 and commit, and extract to a fresh directory.
-The archive is the public repository only. A source snapshot can be reused
-by multiple workers; check for newer changes before basing work on it.
+1. Find a **successful** Lean CI run producing `offline-v2-part-00`,
+   `offline-v2-part-01`, ... and `lean-source-snapshot`. Use the artifact
+   list from one run only. Download each `offline-v2-part-NN` via the GitHub
+   connector, with the exact artifact name followed by `.zip`. Each part
+   is at most 300 MiB before ZIP wrapping (below the observed 512 MiB limit).
+2. Download a source snapshot of the intended source commit separately.
+   Verify `source.sha256` and `source.commit` and extract into a fresh
+   source directory. PR CI may use a synthetic merge commit: compare its
+   Git tree to the intended tree, not just the head SHA.
+3. Restore the offline bundle using the v2 scripts from its source checkout.
+   The destination must be empty. Choose a versioned directory if an old
+   toolchain exists. No credentials, direct Internet or package downloads
+   are needed for local proof checking.
 
 ```bash
-bash tools/init-local-workspace.sh /path/to/source /path/to/worker /mnt/data/lean-nsp-offline
+bash tools/restore-offline-v2.sh /mnt/data/lean-nsp-offline-v2 \
+  /mnt/data/offline-v2-part-*.zip
+bash tools/init-local-workspace.sh /path/to/source /path/to/worker \
+  /mnt/data/lean-nsp-offline-v2
 /path/to/worker/lake-local --wfail build
 /path/to/worker/lake-local env lean Audit.lean
+/path/to/worker/lake-local env lean ExternalSmoke.lean
 ```
 
-The initializer refuses to overwrite a nonempty workspace. Each worker
-gets its own source and `.lake` directory; the toolchain and Mathlib overlay
-are shared read-only-in-use. The scratch workspace is for iteration, not a
-replacement for an exact-head CI build with the ordinary manifest.
+Restoration validates all chunk SHA-256 sums, the reassembled archive,
+relocatable overlay links and the Lean commit. Initialization compares the
+source's exact manifest and toolchain lock with the bundle, and checks all
+explicit prefetch modules exist. A bundle from an earlier source commit
+can be reused when pins match and it contains the requested imports. The
+scratch workspace has a dependency-free Lake configuration, not the public
+manifest; never commit its manifest, `.lake` or other build outputs.
 
-The source transfer, two concurrent local clean builds, deliberate invalid
-proof rejection in one worker without affecting the other, and workspace
-initializer all passed on 2026-12-04. The first pilot Lean module and
-its named audit are checked in. Actual cross-chat concurrency and new-chat
-container persistence remain untested.
+The CI bundle job tests the exact archive from scratch inside an isolated
+network namespace and empty HOME, builds the full local library and audits
+external theorems; it also checks rejection of an invalid theorem. The
+archive includes upstream license and notice files for distributed
+components. Core compiler/native SDK and arbitrary unbuilt modules are not
+part of this CLI-only overlay. The original verified v1 recovery instructions
+and artifacts remain in the pre-upgrade commit
+`750de7c8fb6fcba16e55d038beb413f24e6a5ada`.
 
-Only Lean, technical configuration, tests and coordination infrastructure
-belong in this public repository; no private manuscript, proof notes,
-or human mathematical source mapping should be copied here.
+## Request a missing import (both workers)
 
-On 2026-12-04 the expanded bundle was restored into a fresh directory using
-`tools/restore-offline.sh` and successfully built the eight-module library
-from scratch in 10.37 seconds, then passed all named theorem audits.
-The ordinary manifest remains the independent CI authority.
+- Consult the **pinned** external source/API, not an arbitrary current main.
+  First try a small scratch `import Full.Module.Name` / `#check` in the local
+  workspace. A missing `.olean` is an infrastructure issue, not a missing
+  mathematical result. Use the existing standard declaration where it fits.
+- If absent from the offline overlay, coordinate with the integration steward.
+  Add the exact module name to `tools/offline-imports.txt` on an isolated
+  technical branch; do not change versions or use `import CslibFrontier`.
+  The CI job builds its transitive closure and produces a refreshed bundle.
+- Verify exact manifest, artifact checksums, offline build and named theorem
+  audit before using it. Restore to a new directory; do not mutate a bundle
+  under another active worker. If the pins are unchanged, reuse already
+  checked source work; use a new local workspace and rebuild as needed.
+- For a new external theorem used in the project, record its precise
+  assumptions and add a `#print axioms` check (or rely on the actual root
+  theorem's transitive axiom audit as well). Only `propext`,
+  `Classical.choice`, and `Quot.sound` are allowed. A source comment or
+  result registry is not evidence that the theorem has passed our checks.
+
+Keep the structural library's imports narrow. For full complexity statements,
+use the shared `Cslib.Complexity` definitions and prove adapters, rather than
+introducing a competing definition of P, NP, or polynomial-time reduction.

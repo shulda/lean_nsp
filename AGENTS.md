@@ -10,10 +10,12 @@ Read the private `lean-workboard.md`, `lean-task-queue.json`, your numbered hand
 1. Check current `main`, active branches/PRs, CI and private task records. Use
    GitHub as the durable source of truth, not a previous chat summary.
 2. Inspect the local container and **all workspaces belonging to your task**
-   before restoring or updating anything. The usual offline Lean is
-   `/mnt/data/lean-nsp-offline/lean/bin/lean`. Use `README.md` to recover
-   the pinned toolchain and selected Mathlib cache from Actions artifacts if
-   missing. Do not rebuild/download an already usable toolchain.
+   before restoring or updating anything. The usual v2 offline Lean is
+   `/mnt/data/lean-nsp-offline-v2/lean/bin/lean`. Read the pinned source's
+   `README.md` to recover the exact toolchain and dependency closure from
+   one successful CI run. Never mix old and new compiled files. Preserve
+   the v1 environment/workspaces if present. Do not redownload a matching
+   usable bundle.
 3. Get the source snapshot for the intended commit. Keep the original worker
    snapshot, the newest snapshot and any local edits separately. Use
    `python tools/workspace_status.py WORKSPACE REMOTE.zip --base BASE.zip`
@@ -25,7 +27,8 @@ Read the private `lean-workboard.md`, `lean-task-queue.json`, your numbered hand
    and save it on its own branch before starting a fresh checkout. Report
    irrecoverable work and conflicts explicitly.
 4. Iterate locally: `./lake-local --wfail build`, then
-   `./lake-local env lean Audit.lean`. Use narrowly targeted Mathlib imports.
+   `./lake-local env lean Audit.lean`. Use narrowly targeted Mathlib, CSLib and CSLib Frontier imports. Run
+   `./lake-local env lean ExternalSmoke.lean` after a bundle change.
    Scratch lakefile/manifest and `.lake` are not the public Lake configuration.
    No `sorry`, `admit`, custom axioms, or unreported proof hypotheses in merged
    code; distinguish checked conditional theorems from discharged premises.
@@ -90,3 +93,21 @@ For an existing branch, verify its current head and require a non-forced
 fast-forward; if unsupported, create a fresh uniquely named checkpoint branch.
 Do not treat blob creation alone as a saved checkpoint. Record commit/branch/PR
 before deleting the temporary Library record by its returned `library_file_id`.
+
+## External libraries and import extensions (v2)
+
+- The ordinary Lake manifest pins CSLib Frontier and its complete compatible
+  dependency closure. Do not run `lake update`, change pins, vendor external
+  proofs, or add a competing complexity definition during a proof batch.
+- Read the pinned external source and check exact signatures/assumptions.
+  Use `Cslib.Complexity` definitions at the complexity boundary; keep internal
+  sorted geometry and prove adapters instead of refactoring unrelated proofs.
+- If an import is not in the local overlay, coordinate a technical batch and
+  append its exact full module name to `tools/offline-imports.txt`. Open a PR;
+  Lean CI builds that closure and exports checksum-verified bundle parts.
+  Restore the new matching bundle in a fresh directory, following README.
+  Do not overwrite another worker's environment. CI verifies all named
+  `ExternalSmoke.lean` axioms and the project's transitive axiom allowlist.
+- The private task queue and migration/handoff notes remain authoritative.
+  Do not claim proof work during a coordinated migration freeze; resume only
+  after the checked new baseline is integrated and the user resumes work.
