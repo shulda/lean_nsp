@@ -783,3 +783,10 @@ import NspFormalization
 
 #print axioms NspFormalization.OneSortInjection.injection_of_nonhard
 #print axioms NspFormalization.OneSortInjection.injection_of_nonhard_no_matching
+
+#print axioms NspFormalization.RootedTransport.forward
+#print axioms NspFormalization.RootedTransport.backward
+#print axioms NspFormalization.RootedTransport.step
+#print axioms NspFormalization.RootedTransport.along
+#print axioms NspFormalization.RootedTransport.constant_of_edges
+#print axioms NspFormalization.RootedTransport.constant_along
