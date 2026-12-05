@@ -599,3 +599,8 @@ import NspFormalization
 #print axioms NspFormalization.StandardCertificateTime.compileTotal_time
 #print axioms NspFormalization.StandardCertificateTime.polyTimeReducible
 #print axioms NspFormalization.StandardCertificateTime.mem_NP
+
+#print axioms NspFormalization.StandardHardTime.graphCompile_time
+#print axioms NspFormalization.StandardHardTime.graph_reducible
+#print axioms NspFormalization.StandardHardTime.colouring_hard
+#print axioms NspFormalization.StandardHardTime.colouring_complete
