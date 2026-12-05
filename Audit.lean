@@ -662,3 +662,24 @@ import NspFormalization
 #print axioms NspFormalization.ModuleDecomposition.singleton_pure
 #print axioms NspFormalization.ModuleDecomposition.real_components_invariant
 #print axioms NspFormalization.ModuleDecomposition.decompose
+
+#print axioms NspFormalization.RootedGrid.all_directions
+#print axioms NspFormalization.RootedGrid.combine_inj
+#print axioms NspFormalization.RootedGrid.combine_left_colour
+#print axioms NspFormalization.RootedGrid.combine_right_colour
+#print axioms NspFormalization.RootedGrid.combine_cut
+#print axioms NspFormalization.RootedGrid.grid_injective
+#print axioms NspFormalization.RootedGrid.grid_cut
+#print axioms NspFormalization.RootedGrid.mono_injective
+#print axioms NspFormalization.RootedGrid.grid_colour
+#print axioms NspFormalization.RootedGrid.class_grid
+#print axioms NspFormalization.RootedGrid.class_grid_of_lines
+#print axioms NspFormalization.RootedGrid.rootProfile_finite
+#print axioms NspFormalization.RootedGrid.rootProfile_eq_iff
+#print axioms NspFormalization.RootedGrid.rooted_real_grid
+#print axioms NspFormalization.RootedGrid.rooted_coordinate_grid
+#print axioms NspFormalization.RootedGrid.mono_label
+#print axioms NspFormalization.RootedGrid.monoLine_of_triangle
+#print axioms NspFormalization.RootedGrid.class_monoLine_of_triangle
+#print axioms NspFormalization.RootedGrid.rooted_coordinate_grid_of_triangles
+#print axioms NspFormalization.RootedGrid.rooted_packet_grid
