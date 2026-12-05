@@ -116,3 +116,4 @@ import NspFormalization.StandardModuleFactors
 import NspFormalization.ModuleFreeInjection
 
 import NspFormalization.OneSortInjection
+import NspFormalization.SelfSquares
