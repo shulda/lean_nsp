@@ -973,3 +973,12 @@ import NspFormalization
 #print axioms NspFormalization.RootedOwnerOrbits.lines_outside
 #print axioms NspFormalization.RootedOwnerOrbits.finite_owner_orbit_singleton
 #print axioms NspFormalization.RootedOwnerOrbits.owner_fixed
+#print axioms NspFormalization.TopCharts.Match.infinite
+#print axioms NspFormalization.TopCharts.chart_absent
+#print axioms NspFormalization.TopCharts.chart_value
+#print axioms NspFormalization.TopCharts.target_value
+#print axioms NspFormalization.TopCharts.chart_transitive
+#print axioms NspFormalization.TopCharts.targetPoint
+#print axioms NspFormalization.TopCharts.target_kernel
+#print axioms NspFormalization.TopCharts.matched_point
+#print axioms NspFormalization.TopCharts.descent

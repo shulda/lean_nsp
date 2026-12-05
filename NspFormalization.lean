@@ -142,3 +142,5 @@ import NspFormalization.TopSlice
 import NspFormalization.TopLocalization
 
 import NspFormalization.RootedOwnerOrbits
+
+import NspFormalization.TopCharts
