@@ -708,3 +708,14 @@ import NspFormalization
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_preserves
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_injective
 #print axioms NspFormalization.ModuleFactors.Factor.Charts.combine_canonical
+
+#print axioms NspFormalization.RootedCopy.admissible
+#print axioms NspFormalization.RootedCopy.copy_over
+#print axioms NspFormalization.RootedCopy.copy
+#print axioms NspFormalization.RootedCopy.copy_single_over
+#print axioms NspFormalization.RootedCopy.copy_single
+#print axioms NspFormalization.RootedCopy.ownerOrbit_iff
+#print axioms NspFormalization.RootedCopy.rooted_line
+#print axioms NspFormalization.RootedCopy.finite_owner_orbit_singleton
+#print axioms NspFormalization.RootedCopy.finite_walk_support
+#print axioms NspFormalization.RootedCopy.copy_walk

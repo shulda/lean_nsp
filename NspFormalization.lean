@@ -110,3 +110,5 @@ import NspFormalization.ModuleDecomposition
 import NspFormalization.RootedSquares
 import NspFormalization.StandardNonhard
 import NspFormalization.ModuleFactors
+
+import NspFormalization.RootedCopy
