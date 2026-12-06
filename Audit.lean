@@ -1918,3 +1918,7 @@ import NspFormalization
 #print axioms NspFormalization.FinitarySiteTransport.transport
 #print axioms NspFormalization.FinitarySiteTransport.recurrent_opposite
 #print axioms NspFormalization.FinitarySiteTransport.rigid_transport
+
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_mono
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_anti
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_common
