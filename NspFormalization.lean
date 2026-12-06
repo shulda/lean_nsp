@@ -243,3 +243,7 @@ import NspFormalization.RankBalancedReversal
 import NspFormalization.SiteReturnRamsey
 
 import NspFormalization.RootedOrderRectangles
+
+import NspFormalization.SiteCyclicDiagram
+
+import NspFormalization.ExteriorSpokeExtrema
