@@ -300,3 +300,5 @@ import NspFormalization.TransportQuotient
 import NspFormalization.SafeCommonEnds
 import NspFormalization.TransportWitnessImage
 import NspFormalization.SafeParentChart
+
+import NspFormalization.TransportSupportCancellation
