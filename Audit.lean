@@ -1461,3 +1461,8 @@ import NspFormalization
 #print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
 #print axioms NspFormalization.ReferenceRankPlacement.safeMenu
 #print axioms NspFormalization.ReferenceRankPlacement.move_reference
+#print axioms NspFormalization.RootedOrderRectangles.top_rank
+#print axioms NspFormalization.RootedOrderRectangles.distinct_at_top
+#print axioms NspFormalization.RootedOrderRectangles.copy_triangle
+#print axioms NspFormalization.RootedOrderRectangles.same_sign_comparison
+#print axioms NspFormalization.RootedOrderRectangles.no_rectangles
