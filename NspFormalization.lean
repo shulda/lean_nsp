@@ -222,3 +222,9 @@ import NspFormalization.ReversalMoves
 import NspFormalization.RecurrentMenuGeometry
 
 import NspFormalization.PrimitiveRecurrent
+
+import NspFormalization.ReversalUniformity
+
+import NspFormalization.ReversalClauseLayout
+
+import NspFormalization.RankRecurrent
