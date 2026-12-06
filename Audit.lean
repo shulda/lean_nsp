@@ -1367,3 +1367,39 @@ import NspFormalization
 #print axioms NspFormalization.StandardMenuReduction.ordered_full
 
 #print axioms NspFormalization.PrimitiveDefectCones.connected
+
+#print axioms NspFormalization.ReversalCones.exact_three
+#print axioms NspFormalization.ReversalCones.outgoing
+#print axioms NspFormalization.ReversalCones.incoming
+#print axioms NspFormalization.ReversalCones.outgoing_walk
+#print axioms NspFormalization.ReversalCones.simultaneous_outgoing
+#print axioms NspFormalization.ReversalCones.simultaneous_incoming
+
+#print axioms NspFormalization.ReversalMoves.attach
+#print axioms NspFormalization.ReversalMoves.attach_three
+#print axioms NspFormalization.ReversalMoves.move_anchor
+#print axioms NspFormalization.ReversalMoves.output_domain
+#print axioms NspFormalization.ReversalMoves.head_monotone
+#print axioms NspFormalization.ReversalMoves.tail_monotone
+
+#print axioms NspFormalization.RecurrentMenuGeometry.subset_move
+#print axioms NspFormalization.RecurrentMenuGeometry.strict_move
+#print axioms NspFormalization.RecurrentMenuGeometry.cycle_equal
+#print axioms NspFormalization.RecurrentMenuGeometry.finite_chain_fixed
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_total
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_move
+#print axioms NspFormalization.RecurrentMenuGeometry.anchor_rank
+#print axioms NspFormalization.RecurrentMenuGeometry.root_pair_move
+#print axioms NspFormalization.RecurrentMenuGeometry.cycle_at_root
+#print axioms NspFormalization.RecurrentMenuGeometry.cross_hull_equal
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_root_colour
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_full
+#print axioms NspFormalization.RecurrentMenuGeometry.recurrent_menu_signs
+#print axioms NspFormalization.RecurrentMenuGeometry.recurrent_full
+
+#print axioms NspFormalization.PrimitiveRecurrent.cycle_of_mono_defect
+#print axioms NspFormalization.PrimitiveRecurrent.cyclic
+#print axioms NspFormalization.PrimitiveRecurrent.signed_triangle
+#print axioms NspFormalization.PrimitiveRecurrent.realize_tournament
+#print axioms NspFormalization.PrimitiveRecurrent.rooted_cycle
+#print axioms NspFormalization.PrimitiveRecurrent.rooted_strongly
