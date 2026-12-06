@@ -198,3 +198,7 @@ import NspFormalization.PrimitiveDefectSigns
 import NspFormalization.PrimitiveOrdered
 
 import NspFormalization.PrimitiveDefectConeBase
+
+import NspFormalization.PrimitiveDefectCones
+
+import NspFormalization.PrimitiveRecurrent

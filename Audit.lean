@@ -1300,3 +1300,11 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveDefectConeBase.reverse_map
 #print axioms NspFormalization.PrimitiveDefectConeBase.outgoing_connected
 #print axioms NspFormalization.PrimitiveDefectConeBase.incoming_connected
+
+#print axioms NspFormalization.PrimitiveDefectCones.connected
+#print axioms NspFormalization.PrimitiveRecurrent.cycle_of_mono_defect
+#print axioms NspFormalization.PrimitiveRecurrent.cyclic
+#print axioms NspFormalization.PrimitiveRecurrent.signed_triangle
+#print axioms NspFormalization.PrimitiveRecurrent.realize_tournament
+#print axioms NspFormalization.PrimitiveRecurrent.rooted_cycle
+#print axioms NspFormalization.PrimitiveRecurrent.rooted_strongly
