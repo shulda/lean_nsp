@@ -1779,3 +1779,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
 #print axioms NspFormalization.SafeSpokeGeometry.interior_upper
 #print axioms NspFormalization.SafeSpokeGeometry.interior_lower
+#print axioms NspFormalization.TransportWitnessImage.image_saturation
+#print axioms NspFormalization.TransportWitnessImage.saturation_contains
+#print axioms NspFormalization.TransportWitnessImage.saturation_congr
+#print axioms NspFormalization.TransportWitnessImage.factors_unique
+#print axioms NspFormalization.TransportWitnessImage.image_preserved
+#print axioms NspFormalization.TransportWitnessImage.saturation_preserved
+#print axioms NspFormalization.TransportWitnessImage.image_invariant
+#print axioms NspFormalization.TransportWitnessImage.saturation_invariant
+#print axioms NspFormalization.TransportWitnessImage.image_no01
+#print axioms NspFormalization.TransportWitnessImage.image_branches
+#print axioms NspFormalization.TransportWitnessImage.imageOps_swap
+#print axioms NspFormalization.TransportWitnessImage.transport_image
