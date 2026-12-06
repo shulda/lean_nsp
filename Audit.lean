@@ -1691,3 +1691,13 @@ import NspFormalization
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_orders
 #print axioms NspFormalization.InteriorSpokeEnds.forward_read
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_menu
+#print axioms NspFormalization.SafeGadgetLayout.flipSlot_involution
+#print axioms NspFormalization.SafeGadgetLayout.pos_cross
+#print axioms NspFormalization.SafeGadgetLayout.neg_cross
+#print axioms NspFormalization.SafeGadgetLayout.pos_test
+#print axioms NspFormalization.SafeGadgetLayout.neg_test
+#print axioms NspFormalization.SafeGadgetLayout.flipRow_involution
+#print axioms NspFormalization.SafeGadgetLayout.link_lt
+#print axioms NspFormalization.SafeGadgetLayout.cross_lt
+#print axioms NspFormalization.SafeGadgetLayout.test_iff
+#print axioms NspFormalization.SafeGadgetLayout.exists_layout
