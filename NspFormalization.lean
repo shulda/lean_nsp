@@ -283,3 +283,8 @@ import NspFormalization.HiddenRootedTransfer
 import NspFormalization.NativeHiddenRootedTransfer
 import NspFormalization.NativeResetAlignment
 import NspFormalization.InteriorSpokeEnds
+import NspFormalization.HiddenFrameRealization
+import NspFormalization.HiddenFrameOrbitSize
+import NspFormalization.RootedQuotientDescent
+import NspFormalization.SafeRepeatedColour
+import NspFormalization.SafeGadgetLayout
