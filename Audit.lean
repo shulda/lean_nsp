@@ -1367,3 +1367,15 @@ import NspFormalization
 #print axioms NspFormalization.StandardMenuReduction.ordered_full
 
 #print axioms NspFormalization.PrimitiveDefectCones.connected
+
+#print axioms NspFormalization.ReversalUniformity.simultaneous
+#print axioms NspFormalization.ReversalUniformity.sameCone_symm
+#print axioms NspFormalization.ReversalUniformity.head_imp
+#print axioms NspFormalization.ReversalUniformity.fixed_first
+#print axioms NspFormalization.ReversalUniformity.tail_imp
+#print axioms NspFormalization.ReversalUniformity.fixed_second
+#print axioms NspFormalization.ReversalUniformity.change_head
+#print axioms NspFormalization.ReversalUniformity.change_tail
+#print axioms NspFormalization.ReversalUniformity.replace_component
+#print axioms NspFormalization.ReversalUniformity.replace_related
+#print axioms NspFormalization.ReversalUniformity.uniform
