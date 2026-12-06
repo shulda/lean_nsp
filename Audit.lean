@@ -1520,3 +1520,17 @@ import NspFormalization
 
 #print axioms NspFormalization.IndependentParentMotion.move_ray
 #print axioms NspFormalization.IndependentParentMotion.move_two_rays
+
+#print axioms NspFormalization.MixedSpokeSquares.selects_one
+#print axioms NspFormalization.MixedSpokeSquares.coordinate_copies
+#print axioms NspFormalization.MixedSpokeSquares.dominates_left
+#print axioms NspFormalization.MixedSpokeSquares.dominates_right
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_left
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_right
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_left_rev
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_right_rev
+#print axioms NspFormalization.MixedSpokeSquares.dominates_total
+#print axioms NspFormalization.MixedSpokeSquares.list_dominant
+#print axioms NspFormalization.MixedSpokeSquares.list_exact
+#print axioms NspFormalization.MixedSpokeSquares.selected_maximum
+#print axioms NspFormalization.MixedSpokeSquares.coordinate_list_exact
