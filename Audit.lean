@@ -1218,3 +1218,28 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveOrderPlacement.forward_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangles_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangleFreedom
+
+#print axioms NspFormalization.RankTransversal.in_class
+#print axioms NspFormalization.RankTransversal.kernel_eq
+#print axioms NspFormalization.RankTransversal.lower_invariant
+#print axioms NspFormalization.RankTransversal.class_normal
+#print axioms NspFormalization.RankTransversal.class_homogeneous
+#print axioms NspFormalization.RankTransversal.class_nonhard
+#print axioms NspFormalization.RankTransversal.lower_top
+#print axioms NspFormalization.RankTransversal.quotient_infinite
+#print axioms NspFormalization.RankTransversal.class_infinite
+#print axioms NspFormalization.RankTransversal.realized_class
+#print axioms NspFormalization.RankTransversal.returns_class
+#print axioms NspFormalization.RankTransversal.pair_realized
+#print axioms NspFormalization.RankTransversal.realized_iff
+#print axioms NspFormalization.RankTransversal.exists_rank_transversal
+
+#print axioms NspFormalization.PrimitiveAcyclicOrder.acyclic_strict
+#print axioms NspFormalization.PrimitiveAcyclicOrder.strictOrder
+#print axioms NspFormalization.PrimitiveAcyclicOrder.strictOrder_lt
+#print axioms NspFormalization.PrimitiveAcyclicOrder.order_of_acyclic
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_realized
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_ne_id
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_reads
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_or_converse
+#print axioms NspFormalization.PrimitiveAcyclicOrder.realize_finite
