@@ -1501,3 +1501,19 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeExtrema.extreme_fixed
 #print axioms NspFormalization.ExteriorSpokeExtrema.parent_orbit_infinite
 #print axioms NspFormalization.ExteriorSpokeExtrema.no_extreme
+
+#print axioms NspFormalization.ExteriorSpokeCuts.reverse_value_lt
+#print axioms NspFormalization.ExteriorSpokeCuts.reverse_value_le
+#print axioms NspFormalization.ExteriorSpokeCuts.reverse_forward
+#print axioms NspFormalization.ExteriorSpokeCuts.value_surj
+#print axioms NspFormalization.ExteriorSpokeCuts.class_move_between
+#print axioms NspFormalization.ExteriorSpokeCuts.fibre_move_between
+#print axioms NspFormalization.ExteriorSpokeCuts.order_move_between
+#print axioms NspFormalization.ExteriorSpokeCuts.orient_like
+#print axioms NspFormalization.ExteriorSpokeCuts.mem_cut
+#print axioms NspFormalization.ExteriorSpokeCuts.bounded_move
+#print axioms NspFormalization.ExteriorSpokeCuts.mem_cut_move
+#print axioms NspFormalization.ExteriorSpokeCuts.cut_le_move
+#print axioms NspFormalization.ExteriorSpokeCuts.root_reads
+#print axioms NspFormalization.ExteriorSpokeCuts.base_mem
+#print axioms NspFormalization.ExteriorSpokeCuts.pivots
