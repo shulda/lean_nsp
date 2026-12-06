@@ -1779,3 +1779,16 @@ import NspFormalization
 #print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
 #print axioms NspFormalization.SafeSpokeGeometry.interior_upper
 #print axioms NspFormalization.SafeSpokeGeometry.interior_lower
+#print axioms NspFormalization.SafeParentChart.real_map_unique
+#print axioms NspFormalization.SafeParentChart.chart_value
+#print axioms NspFormalization.SafeParentChart.chart_absent
+#print axioms NspFormalization.SafeParentChart.self_value
+#print axioms NspFormalization.SafeParentChart.reference_fibre
+#print axioms NspFormalization.SafeParentChart.chart_transitive
+#print axioms NspFormalization.SafeParentChart.single_parent_map
+#print axioms NspFormalization.SafeParentChart.outside_crossing
+#print axioms NspFormalization.SafeParentChart.rootChart_transitive
+#print axioms NspFormalization.SafeParentChart.slice_normal
+#print axioms NspFormalization.SafeParentChart.slice_homogeneous
+#print axioms NspFormalization.SafeParentChart.slice_nonhard
+#print axioms NspFormalization.SafeParentChart.outside_ends
