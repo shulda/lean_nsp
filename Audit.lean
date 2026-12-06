@@ -1317,3 +1317,13 @@ import NspFormalization
 #print axioms NspFormalization.RankOrdered.ordered_rank
 #print axioms NspFormalization.RankOrdered.Data.forward_rank
 #print axioms NspFormalization.RankOrdered.Data.between
+
+#print axioms NspFormalization.RankSigns.rank_edge
+#print axioms NspFormalization.RankSigns.converse_rank
+#print axioms NspFormalization.RankSigns.triangle_iff
+#print axioms NspFormalization.RankSigns.forward_iff
+#print axioms NspFormalization.RankSigns.converse_forward
+#print axioms NspFormalization.RankSigns.uniform_triangle
+#print axioms NspFormalization.RankSigns.same_sign_iff
+#print axioms NspFormalization.RankSigns.signs_agree
+#print axioms NspFormalization.RankSigns.common_order
