@@ -1243,3 +1243,6 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_reads
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_or_converse
 #print axioms NspFormalization.PrimitiveAcyclicOrder.realize_finite
+
+#print axioms NspFormalization.PrimitiveOrdered.free_of_order
+#print axioms NspFormalization.PrimitiveOrdered.ordered_of_acyclic
