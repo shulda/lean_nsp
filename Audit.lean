@@ -1584,3 +1584,39 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRankActions.forward_implication
 #print axioms NspFormalization.OrderedRankActions.uniqueOrder
 #print axioms NspFormalization.OrderedRankActions.global_inputs
+
+#print axioms NspFormalization.ResetThreeTests.tests
+#print axioms NspFormalization.ResetThreeTests.common_output
+#print axioms NspFormalization.ResetThreeTests.incidence_compare
+#print axioms NspFormalization.ResetThreeTests.maximum_incidence
+#print axioms NspFormalization.ResetThreeTests.common_colour
+#print axioms NspFormalization.ResetThreeTests.simulation_of_local
+
+#print axioms NspFormalization.DominantSpokeLifts.exists_lift
+#print axioms NspFormalization.DominantSpokeLifts.exists_representative
+#print axioms NspFormalization.DominantSpokeLifts.absorbs_record
+#print axioms NspFormalization.DominantSpokeLifts.repeated_covers
+#print axioms NspFormalization.DominantSpokeLifts.menu_nonempty
+#print axioms NspFormalization.DominantSpokeLifts.selected_dominant
+#print axioms NspFormalization.DominantSpokeLifts.output_dominant
+#print axioms NspFormalization.DominantSpokeLifts.output_dominant_right
+#print axioms NspFormalization.DominantSpokeLifts.external_iff
+#print axioms NspFormalization.DominantSpokeLifts.invariant_of_kernel
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_representative
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_coverage
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_menu_nonempty
+
+#print axioms NspFormalization.CutMapFactorization.hull_class
+#print axioms NspFormalization.CutMapFactorization.hull_disjoint
+#print axioms NspFormalization.CutMapFactorization.hull_move
+#print axioms NspFormalization.CutMapFactorization.constant_on_class
+#print axioms NspFormalization.CutMapFactorization.topAdjacent
+#print axioms NspFormalization.CutMapFactorization.topValue_eq
+#print axioms NspFormalization.CutMapFactorization.reads
+#print axioms NspFormalization.CutMapFactorization.kernel_proper
+#print axioms NspFormalization.CutMapFactorization.separates_top
+#print axioms NspFormalization.CutMapFactorization.ordered_top
+#print axioms NspFormalization.CutMapFactorization.same_sign
+#print axioms NspFormalization.CutMapFactorization.top_separated
+#print axioms NspFormalization.CutMapFactorization.top_kernel
+#print axioms NspFormalization.CutMapFactorization.factor_top

@@ -263,3 +263,9 @@ import NspFormalization.MixedSpokeSquares
 import NspFormalization.OneSidedSpokes
 
 import NspFormalization.OrderedRankActions
+
+import NspFormalization.ResetThreeTests
+
+import NspFormalization.DominantSpokeLifts
+
+import NspFormalization.CutMapFactorization
