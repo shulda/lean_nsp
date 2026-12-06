@@ -44,6 +44,7 @@ theorem map_infinite (ht : let _ := D.ownerOrder; CutRigidity.Transitive (global
     let _ := D.ownerOrder
     ∀ f : X t → OpenCut (Owner h o), RealEquivariant (globalAction D hall) f → Infinite (X t) := by
   let _ := D.ownerOrder
+  dsimp only
   intro f ef
   exact reading_domain_infinite (globalAction D hall) (fun g z => g.forward t z) ht y f ef
 
@@ -65,6 +66,7 @@ theorem anchor_top (y : X t) :
   let _ := D.dense
   let _ := D.noMin
   let _ := D.noMax
+  dsimp only
   intro f ef
   obtain ⟨ht,_,_,_⟩ := global_inputs D hh hall
   let : Infinite (X t) := map_infinite D hall ht y f ef
@@ -80,6 +82,7 @@ theorem reading_unique (y : X t) :
     ∀ f g : X t → OpenCut (Owner h o),
       RealEquivariant (globalAction D hall) f → RealEquivariant (globalAction D hall) g → f = g := by
   let _ := D.ownerOrder
+  dsimp only
   intro f g ef eg
   obtain ⟨T,hT,⟨U⟩⟩ := anchor_top D hall hn hh hno y f ef
   exact InteriorSpokeEnds.unique_real_map D hall hT y U hh f g ef eg
@@ -97,6 +100,7 @@ theorem mapped_ends (y : X t) :
   let _ := D.ownerOrder
   let _ := D.dense
   let _ := D.noMin
+  dsimp only
   intro f ef a
   obtain ⟨T,hT,⟨U⟩⟩ := anchor_top D hall hn hh hno y f ef
   exact ⟨interior_upper D hall hT y U hh f ef a y,
@@ -116,6 +120,7 @@ theorem common_end (a b : X s) (y : X t) :
   let _ := D.ownerOrder
   let _ := D.dense
   let _ := D.noMin
+  dsimp only
   rintro (hout | ⟨f,ef,hs⟩)
   · exact ⟨true,(exterior_ends D hall (full_edge_transitive hh) (a := a) rfl hout).1,
       (exterior_ends D hall (full_edge_transitive hh) (a := b) rfl hout).1⟩
