@@ -214,3 +214,11 @@ import NspFormalization.RankMenuReduction
 import NspFormalization.StandardMenuReduction
 
 import NspFormalization.PrimitiveDefectCones
+
+import NspFormalization.ReversalCones
+
+import NspFormalization.ReversalMoves
+
+import NspFormalization.RecurrentMenuGeometry
+
+import NspFormalization.PrimitiveRecurrent
