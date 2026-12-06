@@ -1461,3 +1461,10 @@ import NspFormalization
 #print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
 #print axioms NspFormalization.ReferenceRankPlacement.safeMenu
 #print axioms NspFormalization.ReferenceRankPlacement.move_reference
+#print axioms NspFormalization.ExteriorSpokeExtrema.class_move
+#print axioms NspFormalization.ExteriorSpokeExtrema.value_eq
+#print axioms NspFormalization.ExteriorSpokeExtrema.value_lt
+#print axioms NspFormalization.ExteriorSpokeExtrema.order_move
+#print axioms NspFormalization.ExteriorSpokeExtrema.extreme_fixed
+#print axioms NspFormalization.ExteriorSpokeExtrema.parent_orbit_infinite
+#print axioms NspFormalization.ExteriorSpokeExtrema.no_extreme
