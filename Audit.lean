@@ -1111,3 +1111,10 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveForks.closure_strict
 #print axioms NspFormalization.PrimitiveForks.closure_invariant
 #print axioms NspFormalization.PrimitiveForks.closure_choice
+
+#print axioms NspFormalization.StandardTransversal.mask_iff
+#print axioms NspFormalization.StandardTransversal.wellFormed
+#print axioms NspFormalization.StandardTransversal.correct
+#print axioms NspFormalization.StandardTransversal.compile_time
+#print axioms NspFormalization.StandardTransversal.reducible
+#print axioms NspFormalization.StandardTransversal.nonhard

@@ -169,3 +169,5 @@ import NspFormalization.SelfOwnerFreshness
 import NspFormalization.TransversalAge
 
 import NspFormalization.PrimitiveForks
+
+import NspFormalization.StandardTransversal
