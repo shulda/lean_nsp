@@ -1584,3 +1584,18 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRankActions.forward_implication
 #print axioms NspFormalization.OrderedRankActions.uniqueOrder
 #print axioms NspFormalization.OrderedRankActions.global_inputs
+
+#print axioms NspFormalization.CutMapFactorization.hull_class
+#print axioms NspFormalization.CutMapFactorization.hull_disjoint
+#print axioms NspFormalization.CutMapFactorization.hull_move
+#print axioms NspFormalization.CutMapFactorization.constant_on_class
+#print axioms NspFormalization.CutMapFactorization.topAdjacent
+#print axioms NspFormalization.CutMapFactorization.topValue_eq
+#print axioms NspFormalization.CutMapFactorization.reads
+#print axioms NspFormalization.CutMapFactorization.kernel_proper
+#print axioms NspFormalization.CutMapFactorization.separates_top
+#print axioms NspFormalization.CutMapFactorization.ordered_top
+#print axioms NspFormalization.CutMapFactorization.same_sign
+#print axioms NspFormalization.CutMapFactorization.top_separated
+#print axioms NspFormalization.CutMapFactorization.top_kernel
+#print axioms NspFormalization.CutMapFactorization.factor_top
