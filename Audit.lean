@@ -1188,3 +1188,14 @@ import NspFormalization
 #print axioms NspFormalization.TransversalCuts.restrict_iff
 #print axioms NspFormalization.TransversalCuts.restrictCut
 #print axioms NspFormalization.TransversalCuts.restrict_invariant
+#print axioms NspFormalization.PrimitiveOrderPlacement.tuple_place
+#print axioms NspFormalization.PrimitiveOrderPlacement.places
+#print axioms NspFormalization.PrimitiveOrderPlacement.dense
+#print axioms NspFormalization.PrimitiveOrderPlacement.cofinal
+#print axioms NspFormalization.PrimitiveOrderPlacement.aboveSpoke
+#print axioms NspFormalization.PrimitiveOrderPlacement.triangles_of_prepend
+#print axioms NspFormalization.PrimitiveOrderPlacement.orderReads_reverse
+#print axioms NspFormalization.PrimitiveOrderPlacement.density_reverse
+#print axioms NspFormalization.PrimitiveOrderPlacement.forward_reverse
+#print axioms NspFormalization.PrimitiveOrderPlacement.triangles_reverse
+#print axioms NspFormalization.PrimitiveOrderPlacement.triangleFreedom
