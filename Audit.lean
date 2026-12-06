@@ -1584,3 +1584,11 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRankActions.forward_implication
 #print axioms NspFormalization.OrderedRankActions.uniqueOrder
 #print axioms NspFormalization.OrderedRankActions.global_inputs
+
+#print axioms NspFormalization.ResetFrameFold.normalize
+#print axioms NspFormalization.ResetFrameFold.class_combine
+#print axioms NspFormalization.ResetFrameFold.fold_list
+#print axioms NspFormalization.ResetFrameFold.simultaneous
+#print axioms NspFormalization.ResetFrameFold.attach
+#print axioms NspFormalization.ResetFrameFold.align_from_menus
+#print axioms NspFormalization.ResetFrameFold.alignment
