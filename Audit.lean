@@ -1403,3 +1403,10 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveRecurrent.realize_tournament
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_cycle
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_strongly
+
+#print axioms NspFormalization.ReversalClauseLayout.signed_triangle
+#print axioms NspFormalization.ReversalClauseLayout.realize_signed
+#print axioms NspFormalization.ReversalClauseLayout.adjacent
+#print axioms NspFormalization.ReversalClauseLayout.realize_clause
+#print axioms NspFormalization.ReversalClauseLayout.no_all_forward
+#print axioms NspFormalization.ReversalClauseLayout.realize_clause_in_class
