@@ -1441,3 +1441,7 @@ import NspFormalization
 #print axioms NspFormalization.ReversalCode.code_invariant
 #print axioms NspFormalization.ReversalCode.code_induces
 #print axioms NspFormalization.ReversalCode.obstruction
+
+#print axioms NspFormalization.BalancedReversal.edge_component
+#print axioms NspFormalization.BalancedReversal.uniform
+#print axioms NspFormalization.BalancedReversal.reverse
