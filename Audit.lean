@@ -1192,3 +1192,18 @@ import NspFormalization
 #print axioms NspFormalization.DensePrimitiveOrder.unique_root
 #print axioms NspFormalization.DensePrimitiveOrder.ambient_order
 #print axioms NspFormalization.DensePrimitiveOrder.density
+
+#print axioms NspFormalization.TransversalRecurrence.path_of_walk
+#print axioms NspFormalization.TransversalRecurrence.walk_of_path
+#print axioms NspFormalization.TransversalRecurrence.periodic_edges
+#print axioms NspFormalization.TransversalRecurrence.fold_edges
+#print axioms NspFormalization.TransversalRecurrence.fold_period
+#print axioms NspFormalization.TransversalRecurrence.fold_reflect
+#print axioms NspFormalization.TransversalRecurrence.fold_separated
+#print axioms NspFormalization.TransversalRecurrence.separated_path
+#print axioms NspFormalization.TransversalRecurrence.folding_data
+#print axioms NspFormalization.TransversalRecurrence.subdivide
+#print axioms NspFormalization.TransversalRecurrence.fresh_path
+#print axioms NspFormalization.TransversalRecurrence.to_transversal
+#print axioms NspFormalization.TransversalRecurrence.from_transversal
+#print axioms NspFormalization.TransversalRecurrence.returns_iff
