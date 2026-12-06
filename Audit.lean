@@ -1517,3 +1517,12 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCuts.root_reads
 #print axioms NspFormalization.ExteriorSpokeCuts.base_mem
 #print axioms NspFormalization.ExteriorSpokeCuts.pivots
+
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.image
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibreAct
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibre_walk
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibre
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_orbit_iff
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_walk
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.common_multiple
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_recurrence
