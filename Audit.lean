@@ -1620,3 +1620,40 @@ import NspFormalization
 #print axioms NspFormalization.CutMapFactorization.top_separated
 #print axioms NspFormalization.CutMapFactorization.top_kernel
 #print axioms NspFormalization.CutMapFactorization.factor_top
+
+#print axioms NspFormalization.ResetFrameFold.normalize
+#print axioms NspFormalization.ResetFrameFold.class_combine
+#print axioms NspFormalization.ResetFrameFold.fold_list
+#print axioms NspFormalization.ResetFrameFold.simultaneous
+#print axioms NspFormalization.ResetFrameFold.attach
+#print axioms NspFormalization.ResetFrameFold.align_from_menus
+#print axioms NspFormalization.ResetFrameFold.alignment
+
+#print axioms NspFormalization.HiddenSpokeRepresentatives.representative
+#print axioms NspFormalization.HiddenSpokeRepresentatives.inward_coverage
+#print axioms NspFormalization.HiddenSpokeRepresentatives.dominant_representative
+#print axioms NspFormalization.HiddenSpokeRepresentatives.coordinate_representative
+
+#print axioms NspFormalization.ResetCommonMenu.steps
+#print axioms NspFormalization.ResetCommonMenu.local_menu
+#print axioms NspFormalization.ResetCommonMenu.global_menu
+#print axioms NspFormalization.ResetCommonMenu.common
+#print axioms NspFormalization.ResetCommonMenu.coordinate_common
+
+#print axioms NspFormalization.CutSynchronization.Transport.symm
+#print axioms NspFormalization.CutSynchronization.Transport.trans
+#print axioms NspFormalization.CutSynchronization.Transport.point_equivariant
+#print axioms NspFormalization.CutSynchronization.Transport.point_injective
+#print axioms NspFormalization.CutSynchronization.Transport.point_dense
+#print axioms NspFormalization.CutSynchronization.extend
+#print axioms NspFormalization.CutSynchronization.synchronized_iff_transport
+#print axioms NspFormalization.CutSynchronization.transport_ext
+#print axioms NspFormalization.CutSynchronization.unique_transport
+#print axioms NspFormalization.CutSynchronization.range_eq_or_disjoint
+#print axioms NspFormalization.CutSynchronization.synchronized_refl
+#print axioms NspFormalization.CutSynchronization.synchronized_symm
+#print axioms NspFormalization.CutSynchronization.synchronized_trans
+#print axioms NspFormalization.CutSynchronization.unique_point
+#print axioms NspFormalization.CutSynchronization.common_reference
+#print axioms NspFormalization.CutSynchronization.top_inputs
+#print axioms NspFormalization.CutSynchronization.cross_reads
