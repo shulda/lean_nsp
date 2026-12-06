@@ -1671,3 +1671,12 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+
+#print axioms NspFormalization.HiddenRootedTransfer.align
+#print axioms NspFormalization.HiddenRootedTransfer.avoid_pair
+#print axioms NspFormalization.HiddenRootedTransfer.restrict_real
+#print axioms NspFormalization.HiddenRootedTransfer.external_transfer
+#print axioms NspFormalization.HiddenRootedTransfer.external_closure
+#print axioms NspFormalization.HiddenRootedTransfer.bottom_closure
+#print axioms NspFormalization.HiddenRootedTransfer.classify
+#print axioms NspFormalization.HiddenRootedTransfer.native
