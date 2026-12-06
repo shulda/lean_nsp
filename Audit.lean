@@ -1927,3 +1927,14 @@ import NspFormalization
 #print axioms NspFormalization.SafeSliceEndTransfer.transfer_mono
 #print axioms NspFormalization.SafeSliceEndTransfer.transfer_anti
 #print axioms NspFormalization.SafeSliceEndTransfer.transfer_common
+
+#print axioms NspFormalization.SafeSliceAnchorApplication.Condition
+#print axioms NspFormalization.SafeSliceAnchorApplication.sliceData
+#print axioms NspFormalization.SafeSliceAnchorApplication.inside
+#print axioms NspFormalization.SafeSliceAnchorApplication.inside_native
+#print axioms NspFormalization.SafeSliceAnchorApplication.ParentCondition
+#print axioms NspFormalization.SafeSliceAnchorApplication.parent_common_end
+#print axioms NspFormalization.SafeSliceAnchorApplication.parent_safe
+#print axioms NspFormalization.SafeSliceAnchorApplication.RootCondition
+#print axioms NspFormalization.SafeSliceAnchorApplication.root_common_end
+#print axioms NspFormalization.SafeSliceAnchorApplication.root_safe

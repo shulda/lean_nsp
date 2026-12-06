@@ -310,3 +310,5 @@ import NspFormalization.SupportBooleanCode
 import NspFormalization.FinitarySiteTransport
 import NspFormalization.SafeTopAnchor
 import NspFormalization.SafeSliceEndTransfer
+
+import NspFormalization.SafeSliceAnchorApplication
