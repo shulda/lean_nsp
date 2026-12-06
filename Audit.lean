@@ -1461,3 +1461,6 @@ import NspFormalization
 #print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
 #print axioms NspFormalization.ReferenceRankPlacement.safeMenu
 #print axioms NspFormalization.ReferenceRankPlacement.move_reference
+
+#print axioms NspFormalization.RankBalancedReversal.reverse
+#print axioms NspFormalization.RankBalancedReversal.menu_swap_iff
