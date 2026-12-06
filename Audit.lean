@@ -1814,3 +1814,12 @@ import NspFormalization
 #print axioms NspFormalization.SafeParentChart.slice_homogeneous
 #print axioms NspFormalization.SafeParentChart.slice_nonhard
 #print axioms NspFormalization.SafeParentChart.outside_ends
+#print axioms NspFormalization.SafeSliceRank.cut_invariant
+#print axioms NspFormalization.SafeSliceRank.kernel_eq
+#print axioms NspFormalization.SafeSliceRank.top
+#print axioms NspFormalization.SafeSliceRank.rank_iff
+#print axioms NspFormalization.SafeSliceRank.ownerEquiv
+#print axioms NspFormalization.SafeSliceRank.ownerEquiv_value
+#print axioms NspFormalization.SafeSliceRank.returns_ambient
+#print axioms NspFormalization.SafeSliceRank.ordered
+#print axioms NspFormalization.SafeSliceRank.order_compare
