@@ -1779,3 +1779,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
 #print axioms NspFormalization.SafeSpokeGeometry.interior_upper
 #print axioms NspFormalization.SafeSpokeGeometry.interior_lower
+
+#print axioms NspFormalization.TransportSupportCancellation.iterated_injective
+#print axioms NspFormalization.TransportSupportCancellation.enhance_injective
+#print axioms NspFormalization.TransportSupportCancellation.iterated_read
+#print axioms NspFormalization.TransportSupportCancellation.pad_transfer
+#print axioms NspFormalization.TransportSupportCancellation.pad_reflect
+#print axioms NspFormalization.TransportSupportCancellation.common_kernel
+#print axioms NspFormalization.TransportSupportCancellation.pack_injective
+#print axioms NspFormalization.TransportSupportCancellation.range_match
+#print axioms NspFormalization.TransportSupportCancellation.cancel_support
+#print axioms NspFormalization.TransportSupportCancellation.cancel_fixed_argument
+#print axioms NspFormalization.TransportSupportCancellation.cancel_two
