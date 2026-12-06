@@ -165,3 +165,7 @@ import NspFormalization.RootedInduced
 import NspFormalization.StandardRootedInduced
 
 import NspFormalization.SelfOwnerFreshness
+
+import NspFormalization.TransversalAge
+
+import NspFormalization.PrimitiveForks
