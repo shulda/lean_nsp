@@ -1691,3 +1691,19 @@ import NspFormalization
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_orders
 #print axioms NspFormalization.InteriorSpokeEnds.forward_read
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_menu
+
+#print axioms NspFormalization.TransportReturns.power_preserved
+#print axioms NspFormalization.TransportReturns.reach_preserved
+#print axioms NspFormalization.TransportReturns.kernel_preserved
+#print axioms NspFormalization.TransportReturns.kernel_same_state
+#print axioms NspFormalization.TransportReturns.common_return
+#print axioms NspFormalization.TransportReturns.power_straight_identity
+#print axioms NspFormalization.TransportReturns.bijection_of_power
+#print axioms NspFormalization.TransportReturns.straight_bijection
+#print axioms NspFormalization.TransportReturns.comp_straight
+#print axioms NspFormalization.TransportReturns.comp_preserved
+#print axioms NspFormalization.TransportReturns.factor_bijection
+#print axioms NspFormalization.TransportReturns.graph_equivariant
+#print axioms NspFormalization.TransportReturns.graph_stabilizers
+#print axioms NspFormalization.TransportReturns.cross_total
+#print axioms NspFormalization.TransportReturns.transport
