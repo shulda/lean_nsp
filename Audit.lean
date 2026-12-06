@@ -1430,3 +1430,16 @@ import NspFormalization
 #print axioms NspFormalization.RankRecurrent.realize_tournament
 #print axioms NspFormalization.RankRecurrent.rank_cases
 #print axioms NspFormalization.RankRecurrent.full_menu
+
+#print axioms NspFormalization.ExteriorRankMenu.adjacent_of_pair
+#print axioms NspFormalization.ExteriorRankMenu.exterior_full
+#print axioms NspFormalization.ExteriorRankMenu.exterior_full_class
+#print axioms NspFormalization.ReferenceRankPlacement.cutList_iff
+#print axioms NspFormalization.ReferenceRankPlacement.value_of_class
+#print axioms NspFormalization.ReferenceRankPlacement.localOrder
+#print axioms NspFormalization.ReferenceRankPlacement.local_domain
+#print axioms NspFormalization.ReferenceRankPlacement.fibreLink
+#print axioms NspFormalization.ReferenceRankPlacement.forward_iff
+#print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
+#print axioms NspFormalization.ReferenceRankPlacement.safeMenu
+#print axioms NspFormalization.ReferenceRankPlacement.move_reference

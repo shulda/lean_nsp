@@ -228,3 +228,6 @@ import NspFormalization.ReversalUniformity
 import NspFormalization.ReversalClauseLayout
 
 import NspFormalization.RankRecurrent
+
+import NspFormalization.ExteriorRankMenu
+import NspFormalization.ReferenceRankPlacement
