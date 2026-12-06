@@ -1218,3 +1218,18 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveOrderPlacement.forward_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangles_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangleFreedom
+
+#print axioms NspFormalization.RankTransversal.in_class
+#print axioms NspFormalization.RankTransversal.kernel_eq
+#print axioms NspFormalization.RankTransversal.lower_invariant
+#print axioms NspFormalization.RankTransversal.class_normal
+#print axioms NspFormalization.RankTransversal.class_homogeneous
+#print axioms NspFormalization.RankTransversal.class_nonhard
+#print axioms NspFormalization.RankTransversal.lower_top
+#print axioms NspFormalization.RankTransversal.quotient_infinite
+#print axioms NspFormalization.RankTransversal.class_infinite
+#print axioms NspFormalization.RankTransversal.realized_class
+#print axioms NspFormalization.RankTransversal.returns_class
+#print axioms NspFormalization.RankTransversal.pair_realized
+#print axioms NspFormalization.RankTransversal.realized_iff
+#print axioms NspFormalization.RankTransversal.exists_rank_transversal
