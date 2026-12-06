@@ -1430,3 +1430,18 @@ import NspFormalization
 #print axioms NspFormalization.RankRecurrent.realize_tournament
 #print axioms NspFormalization.RankRecurrent.rank_cases
 #print axioms NspFormalization.RankRecurrent.full_menu
+
+#print axioms NspFormalization.ReversalCode.class_closed
+#print axioms NspFormalization.ReversalCode.domain_closed
+#print axioms NspFormalization.ReversalCode.reads_rule
+#print axioms NspFormalization.ReversalCode.rule_idempotent
+#print axioms NspFormalization.ReversalCode.rule_selfDual
+#print axioms NspFormalization.ReversalCode.rule_clause
+#print axioms NspFormalization.ReversalCode.nae_of_clause
+#print axioms NspFormalization.ReversalCode.code_invariant
+#print axioms NspFormalization.ReversalCode.code_induces
+#print axioms NspFormalization.ReversalCode.obstruction
+
+#print axioms NspFormalization.BalancedReversal.edge_component
+#print axioms NspFormalization.BalancedReversal.uniform
+#print axioms NspFormalization.BalancedReversal.reverse
