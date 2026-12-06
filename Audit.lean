@@ -1403,3 +1403,30 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveRecurrent.realize_tournament
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_cycle
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_strongly
+
+#print axioms NspFormalization.ReversalUniformity.simultaneous
+#print axioms NspFormalization.ReversalUniformity.sameCone_symm
+#print axioms NspFormalization.ReversalUniformity.head_imp
+#print axioms NspFormalization.ReversalUniformity.fixed_first
+#print axioms NspFormalization.ReversalUniformity.tail_imp
+#print axioms NspFormalization.ReversalUniformity.fixed_second
+#print axioms NspFormalization.ReversalUniformity.change_head
+#print axioms NspFormalization.ReversalUniformity.change_tail
+#print axioms NspFormalization.ReversalUniformity.replace_component
+#print axioms NspFormalization.ReversalUniformity.replace_related
+#print axioms NspFormalization.ReversalUniformity.uniform
+
+#print axioms NspFormalization.ReversalClauseLayout.signed_triangle
+#print axioms NspFormalization.ReversalClauseLayout.realize_signed
+#print axioms NspFormalization.ReversalClauseLayout.adjacent
+#print axioms NspFormalization.ReversalClauseLayout.realize_clause
+#print axioms NspFormalization.ReversalClauseLayout.no_all_forward
+#print axioms NspFormalization.ReversalClauseLayout.realize_clause_in_class
+
+#print axioms NspFormalization.RankRecurrent.signed_triangle_in_class
+#print axioms NspFormalization.RankRecurrent.signed_triangle
+#print axioms NspFormalization.RankRecurrent.mono_and_cyclic
+#print axioms NspFormalization.RankRecurrent.cyclic_rank
+#print axioms NspFormalization.RankRecurrent.realize_tournament
+#print axioms NspFormalization.RankRecurrent.rank_cases
+#print axioms NspFormalization.RankRecurrent.full_menu
