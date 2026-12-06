@@ -1890,3 +1890,18 @@ import NspFormalization
 #print axioms NspFormalization.SiteCoarseningWitness.descendSetoid
 #print axioms NspFormalization.SiteCoarseningWitness.descend_iff
 #print axioms NspFormalization.SiteCoarseningWitness.descend_invariant
+
+#print axioms NspFormalization.SupportBooleanCode.Support.read_write
+#print axioms NspFormalization.SupportBooleanCode.Support.read_evaluate
+#print axioms NspFormalization.SupportBooleanCode.Support.read_map
+#print axioms NspFormalization.SupportBooleanCode.Support.bit_false
+#print axioms NspFormalization.SupportBooleanCode.Support.code
+#print axioms NspFormalization.SupportBooleanCode.Support.fixes_of_pins
+#print axioms NspFormalization.SupportBooleanCode.Support.closed
+#print axioms NspFormalization.SupportBooleanCode.Support.fixes_compose
+#print axioms NspFormalization.SupportBooleanCode.Support.fixes_projection
+#print axioms NspFormalization.SupportBooleanCode.Support.rule_induces
+#print axioms NspFormalization.SupportBooleanCode.Support.rule_idempotent
+#print axioms NspFormalization.SupportBooleanCode.Support.code_invariant
+#print axioms NspFormalization.SupportBooleanCode.Support.nonprojection
+#print axioms NspFormalization.SupportBooleanCode.Support.cyclic_term
