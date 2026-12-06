@@ -1111,3 +1111,31 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveForks.closure_strict
 #print axioms NspFormalization.PrimitiveForks.closure_invariant
 #print axioms NspFormalization.PrimitiveForks.closure_choice
+
+#print axioms NspFormalization.DenseGapCuts.mem_pull
+#print axioms NspFormalization.DenseGapCuts.pull_injective
+#print axioms NspFormalization.DenseGapCuts.pull_equivariant
+#print axioms NspFormalization.DenseGapCuts.dense_order
+#print axioms NspFormalization.DenseGapCuts.no_min_order
+#print axioms NspFormalization.DenseGapCuts.no_max_order
+#print axioms NspFormalization.DenseGapCuts.cut_eq_principal
+#print axioms NspFormalization.DenseGapCuts.bounded_above_all
+#print axioms NspFormalization.DenseGapCuts.bounded_below_all
+#print axioms NspFormalization.DenseGapCuts.sup_equivariant
+#print axioms NspFormalization.DenseGapCuts.inf_equivariant
+#print axioms NspFormalization.DenseGapCuts.ends_right
+#print axioms NspFormalization.DenseGapCuts.ends_left
+#print axioms NspFormalization.DenseGapCuts.same_colour_inside
+#print axioms NspFormalization.DenseGapCuts.dense_partition
+
+#print axioms NspFormalization.OrderedRootActions.no_endpoints
+#print axioms NspFormalization.OrderedRootActions.intrinsic_dense
+#print axioms NspFormalization.OrderedRootActions.rootAction_val
+#print axioms NspFormalization.OrderedRootActions.pair_align
+#print axioms NspFormalization.OrderedRootActions.root_transitive
+#print axioms NspFormalization.OrderedRootActions.root_finite_pairs
+#print axioms NspFormalization.OrderedRootActions.root_primitive
+#print axioms NspFormalization.OrderedRootActions.root_intrinsic_dense
+#print axioms NspFormalization.OrderedRootActions.root_no_endpoints
+#print axioms NspFormalization.OrderedRootActions.root_infinite
+#print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
