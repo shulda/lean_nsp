@@ -1769,3 +1769,13 @@ import NspFormalization
 #print axioms NspFormalization.SafeMenuCompilerCorrect.compile_correct
 #print axioms NspFormalization.SafeMenuCompilerCorrect.hard
 #print axioms NspFormalization.SafeMenuCompilerCorrect.safe_of_signs
+#print axioms NspFormalization.SafeSpokeGeometry.end_move
+#print axioms NspFormalization.SafeSpokeGeometry.end_transfer
+#print axioms NspFormalization.SafeSpokeGeometry.infinite_of_end
+#print axioms NspFormalization.SafeSpokeGeometry.state_infinite
+#print axioms NspFormalization.SafeSpokeGeometry.mixed_orders
+#print axioms NspFormalization.SafeSpokeGeometry.mixed_signs
+#print axioms NspFormalization.SafeSpokeGeometry.crossing_ends
+#print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
+#print axioms NspFormalization.SafeSpokeGeometry.interior_upper
+#print axioms NspFormalization.SafeSpokeGeometry.interior_lower
