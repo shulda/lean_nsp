@@ -1543,3 +1543,10 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
 #print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
 #print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
+
+#print axioms NspFormalization.ResetThreeTests.tests
+#print axioms NspFormalization.ResetThreeTests.common_output
+#print axioms NspFormalization.ResetThreeTests.incidence_compare
+#print axioms NspFormalization.ResetThreeTests.maximum_incidence
+#print axioms NspFormalization.ResetThreeTests.common_colour
+#print axioms NspFormalization.ResetThreeTests.simulation_of_local

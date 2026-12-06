@@ -257,3 +257,5 @@ import NspFormalization.NativeSiteRecurrence
 import NspFormalization.OrbitalRecurrenceTransfer
 
 import NspFormalization.ExteriorSpokeCofinality
+
+import NspFormalization.ResetThreeTests
