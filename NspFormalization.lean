@@ -175,3 +175,8 @@ import NspFormalization.DenseGapCuts
 import NspFormalization.OrderedRootActions
 
 import NspFormalization.StandardTransversal
+
+import NspFormalization.PrimitiveForkSigns
+import NspFormalization.DenseFrameInduction
+
+import NspFormalization.TransversalCuts
