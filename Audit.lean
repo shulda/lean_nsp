@@ -1671,3 +1671,11 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+
+#print axioms NspFormalization.RootedQuotientDescent.orbitProjection_surjective
+#print axioms NspFormalization.RootedQuotientDescent.pullback_invariant
+#print axioms NspFormalization.RootedQuotientDescent.descend_of_cut
+#print axioms NspFormalization.RootedQuotientDescent.descend
+#print axioms NspFormalization.RootedQuotientDescent.inactive_fibre
+#print axioms NspFormalization.RootedQuotientDescent.inactive_orbit
+#print axioms NspFormalization.RootedQuotientDescent.inactive_classification
