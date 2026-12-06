@@ -1520,3 +1520,26 @@ import NspFormalization
 
 #print axioms NspFormalization.IndependentParentMotion.move_ray
 #print axioms NspFormalization.IndependentParentMotion.move_two_rays
+
+#print axioms NspFormalization.NativeSiteRecurrence.pair_align
+#print axioms NspFormalization.NativeSiteRecurrence.pair_data
+#print axioms NspFormalization.NativeSiteRecurrence.returns_of_forward
+#print axioms NspFormalization.NativeSiteRecurrence.point_recurrence
+#print axioms NspFormalization.NativeSiteRecurrence.rank_of_triangle
+#print axioms NspFormalization.NativeSiteRecurrence.recurrentRanks_of_self
+#print axioms NspFormalization.NativeSiteRecurrence.cyclic_of_mono
+#print axioms NspFormalization.NativeSiteRecurrence.swap_of_mono
+#print axioms NspFormalization.NativeSiteRecurrence.close_forward
+
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.image
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibreAct
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibre_walk
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.fibre
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_orbit_iff
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_walk
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.common_multiple
+#print axioms NspFormalization.OrbitalRecurrenceTransfer.pi_recurrence
+
+#print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
+#print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
+#print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
