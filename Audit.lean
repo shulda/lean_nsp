@@ -1501,3 +1501,8 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeExtrema.extreme_fixed
 #print axioms NspFormalization.ExteriorSpokeExtrema.parent_orbit_infinite
 #print axioms NspFormalization.ExteriorSpokeExtrema.no_extreme
+
+#print axioms NspFormalization.NativeSiteRecurrence.pair_align
+#print axioms NspFormalization.NativeSiteRecurrence.pair_data
+#print axioms NspFormalization.NativeSiteRecurrence.returns_of_forward
+#print axioms NspFormalization.NativeSiteRecurrence.point_recurrence
