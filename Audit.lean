@@ -1365,3 +1365,10 @@ import NspFormalization
 #print axioms NspFormalization.StandardMenuReduction.hard
 #print axioms NspFormalization.StandardMenuReduction.full_of_signs
 #print axioms NspFormalization.StandardMenuReduction.ordered_full
+
+#print axioms NspFormalization.ReversalCones.exact_three
+#print axioms NspFormalization.ReversalCones.outgoing
+#print axioms NspFormalization.ReversalCones.incoming
+#print axioms NspFormalization.ReversalCones.outgoing_walk
+#print axioms NspFormalization.ReversalCones.simultaneous_outgoing
+#print axioms NspFormalization.ReversalCones.simultaneous_incoming
