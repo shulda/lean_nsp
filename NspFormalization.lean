@@ -182,3 +182,7 @@ import NspFormalization.DenseFrameInduction
 import NspFormalization.TransversalCuts
 
 import NspFormalization.DensePrimitiveOrder
+
+import NspFormalization.TransversalRecurrence
+
+import NspFormalization.PrimitiveOrderPlacement
