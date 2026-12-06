@@ -1769,3 +1769,10 @@ import NspFormalization
 #print axioms NspFormalization.SafeMenuCompilerCorrect.compile_correct
 #print axioms NspFormalization.SafeMenuCompilerCorrect.hard
 #print axioms NspFormalization.SafeMenuCompilerCorrect.safe_of_signs
+#print axioms NspFormalization.TransportQuotient.le_largest
+#print axioms NspFormalization.TransportQuotient.replace_argument
+#print axioms NspFormalization.TransportQuotient.largest_preserved
+#print axioms NspFormalization.TransportQuotient.largest_eligible
+#print axioms NspFormalization.TransportQuotient.qOp_mk
+#print axioms NspFormalization.TransportQuotient.maximal_quotient
+#print axioms NspFormalization.TransportQuotient.return_inputs

@@ -295,3 +295,5 @@ import NspFormalization.NativeHiddenRootedClassification
 import NspFormalization.SafeMenuCompiler
 
 import NspFormalization.SafeMenuCompilerCorrect
+
+import NspFormalization.TransportQuotient
