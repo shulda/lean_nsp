@@ -1139,3 +1139,10 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRootActions.root_no_endpoints
 #print axioms NspFormalization.OrderedRootActions.root_infinite
 #print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
+
+#print axioms NspFormalization.PrimitiveForkSigns.sign_stable
+#print axioms NspFormalization.PrimitiveForkSigns.replace_walk
+#print axioms NspFormalization.PrimitiveForkSigns.sign_uniform
+#print axioms NspFormalization.PrimitiveForkSigns.realize_sign_triangle
+#print axioms NspFormalization.PrimitiveForkSigns.rule_nae
+#print axioms NspFormalization.PrimitiveForkSigns.partial_order_total
