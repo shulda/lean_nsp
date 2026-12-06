@@ -1543,3 +1543,20 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
 #print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
 #print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
+
+#print axioms NspFormalization.OneSidedSpokes.realized
+#print axioms NspFormalization.OneSidedSpokes.refl
+#print axioms NspFormalization.OneSidedSpokes.symm
+#print axioms NspFormalization.OneSidedSpokes.lift_iff
+#print axioms NspFormalization.OneSidedSpokes.trans
+#print axioms NspFormalization.OneSidedSpokes.orbit_iff
+#print axioms NspFormalization.OneSidedSpokes.records_eq
+#print axioms NspFormalization.OneSidedSpokes.finite_lifts
+#print axioms NspFormalization.OneSidedSpokes.serial
+#print axioms NspFormalization.OneSidedSpokes.saturated
+#print axioms NspFormalization.OneSidedSpokes.covers_class
+#print axioms NspFormalization.OneSidedSpokes.union_covers
+#print axioms NspFormalization.OneSidedSpokes.menu_nonempty
+#print axioms NspFormalization.OneSidedSpokes.repeated_forward
+#print axioms NspFormalization.OneSidedSpokes.repeated_backward
+#print axioms NspFormalization.OneSidedSpokes.menu_in_class
