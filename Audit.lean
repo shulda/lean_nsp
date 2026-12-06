@@ -1367,3 +1367,18 @@ import NspFormalization
 #print axioms NspFormalization.StandardMenuReduction.ordered_full
 
 #print axioms NspFormalization.PrimitiveDefectCones.connected
+
+#print axioms NspFormalization.RecurrentMenuGeometry.subset_move
+#print axioms NspFormalization.RecurrentMenuGeometry.strict_move
+#print axioms NspFormalization.RecurrentMenuGeometry.cycle_equal
+#print axioms NspFormalization.RecurrentMenuGeometry.finite_chain_fixed
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_total
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_move
+#print axioms NspFormalization.RecurrentMenuGeometry.anchor_rank
+#print axioms NspFormalization.RecurrentMenuGeometry.root_pair_move
+#print axioms NspFormalization.RecurrentMenuGeometry.cycle_at_root
+#print axioms NspFormalization.RecurrentMenuGeometry.cross_hull_equal
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_root_colour
+#print axioms NspFormalization.RecurrentMenuGeometry.hull_full
+#print axioms NspFormalization.RecurrentMenuGeometry.recurrent_menu_signs
+#print axioms NspFormalization.RecurrentMenuGeometry.recurrent_full
