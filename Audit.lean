@@ -1312,3 +1312,8 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveDefectConeBase.reverse_map
 #print axioms NspFormalization.PrimitiveDefectConeBase.outgoing_connected
 #print axioms NspFormalization.PrimitiveDefectConeBase.incoming_connected
+
+#print axioms NspFormalization.RankOrdered.rank_ne_id
+#print axioms NspFormalization.RankOrdered.ordered_rank
+#print axioms NspFormalization.RankOrdered.Data.forward_rank
+#print axioms NspFormalization.RankOrdered.Data.between
