@@ -169,3 +169,7 @@ import NspFormalization.SelfOwnerFreshness
 import NspFormalization.TransversalAge
 
 import NspFormalization.PrimitiveForks
+
+import NspFormalization.DenseGapCuts
+
+import NspFormalization.OrderedRootActions
