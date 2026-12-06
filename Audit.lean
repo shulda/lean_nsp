@@ -1972,3 +1972,15 @@ import NspFormalization
 #print axioms NspFormalization.FinitaryOwnerTransport.relative_recurrent
 #print axioms NspFormalization.FinitaryOwnerTransport.Projection.oppositeProjection
 #print axioms NspFormalization.FinitaryOwnerTransport.Projection.rigid_owner_transport
+
+#print axioms NspFormalization.OwnerKernelStructure.alg_ancestor
+#print axioms NspFormalization.OwnerKernelStructure.redundant
+#print axioms NspFormalization.OwnerKernelStructure.bounds_incomparable
+#print axioms NspFormalization.OwnerKernelStructure.bounds_alg
+#print axioms NspFormalization.OwnerKernelStructure.alg_iff_bounds
+#print axioms NspFormalization.OwnerKernelStructure.permutes_bounds
+#print axioms NspFormalization.OwnerKernelStructure.related_support
+#print axioms NspFormalization.OwnerKernelStructure.single_kernel
+#print axioms NspFormalization.OwnerKernelStructure.support_injective
+#print axioms NspFormalization.OwnerKernelStructure.support_nonroot
+#print axioms NspFormalization.OwnerKernelStructure.structural_dichotomy
