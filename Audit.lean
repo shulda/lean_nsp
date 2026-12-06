@@ -1924,3 +1924,6 @@ import NspFormalization
 #print axioms NspFormalization.SafeTopAnchor.reading_unique
 #print axioms NspFormalization.SafeTopAnchor.mapped_ends
 #print axioms NspFormalization.SafeTopAnchor.common_end
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_mono
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_anti
+#print axioms NspFormalization.SafeSliceEndTransfer.transfer_common
