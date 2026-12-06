@@ -1430,3 +1430,6 @@ import NspFormalization
 #print axioms NspFormalization.RankRecurrent.realize_tournament
 #print axioms NspFormalization.RankRecurrent.rank_cases
 #print axioms NspFormalization.RankRecurrent.full_menu
+
+#print axioms NspFormalization.RecurrentRankSquares.squares_equal
+#print axioms NspFormalization.RecurrentRankSquares.inputs
