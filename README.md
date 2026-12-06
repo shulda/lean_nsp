@@ -78,6 +78,54 @@ part of this CLI-only overlay. The original verified v1 recovery instructions
 and artifacts remain in the pre-upgrade commit
 `750de7c8fb6fcba16e55d038beb413f24e6a5ada`.
 
+## Fast recovery of the compiled project (optional)
+
+Successful new Lean CI runs also publish `lean-project-oleans`, after the
+strict build and both axiom audits. This is separate from the external v2
+bundle; it contains only project import artifacts, not Lake traces or native
+executables. Use the source and compiled-project snapshots from **one
+successful run**. Obtain the expected Git tree SHA from GitHub for its source
+commit (the synthetic PR merge tree must match the intended source tree).
+
+Download and unpack the artifact ZIPs separately, verify both outer payload
+checksums, and initialize a **fresh** offline workspace from the verified
+source, using the matching external v2 bundle. Then restore the project cache:
+
+```bash
+cd /path/to/unpacked-project-artifact
+sha256sum -c project-oleans.sha256
+python3 /path/to/source/tools/project-olean-snapshot.py restore \
+  project-oleans.zip /path/to/source /path/to/worker /mnt/data/lean-nsp-offline-v2 \
+  --tree "$EXPECTED_GIT_TREE" --sha256 "$(cut -d' ' -f1 project-oleans.sha256)"
+/path/to/worker/lake-local env lean /path/to/worker/Audit.lean
+/path/to/worker/lake-local env lean /path/to/worker/ExternalSmoke.lean
+```
+
+The restore command verifies the complete source Git tree, every tracked
+source file, the scratch workspace module sources, pins, Lean commit, archive
+and individual compiled checksums. It refuses to overwrite a populated cache
+or an edited workspace. Use it **before** editing source. The artifact is
+trusted only as output of the authenticated successful CI run, not as a
+standalone proof certificate. The ordinary pinned source build and axiom
+audit remain authoritative. If an import fails, discard that *new* cache and
+fall back to the full offline build; preserve existing workspaces and edits.
+
+For an added module, a strict incremental proof check can import the restored
+base directly without making Lake reconstruct the entire build graph:
+
+```bash
+cd /path/to/worker
+./lake-local env lean -j1 -DautoImplicit=false -DwarningAsError=true \
+  -o .lake/build/lib/lean/NspFormalization/NewModule.olean \
+  NspFormalization/NewModule.lean
+```
+
+Run named `#print axioms` checks by importing the actual new module. Do not
+reuse a stale root aggregate after editing it. If an existing module changes,
+rebuild it and all its affected imports before relying on compiled results;
+for non-additive changes use a clean full build. The cache deliberately does
+not promise a no-op `lake build` (online and offline Lake traces differ).
+
 ## Request a missing import (both workers)
 
 - Consult the **pinned** external source/API, not an arbitrary current main.

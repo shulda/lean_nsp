@@ -96,6 +96,23 @@ jobs:
           axiom-audit: true
           axiom-audit-root: NspFormalization
           axiom-audit-allow: propext,Classical.choice,Quot.sound
+      - name: Test compiled-project snapshot tooling
+        run: python3 tools/test-project-olean-snapshot.py --lean "$(lean --print-prefix)/bin/lean"
+      - name: Package exact checked project modules
+        run: |
+          python3 tools/project-olean-snapshot.py pack . .project-oleans-out/project-oleans.zip
+          cd .project-oleans-out
+          sha256sum project-oleans.zip > project-oleans.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-project-oleans
+          path: |
+            .project-oleans-out/project-oleans.zip
+            .project-oleans-out/project-oleans.sha256
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/cache/save@v4
         if: steps.dep-cache.outputs.cache-hit != 'true'
         continue-on-error: true
