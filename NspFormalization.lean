@@ -230,3 +230,5 @@ import NspFormalization.ReversalClauseLayout
 import NspFormalization.RankRecurrent
 
 import NspFormalization.ReversalCode
+
+import NspFormalization.RecurrentRankSquares

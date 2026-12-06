@@ -1441,3 +1441,6 @@ import NspFormalization
 #print axioms NspFormalization.ReversalCode.code_invariant
 #print axioms NspFormalization.ReversalCode.code_induces
 #print axioms NspFormalization.ReversalCode.obstruction
+
+#print axioms NspFormalization.RecurrentRankSquares.squares_equal
+#print axioms NspFormalization.RecurrentRankSquares.inputs
