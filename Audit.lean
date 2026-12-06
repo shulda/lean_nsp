@@ -1350,3 +1350,8 @@ import NspFormalization
 #print axioms NspFormalization.RankMenuGadget.realize_choices
 #print axioms NspFormalization.RankMenuGadget.default_forward
 #print axioms NspFormalization.RankMenuGadget.actual_sound
+
+#print axioms NspFormalization.RankMenuReduction.rowOrder
+#print axioms NspFormalization.RankMenuReduction.sound
+#print axioms NspFormalization.RankMenuReduction.complete
+#print axioms NspFormalization.RankMenuReduction.correct

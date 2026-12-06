@@ -208,3 +208,5 @@ import NspFormalization.RankSigns
 import NspFormalization.RankMenuGeometry
 
 import NspFormalization.RankMenuGadget
+
+import NspFormalization.RankMenuReduction
