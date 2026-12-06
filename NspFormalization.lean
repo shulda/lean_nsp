@@ -288,3 +288,5 @@ import NspFormalization.HiddenFrameOrbitSize
 import NspFormalization.RootedQuotientDescent
 import NspFormalization.SafeRepeatedColour
 import NspFormalization.SafeGadgetLayout
+
+import NspFormalization.SafeMixedMenu

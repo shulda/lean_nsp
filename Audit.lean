@@ -1721,3 +1721,10 @@ import NspFormalization
 #print axioms NspFormalization.SafeGadgetLayout.cross_lt
 #print axioms NspFormalization.SafeGadgetLayout.test_iff
 #print axioms NspFormalization.SafeGadgetLayout.exists_layout
+#print axioms NspFormalization.SafeMixedMenu.realize_chart
+#print axioms NspFormalization.SafeMixedMenu.realize_choices
+#print axioms NspFormalization.SafeMixedMenu.default_forward
+#print axioms NspFormalization.SafeMixedMenu.actual_sound
+#print axioms NspFormalization.SafeMixedMenu.sound
+#print axioms NspFormalization.SafeMixedMenu.complete
+#print axioms NspFormalization.SafeMixedMenu.correct
