@@ -269,3 +269,11 @@ import NspFormalization.ResetThreeTests
 import NspFormalization.DominantSpokeLifts
 
 import NspFormalization.CutMapFactorization
+
+import NspFormalization.ResetFrameFold
+
+import NspFormalization.HiddenSpokeRepresentatives
+
+import NspFormalization.ResetCommonMenu
+
+import NspFormalization.CutSynchronization
