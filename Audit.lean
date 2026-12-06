@@ -1584,3 +1584,8 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRankActions.forward_implication
 #print axioms NspFormalization.OrderedRankActions.uniqueOrder
 #print axioms NspFormalization.OrderedRankActions.global_inputs
+
+#print axioms NspFormalization.HiddenSpokeRepresentatives.representative
+#print axioms NspFormalization.HiddenSpokeRepresentatives.inward_coverage
+#print axioms NspFormalization.HiddenSpokeRepresentatives.dominant_representative
+#print axioms NspFormalization.HiddenSpokeRepresentatives.coordinate_representative
