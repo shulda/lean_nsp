@@ -306,3 +306,5 @@ import NspFormalization.NativeTransportQuotient
 import NspFormalization.FinitaryImplications
 import NspFormalization.OwnerSupportStabilizers
 import NspFormalization.SiteCoarseningWitness
+
+import NspFormalization.SafeTopAnchor

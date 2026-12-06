@@ -1890,3 +1890,10 @@ import NspFormalization
 #print axioms NspFormalization.SiteCoarseningWitness.descendSetoid
 #print axioms NspFormalization.SiteCoarseningWitness.descend_iff
 #print axioms NspFormalization.SiteCoarseningWitness.descend_invariant
+
+#print axioms NspFormalization.SafeTopAnchor.reading_domain_infinite
+#print axioms NspFormalization.SafeTopAnchor.map_infinite
+#print axioms NspFormalization.SafeTopAnchor.anchor_top
+#print axioms NspFormalization.SafeTopAnchor.reading_unique
+#print axioms NspFormalization.SafeTopAnchor.mapped_ends
+#print axioms NspFormalization.SafeTopAnchor.common_end
