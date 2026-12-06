@@ -1691,3 +1691,12 @@ import NspFormalization
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_orders
 #print axioms NspFormalization.InteriorSpokeEnds.forward_read
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_menu
+
+#print axioms NspFormalization.RelativeSiteRecurrence.project_equivariant
+#print axioms NspFormalization.RelativeSiteRecurrence.project_surjective
+#print axioms NspFormalization.RelativeSiteRecurrence.owner_recurrence
+#print axioms NspFormalization.RelativeSiteRecurrence.parent_equivariant
+#print axioms NspFormalization.RelativeSiteRecurrence.fibre_surjective
+#print axioms NspFormalization.RelativeSiteRecurrence.fibre_equivariant
+#print axioms NspFormalization.RelativeSiteRecurrence.relative_of_owner
+#print axioms NspFormalization.RelativeSiteRecurrence.relative
