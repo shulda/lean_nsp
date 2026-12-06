@@ -296,3 +296,7 @@ import NspFormalization.SafeMenuCompiler
 
 import NspFormalization.SafeMenuCompilerCorrect
 import NspFormalization.SafeSpokeGeometry
+import NspFormalization.TransportQuotient
+import NspFormalization.SafeCommonEnds
+import NspFormalization.TransportWitnessImage
+import NspFormalization.SafeParentChart
