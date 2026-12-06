@@ -1365,3 +1365,5 @@ import NspFormalization
 #print axioms NspFormalization.StandardMenuReduction.hard
 #print axioms NspFormalization.StandardMenuReduction.full_of_signs
 #print axioms NspFormalization.StandardMenuReduction.ordered_full
+
+#print axioms NspFormalization.PrimitiveDefectCones.connected
