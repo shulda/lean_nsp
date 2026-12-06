@@ -1620,3 +1620,17 @@ import NspFormalization
 #print axioms NspFormalization.CutMapFactorization.top_separated
 #print axioms NspFormalization.CutMapFactorization.top_kernel
 #print axioms NspFormalization.CutMapFactorization.factor_top
+
+#print axioms NspFormalization.TopSpokeCutMaps.nonempty_all
+#print axioms NspFormalization.TopSpokeCutMaps.upper_all
+#print axioms NspFormalization.TopSpokeCutMaps.lower_all
+#print axioms NspFormalization.TopSpokeCutMaps.sup_map
+#print axioms NspFormalization.TopSpokeCutMaps.inf_map
+#print axioms NspFormalization.TopSpokeCutMaps.value_move
+#print axioms NspFormalization.TopSpokeCutMaps.spoke_equivariant
+#print axioms NspFormalization.TopSpokeCutMaps.real_transitive
+#print axioms NspFormalization.TopSpokeCutMaps.upper_map
+#print axioms NspFormalization.TopSpokeCutMaps.lower_map
+#print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
+#print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
+#print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
