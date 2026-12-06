@@ -1814,3 +1814,11 @@ import NspFormalization
 #print axioms NspFormalization.SafeParentChart.slice_homogeneous
 #print axioms NspFormalization.SafeParentChart.slice_nonhard
 #print axioms NspFormalization.SafeParentChart.outside_ends
+
+#print axioms NspFormalization.NativeTransportQuotient.factors_qOp
+#print axioms NspFormalization.NativeTransportQuotient.left_image_ops
+#print axioms NspFormalization.NativeTransportQuotient.right_image_ops
+#print axioms NspFormalization.NativeTransportQuotient.saturated_preserved
+#print axioms NspFormalization.NativeTransportQuotient.transport_native
+#print axioms NspFormalization.NativeTransportQuotient.matched_stabilizer
+#print axioms NspFormalization.NativeTransportQuotient.transport_original
