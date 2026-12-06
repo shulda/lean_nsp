@@ -1336,3 +1336,17 @@ import NspFormalization
 #print axioms NspFormalization.RankMenuGeometry.both_signs
 #print axioms NspFormalization.RankMenuGeometry.repeated_full
 #print axioms NspFormalization.RankMenuGeometry.ordered_menu_signs
+
+#print axioms NspFormalization.RankMenuGadget.positive_injective
+#print axioms NspFormalization.RankMenuGadget.negative_injective
+#print axioms NspFormalization.RankMenuGadget.positive_cross
+#print axioms NspFormalization.RankMenuGadget.negative_cross
+#print axioms NspFormalization.RankMenuGadget.positive_test
+#print axioms NspFormalization.RankMenuGadget.negative_test
+#print axioms NspFormalization.RankMenuGadget.layouts
+#print axioms NspFormalization.RankMenuGadget.positive_sound
+#print axioms NspFormalization.RankMenuGadget.negative_sound
+#print axioms NspFormalization.RankMenuGadget.realize_chart
+#print axioms NspFormalization.RankMenuGadget.realize_choices
+#print axioms NspFormalization.RankMenuGadget.default_forward
+#print axioms NspFormalization.RankMenuGadget.actual_sound
