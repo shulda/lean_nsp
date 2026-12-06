@@ -1543,3 +1543,44 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
 #print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
 #print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
+
+#print axioms NspFormalization.MixedSpokeSquares.selects_one
+#print axioms NspFormalization.MixedSpokeSquares.coordinate_copies
+#print axioms NspFormalization.MixedSpokeSquares.dominates_left
+#print axioms NspFormalization.MixedSpokeSquares.dominates_right
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_left
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_right
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_left_rev
+#print axioms NspFormalization.MixedSpokeSquares.absorbs_right_rev
+#print axioms NspFormalization.MixedSpokeSquares.dominates_total
+#print axioms NspFormalization.MixedSpokeSquares.list_dominant
+#print axioms NspFormalization.MixedSpokeSquares.list_exact
+#print axioms NspFormalization.MixedSpokeSquares.selected_maximum
+#print axioms NspFormalization.MixedSpokeSquares.coordinate_list_exact
+
+#print axioms NspFormalization.OneSidedSpokes.realized
+#print axioms NspFormalization.OneSidedSpokes.refl
+#print axioms NspFormalization.OneSidedSpokes.symm
+#print axioms NspFormalization.OneSidedSpokes.lift_iff
+#print axioms NspFormalization.OneSidedSpokes.trans
+#print axioms NspFormalization.OneSidedSpokes.orbit_iff
+#print axioms NspFormalization.OneSidedSpokes.records_eq
+#print axioms NspFormalization.OneSidedSpokes.finite_lifts
+#print axioms NspFormalization.OneSidedSpokes.serial
+#print axioms NspFormalization.OneSidedSpokes.saturated
+#print axioms NspFormalization.OneSidedSpokes.covers_class
+#print axioms NspFormalization.OneSidedSpokes.union_covers
+#print axioms NspFormalization.OneSidedSpokes.menu_nonempty
+#print axioms NspFormalization.OneSidedSpokes.repeated_forward
+#print axioms NspFormalization.OneSidedSpokes.repeated_backward
+#print axioms NspFormalization.OneSidedSpokes.menu_in_class
+
+#print axioms NspFormalization.OrderedRankActions.action
+#print axioms NspFormalization.OrderedRankActions.pair_align
+#print axioms NspFormalization.OrderedRankActions.transitive
+#print axioms NspFormalization.OrderedRankActions.finitePairs
+#print axioms NspFormalization.OrderedRankActions.primitive
+#print axioms NspFormalization.OrderedRankActions.read_relation
+#print axioms NspFormalization.OrderedRankActions.forward_implication
+#print axioms NspFormalization.OrderedRankActions.uniqueOrder
+#print axioms NspFormalization.OrderedRankActions.global_inputs
