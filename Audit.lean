@@ -1327,3 +1327,12 @@ import NspFormalization
 #print axioms NspFormalization.RankSigns.same_sign_iff
 #print axioms NspFormalization.RankSigns.signs_agree
 #print axioms NspFormalization.RankSigns.common_order
+
+#print axioms NspFormalization.RankMenuGeometry.extend_spokes
+#print axioms NspFormalization.RankMenuGeometry.extend_three
+#print axioms NspFormalization.RankMenuGeometry.same_upper_sign
+#print axioms NspFormalization.RankMenuGeometry.fork_swap
+#print axioms NspFormalization.RankMenuGeometry.duplicate_state
+#print axioms NspFormalization.RankMenuGeometry.both_signs
+#print axioms NspFormalization.RankMenuGeometry.repeated_full
+#print axioms NspFormalization.RankMenuGeometry.ordered_menu_signs
