@@ -180,3 +180,5 @@ import NspFormalization.PrimitiveForkSigns
 import NspFormalization.DenseFrameInduction
 
 import NspFormalization.TransversalCuts
+
+import NspFormalization.DensePrimitiveOrder

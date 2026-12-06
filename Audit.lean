@@ -1188,3 +1188,7 @@ import NspFormalization
 #print axioms NspFormalization.TransversalCuts.restrict_iff
 #print axioms NspFormalization.TransversalCuts.restrictCut
 #print axioms NspFormalization.TransversalCuts.restrict_invariant
+
+#print axioms NspFormalization.DensePrimitiveOrder.unique_root
+#print axioms NspFormalization.DensePrimitiveOrder.ambient_order
+#print axioms NspFormalization.DensePrimitiveOrder.density
