@@ -1243,3 +1243,14 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_reads
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_or_converse
 #print axioms NspFormalization.PrimitiveAcyclicOrder.realize_finite
+
+#print axioms NspFormalization.RankFold.no_opposite
+#print axioms NspFormalization.RankFold.coherent
+#print axioms NspFormalization.RankFold.before_mk
+#print axioms NspFormalization.RankFold.before_irrefl
+#print axioms NspFormalization.RankFold.before_trans
+#print axioms NspFormalization.RankFold.before_total
+#print axioms NspFormalization.RankFold.before_dense
+#print axioms NspFormalization.RankFold.folding_of_injection
+#print axioms NspFormalization.RankFold.native_folding
+#print axioms NspFormalization.RankFold.native_coherent
