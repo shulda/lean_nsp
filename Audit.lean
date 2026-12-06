@@ -1271,3 +1271,44 @@ import NspFormalization
 
 #print axioms NspFormalization.PrimitiveOrdered.free_of_order
 #print axioms NspFormalization.PrimitiveOrdered.ordered_of_acyclic
+
+#print axioms NspFormalization.RankOrderReadout.pair_realized
+#print axioms NspFormalization.RankOrderReadout.read_iff
+#print axioms NspFormalization.RankOrderReadout.reads
+#print axioms NspFormalization.RankOrderReadout.orientation
+#print axioms NspFormalization.RankOrderReadout.lift_three
+#print axioms NspFormalization.RankOrderReadout.free_triangle
+#print axioms NspFormalization.RankOrderReadout.between
+#print axioms NspFormalization.RankOrderReadout.outside
+#print axioms NspFormalization.RankOrderReadout.quotient_order
+#print axioms NspFormalization.RankOrderReadout.no_returns
+#print axioms NspFormalization.RankOrderReadout.native_quotient_order
+
+#print axioms NspFormalization.PrimitiveDefectConeBase.frame_finite
+#print axioms NspFormalization.PrimitiveDefectConeBase.root_iff
+#print axioms NspFormalization.PrimitiveDefectConeBase.deficient_ne_id
+#print axioms NspFormalization.PrimitiveDefectConeBase.converse_occurs
+#print axioms NspFormalization.PrimitiveDefectConeBase.converse_involutive
+#print axioms NspFormalization.PrimitiveDefectConeBase.converse_deficient
+#print axioms NspFormalization.PrimitiveDefectConeBase.injection
+#print axioms NspFormalization.PrimitiveDefectConeBase.maximal_exists
+#print axioms NspFormalization.PrimitiveDefectConeBase.repeated_square
+#print axioms NspFormalization.PrimitiveDefectConeBase.maximal_converse
+#print axioms NspFormalization.PrimitiveDefectConeBase.mono
+#print axioms NspFormalization.PrimitiveDefectConeBase.outgoing_nonempty
+#print axioms NspFormalization.PrimitiveDefectConeBase.cone_infinite
+#print axioms NspFormalization.PrimitiveDefectConeBase.cone_pair
+#print axioms NspFormalization.PrimitiveDefectConeBase.copy
+#print axioms NspFormalization.PrimitiveDefectConeBase.strongly_of_return
+#print axioms NspFormalization.PrimitiveDefectConeBase.ordered_deficient
+#print axioms NspFormalization.PrimitiveDefectConeBase.free_out_square
+#print axioms NspFormalization.PrimitiveDefectConeBase.square_refl
+#print axioms NspFormalization.PrimitiveDefectConeBase.square_symm
+#print axioms NspFormalization.PrimitiveDefectConeBase.deficient_of_cone
+#print axioms NspFormalization.PrimitiveDefectConeBase.free_square_le
+#print axioms NspFormalization.PrimitiveDefectConeBase.universal_of_order
+#print axioms NspFormalization.PrimitiveDefectConeBase.not_ordered_cone
+#print axioms NspFormalization.PrimitiveDefectConeBase.rooted_connected
+#print axioms NspFormalization.PrimitiveDefectConeBase.reverse_map
+#print axioms NspFormalization.PrimitiveDefectConeBase.outgoing_connected
+#print axioms NspFormalization.PrimitiveDefectConeBase.incoming_connected
