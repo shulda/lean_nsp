@@ -186,3 +186,7 @@ import NspFormalization.DensePrimitiveOrder
 import NspFormalization.TransversalRecurrence
 
 import NspFormalization.PrimitiveOrderPlacement
+
+import NspFormalization.RankTransversal
+
+import NspFormalization.PrimitiveAcyclicOrder
