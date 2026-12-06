@@ -1671,3 +1671,11 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+#print axioms NspFormalization.HiddenFrameRealization.literal_aligns
+#print axioms NspFormalization.HiddenFrameRealization.record_of_move
+#print axioms NspFormalization.HiddenFrameRealization.slots_finite
+#print axioms NspFormalization.HiddenFrameRealization.fixer_inclusion
+#print axioms NspFormalization.HiddenFrameRealization.real_frame
+#print axioms NspFormalization.HiddenFrameOrbitSize.finite_fixed
+#print axioms NspFormalization.HiddenFrameOrbitSize.infinite_if_moved
+#print axioms NspFormalization.HiddenFrameOrbitSize.infinite_orbits
