@@ -1671,3 +1671,8 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+#print axioms NspFormalization.SafeRepeatedColour.globalRead_injective
+#print axioms NspFormalization.SafeRepeatedColour.globalRead_value
+#print axioms NspFormalization.SafeRepeatedColour.anchor_orbit_infinite
+#print axioms NspFormalization.SafeRepeatedColour.fibre_infinite
+#print axioms NspFormalization.SafeRepeatedColour.common_repeated
