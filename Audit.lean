@@ -1918,3 +1918,9 @@ import NspFormalization
 #print axioms NspFormalization.FinitarySiteTransport.transport
 #print axioms NspFormalization.FinitarySiteTransport.recurrent_opposite
 #print axioms NspFormalization.FinitarySiteTransport.rigid_transport
+#print axioms NspFormalization.SafeTopAnchor.reading_domain_infinite
+#print axioms NspFormalization.SafeTopAnchor.map_infinite
+#print axioms NspFormalization.SafeTopAnchor.anchor_top
+#print axioms NspFormalization.SafeTopAnchor.reading_unique
+#print axioms NspFormalization.SafeTopAnchor.mapped_ends
+#print axioms NspFormalization.SafeTopAnchor.common_end
