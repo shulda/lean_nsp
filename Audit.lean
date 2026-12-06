@@ -1751,3 +1751,14 @@ import NspFormalization
 #print axioms NspFormalization.SafeMixedMenu.sound
 #print axioms NspFormalization.SafeMixedMenu.complete
 #print axioms NspFormalization.SafeMixedMenu.correct
+#print axioms NspFormalization.NativeHiddenRootedClassification.four_frame
+#print axioms NspFormalization.NativeHiddenRootedClassification.bottom_inputs
+#print axioms NspFormalization.NativeHiddenRootedClassification.real_classification
+#print axioms NspFormalization.NativeHiddenRootedClassification.quotient_classification
+#print axioms NspFormalization.SafeMenuCompiler.raw_wellFormed
+#print axioms NspFormalization.SafeMenuCompiler.dense_wellFormed
+#print axioms NspFormalization.SafeMenuCompiler.dense_sat_iff
+#print axioms NspFormalization.SafeMenuCompiler.raw_time
+#print axioms NspFormalization.SafeMenuCompiler.compile_time
+#print axioms NspFormalization.SafeMenuCompiler.native_binary
+#print axioms NspFormalization.SafeMenuCompiler.native_time

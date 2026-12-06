@@ -291,3 +291,5 @@ import NspFormalization.SafeGadgetLayout
 import NspFormalization.RelativeSiteRecurrence
 import NspFormalization.TransportReturns
 import NspFormalization.SafeMixedMenu
+import NspFormalization.NativeHiddenRootedClassification
+import NspFormalization.SafeMenuCompiler
