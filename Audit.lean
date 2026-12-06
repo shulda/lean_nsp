@@ -1890,3 +1890,18 @@ import NspFormalization
 #print axioms NspFormalization.SiteCoarseningWitness.descendSetoid
 #print axioms NspFormalization.SiteCoarseningWitness.descend_iff
 #print axioms NspFormalization.SiteCoarseningWitness.descend_invariant
+
+#print axioms NspFormalization.FinitarySiteTransport.state_true
+#print axioms NspFormalization.FinitarySiteTransport.state_false
+#print axioms NspFormalization.FinitarySiteTransport.state_eq
+#print axioms NspFormalization.FinitarySiteTransport.act_state
+#print axioms NspFormalization.FinitarySiteTransport.left_ops
+#print axioms NspFormalization.FinitarySiteTransport.right_ops
+#print axioms NspFormalization.FinitarySiteTransport.state_inputs
+#print axioms NspFormalization.FinitarySiteTransport.rel_invariant
+#print axioms NspFormalization.FinitarySiteTransport.rel_preserved
+#print axioms NspFormalization.FinitarySiteTransport.rel_no01
+#print axioms NspFormalization.FinitarySiteTransport.rel_branches
+#print axioms NspFormalization.FinitarySiteTransport.transport
+#print axioms NspFormalization.FinitarySiteTransport.recurrent_opposite
+#print axioms NspFormalization.FinitarySiteTransport.rigid_transport
