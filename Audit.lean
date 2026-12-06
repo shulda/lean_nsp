@@ -1671,3 +1671,6 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+#print axioms NspFormalization.NativeResetAlignment.align_of_common
+#print axioms NspFormalization.NativeResetAlignment.reset
+#print axioms NspFormalization.NativeResetAlignment.packet_read_injective

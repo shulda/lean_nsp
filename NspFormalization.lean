@@ -279,3 +279,5 @@ import NspFormalization.ResetCommonMenu
 import NspFormalization.CutSynchronization
 
 import NspFormalization.TopSpokeCutMaps
+
+import NspFormalization.NativeResetAlignment
