@@ -1814,3 +1814,17 @@ import NspFormalization
 #print axioms NspFormalization.SafeParentChart.slice_homogeneous
 #print axioms NspFormalization.SafeParentChart.slice_nonhard
 #print axioms NspFormalization.SafeParentChart.outside_ends
+#print axioms NspFormalization.OwnerSupportStabilizers.pick_kind
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_refl
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_trans
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_same_kind
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_antisymm
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_fixed
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestor_unique
+#print axioms NspFormalization.OwnerSupportStabilizers.ancestors_finite
+#print axioms NspFormalization.OwnerSupportStabilizers.alg_of_fixed
+#print axioms NspFormalization.OwnerSupportStabilizers.alg_of_ancestor
+#print axioms NspFormalization.OwnerSupportStabilizers.top_orbit_infinite
+#print axioms NspFormalization.OwnerSupportStabilizers.alg_iff
+#print axioms NspFormalization.OwnerSupportStabilizers.alg_congr
+#print axioms NspFormalization.OwnerSupportStabilizers.recover_support
