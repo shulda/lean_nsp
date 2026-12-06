@@ -312,3 +312,4 @@ import NspFormalization.SafeTopAnchor
 import NspFormalization.SafeSliceEndTransfer
 import NspFormalization.OwnerSiteCoarsening
 import NspFormalization.FinitaryOwnerTransport
+import NspFormalization.SafeSliceAnchorApplication

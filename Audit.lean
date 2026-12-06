@@ -1972,3 +1972,13 @@ import NspFormalization
 #print axioms NspFormalization.FinitaryOwnerTransport.relative_recurrent
 #print axioms NspFormalization.FinitaryOwnerTransport.Projection.oppositeProjection
 #print axioms NspFormalization.FinitaryOwnerTransport.Projection.rigid_owner_transport
+#print axioms NspFormalization.SafeSliceAnchorApplication.Condition
+#print axioms NspFormalization.SafeSliceAnchorApplication.sliceData
+#print axioms NspFormalization.SafeSliceAnchorApplication.inside
+#print axioms NspFormalization.SafeSliceAnchorApplication.inside_native
+#print axioms NspFormalization.SafeSliceAnchorApplication.ParentCondition
+#print axioms NspFormalization.SafeSliceAnchorApplication.parent_common_end
+#print axioms NspFormalization.SafeSliceAnchorApplication.parent_safe
+#print axioms NspFormalization.SafeSliceAnchorApplication.RootCondition
+#print axioms NspFormalization.SafeSliceAnchorApplication.root_common_end
+#print axioms NspFormalization.SafeSliceAnchorApplication.root_safe
