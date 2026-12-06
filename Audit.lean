@@ -1355,3 +1355,13 @@ import NspFormalization
 #print axioms NspFormalization.RankMenuReduction.sound
 #print axioms NspFormalization.RankMenuReduction.complete
 #print axioms NspFormalization.RankMenuReduction.correct
+
+#print axioms NspFormalization.StandardMenuReduction.raw_real_correct
+#print axioms NspFormalization.StandardMenuReduction.dense_correct
+#print axioms NspFormalization.StandardMenuReduction.raw_correct
+#print axioms NspFormalization.StandardMenuReduction.raw_time
+#print axioms NspFormalization.StandardMenuReduction.compile_time
+#print axioms NspFormalization.StandardMenuReduction.compile_correct
+#print axioms NspFormalization.StandardMenuReduction.hard
+#print axioms NspFormalization.StandardMenuReduction.full_of_signs
+#print axioms NspFormalization.StandardMenuReduction.ordered_full
