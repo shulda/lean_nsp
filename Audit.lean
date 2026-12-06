@@ -1506,3 +1506,8 @@ import NspFormalization
 #print axioms NspFormalization.NativeSiteRecurrence.pair_data
 #print axioms NspFormalization.NativeSiteRecurrence.returns_of_forward
 #print axioms NspFormalization.NativeSiteRecurrence.point_recurrence
+#print axioms NspFormalization.NativeSiteRecurrence.rank_of_triangle
+#print axioms NspFormalization.NativeSiteRecurrence.recurrentRanks_of_self
+#print axioms NspFormalization.NativeSiteRecurrence.cyclic_of_mono
+#print axioms NspFormalization.NativeSiteRecurrence.swap_of_mono
+#print axioms NspFormalization.NativeSiteRecurrence.close_forward

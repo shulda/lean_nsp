@@ -1,8 +1,11 @@
 import NspFormalization.SiteCyclicDiagram
 import NspFormalization.SiteReturnRamsey
+import NspFormalization.ExteriorRankMenu
+import NspFormalization.RankBalancedReversal
 
 namespace NspFormalization.NativeSiteRecurrence
-open SiteCyclicDiagram SiteReturnRamsey ReversalMoves DirectedWalks
+open SiteCyclicDiagram SiteReturnRamsey ReversalMoves CutGeometry TopCuts
+open RankTransversal RankOrdered PacketSwaps Cslib.Complexity DirectedWalks
 universe v
 variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
 variable {σ : Bool → S}
@@ -64,16 +67,111 @@ theorem pair_data (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
     exact funext fun a => funext fun b => g.preserves _ _ _ _
   · exact pair_align hh
 
-
+section Native
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable (hn : ∀ I : S → Type v, TriangleNormal A I)
 variable (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
-variable (close_forward : ∀ {z : Fin 3 → Site X σ}, ForwardData A z →
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+
+include hh hno
+
+/-- A nonidentity transitive monochromatic triangle cannot occur at the
+    two-point matching floor. Select its actual adjacent rank. -/
+theorem rank_of_triangle {s : S} {r : A.Colour s s} (hr : r ≠ A.identity s)
+    (hm : Triangle A s s s r r r) :
+    ∃ E H : Setoid (X s), Adjacent (A := A) E H ∧ AboveFloor A s E ∧ RankColour E H r := by
+  obtain ⟨x,y,z,hxy,hyz,hxz⟩ := hm
+  have hne (a b : X s) (h : A.colour s s a b = r) : a ≠ b :=
+    fun e => hr (h.symm.trans ((A.identity_iff _ _ _).mpr e))
+  have chain (E H : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E)
+      (hH : ColourInvariant (A.colour s s) H) : Refines E H ∨ Refines H E :=
+    StandardNonhard.comparable hno hh E H hE hH
+  let D : Setoid (X s) := Setoid.ker id
+  have hD : ColourInvariant (A.colour s s) D := by
+    intro a b c d he
+    change a = b ↔ c = d
+    rw [← A.identity_iff s a b,← A.identity_iff s c d,he]
+  obtain ⟨E,H,k,_,hH,hE⟩ := ExteriorRankMenu.adjacent_of_pair chain hD (x := x) (y := y) (hne x y hxy)
+  refine ⟨E,H,k,?_,x,y,hxy,hH,hE⟩
+  intro G hG htwo
+  have hGxy : ¬ G.r x y := by
+    intro he
+    have hxzG := (hG x y x z (hxy.trans hxz.symm)).mp he
+    obtain ⟨m,_,_,hm⟩ := htwo x
+    have hy := (hm y he).resolve_left (hne x y hxy).symm
+    have hz := (hm z hxzG).resolve_left (hne x z hxz).symm
+    exact hne y z hyz (hy.trans hz.symm)
+  have hnot : ¬ Refines H G := fun h => hGxy (h x y hH)
+  exact k.maximal G hG ((chain G H hG k.upper).resolve_right hnot) hnot
+
+omit hh hno
+
+/-- Recurrence of the ranks used by the two-role argument. -/
+def RecurrentRanks (A : Palette.{0,v,0} S X) : Prop :=
+  ∀ s (E H : Setoid (X s)), Adjacent (A := A) E H → AboveFloor A s E → RankRecurrent.Recurrent (A := A) E H
+
+theorem recurrentRanks_of_self (hr : ∀ s (r : A.Colour s s), (∃ x y, A.colour s s x y = r) →
+    TransversalRecurrence.Returns (fun x y : X s => A.colour s s x y = r)) : RecurrentRanks A := by
+  intro s E H _ _ r ⟨x,y,hxy,_,_⟩
+  exact hr s r ⟨x,y,hxy⟩
+
+variable (hre : RecurrentRanks A)
+include hn hh hno hre
+
+/-- Cyclic monochromatic triangles, including the identity case. -/
+theorem cyclic_of_mono {s : S} {r : A.Colour s s} (hm : Triangle A s s s r r r) :
+    Triangle A s s s r r (A.converse s s r) := by
+  by_cases he : r = A.identity s
+  · obtain ⟨x,y,z,hxy,hyz,hxz⟩ := hm
+    have h : x = y := (A.identity_iff _ _ _).mp (hxy.trans he)
+    have hc : A.converse s s r = r := by
+      calc
+        _ = A.converse s s (A.colour s s x y) := congrArg (A.converse s s) hxy.symm
+        _ = A.colour s s y x := (A.colour_converse _ _ _ _).symm
+        _ = r := by simpa only [h] using hxy
+    rw [hc]
+    exact ⟨x,y,z,hxy,hyz,hxz⟩
+  · obtain ⟨E,H,k,hf,hr⟩ := rank_of_triangle hh hno he hm
+    obtain ⟨o,_,_,_,_⟩ := hm
+    exact (RankRecurrent.mono_and_cyclic hn hh hno k o hf (hre s E H k hf) hr).2
+
+/-- Balanced menu swapping for every realized transitive monochromatic
+    self colour, with identity handled directly. -/
+theorem swap_of_mono {s t : S} [Infinite (X s)] {r : A.Colour s s}
+    (hm : Triangle A s s s r r r) {p q : A.Colour s t}
+    (hpp : Menu p p r) (hqq : Menu q q r) (hpq : Menu p q r) : Menu q p r := by
+  by_cases he : r = A.identity s
+  · obtain ⟨x,y,z,hxy,hy,hx⟩ := hpq
+    have h : x = y := (A.identity_iff _ _ _).mp (hxy.trans he)
+    have hp : p = q := by
+      rw [← hx, ← hy, h]
+    simpa only [hp] using hpp
+  · obtain ⟨E,H,k,hf,hr⟩ := rank_of_triangle hh hno he hm
+    obtain ⟨o,_,_,_,_⟩ := hm
+    exact (RankBalancedReversal.menu_swap_iff hn hh hno k o hf (hre s E H k hf) hr hpp hqq).mp hpq
+
+variable (hinf : ∀ a : Bool, Infinite (X (σ a)))
+include hinf
+
+/-- Discharge the two cyclic-diagram inputs directly from a forward triple. -/
+theorem close_forward {z : Fin 3 → Site X σ} (h : ForwardData A z) :
     ∃ w : Fin 3 → Site X σ,
       (∀ i a b, Read A (w i) (w i) a b = Read A (z 0) (z 0) a b) ∧
       (∀ a b, Read A (w 0) (w 1) a b = Read A (z 0) (z 1) a b) ∧
       (∀ a b, Read A (w 1) (w 2) a b = Read A (z 0) (z 1) a b) ∧
-      (∀ a b, Read A (w 2) (w 0) a b = Read A (z 0) (z 1) a b))
-
-include close_forward
+      (∀ a b, Read A (w 2) (w 0) a b = Read A (z 0) (z 1) a b) := by
+  have mono (a : Bool) : Triangle A (σ a) (σ a) (σ a) (Read A (z 0) (z 1) a a)
+      (Read A (z 0) (z 1) a a) (Read A (z 0) (z 1) a a) :=
+    ⟨z 0 a,z 1 a,z 2 a,rfl,h.across 1 2 (by decide) a a,h.across 0 2 (by decide) a a⟩
+  apply close_sites hn h
+  · intro a
+    change Triangle A (σ a) (σ a) (σ a) (Read A (z 0) (z 1) a a)
+      (Read A (z 0) (z 1) a a) (A.colour (σ a) (σ a) (z 1 a) (z 0 a))
+    rw [A.colour_converse (σ a) (σ a) (z 0 a) (z 1 a)]
+    exact cyclic_of_mono hn hh hno hre (mono a)
+  · intro a b _ hpp hqq hpq
+    let : Infinite (X (σ a)) := hinf a
+    exact swap_of_mono hn hh hno hre (mono a) hpp hqq hpq
 
 /-- Positive return in each pair record possessing a forward triple. -/
 theorem returns_of_forward (u : Site X σ) (c : PairRecord A σ)
@@ -93,15 +191,12 @@ theorem returns_of_forward (u : Site X σ) (c : PairRecord A σ)
       · rfl
       · exact congrFun (congrFun (hxz.trans hxy.symm) a) b
       · exact congrFun (congrFun (hyz.trans hxy.symm) a) b
-  obtain ⟨w,hw,h01,h12,h20⟩ := close_forward h
+  obtain ⟨w,hw,h01,h12,h20⟩ := close_forward hn hh hno hre hinf h
   let q (i : Fin 3) : FixedSite A u := ⟨w i,fun a b => (hw i a b).trans (x.property a b)⟩
   have e01 : Orbital record c (q 0) (q 1) := (funext fun a => funext fun b => h01 a b).trans hxy
   have e12 : Orbital record c (q 1) (q 2) := (funext fun a => funext fun b => h12 a b).trans hxy
   have e20 : Orbital record c (q 2) (q 0) := (funext fun a => funext fun b => h20 a b).trans hxy
   exact ⟨q 0,3,by decide,.cons e01 (.cons e12 (.cons e20 (.nil _)))⟩
-
-include hh
-variable [∀ s t, Finite (A.Colour s t)]
 
 /-- All actual orbitals of the relabelling action on a fixed two-role
     site admit backward walks in that same orbital. -/
@@ -118,6 +213,7 @@ theorem point_recurrence (u : Site X σ) : AlternatingWalks.PointRecurrence (act
     · exact congrArg (fun p => p.2.1) he
     · exact congrArg (fun p => p.2.2.1) he
     · exact congrArg (fun p => p.2.2.2) he)
-  exact SiteReturnRamsey.point_recurrence (pair_data hh u) (returns_of_forward close_forward u)
+  exact SiteReturnRamsey.point_recurrence (pair_data hh u) (returns_of_forward hn hh hno hre hinf u)
 
+end Native
 end NspFormalization.NativeSiteRecurrence
