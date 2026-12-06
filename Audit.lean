@@ -1355,3 +1355,5 @@ import NspFormalization
 #print axioms NspFormalization.RankMenuReduction.sound
 #print axioms NspFormalization.RankMenuReduction.complete
 #print axioms NspFormalization.RankMenuReduction.correct
+
+#print axioms NspFormalization.PrimitiveDefectCones.connected

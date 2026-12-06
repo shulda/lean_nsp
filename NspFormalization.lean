@@ -210,3 +210,5 @@ import NspFormalization.RankMenuGeometry
 import NspFormalization.RankMenuGadget
 
 import NspFormalization.RankMenuReduction
+
+import NspFormalization.PrimitiveDefectCones
