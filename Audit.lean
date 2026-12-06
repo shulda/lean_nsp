@@ -1482,3 +1482,22 @@ import NspFormalization
 #print axioms NspFormalization.RootedOrderRectangles.copy_triangle
 #print axioms NspFormalization.RootedOrderRectangles.same_sign_comparison
 #print axioms NspFormalization.RootedOrderRectangles.no_rectangles
+
+#print axioms NspFormalization.SiteCyclicDiagram.ForwardData.back
+#print axioms NspFormalization.SiteCyclicDiagram.rotate
+#print axioms NspFormalization.SiteCyclicDiagram.repeated_role
+#print axioms NspFormalization.SiteCyclicDiagram.cycle_triangles
+#print axioms NspFormalization.SiteCyclicDiagram.cyclicLabel_conv
+#print axioms NspFormalization.SiteCyclicDiagram.cyclicLabel_triangle
+#print axioms NspFormalization.SiteCyclicDiagram.slots_finite
+#print axioms NspFormalization.SiteCyclicDiagram.admissible
+#print axioms NspFormalization.SiteCyclicDiagram.realize_cycle
+#print axioms NspFormalization.SiteCyclicDiagram.close_sites
+
+#print axioms NspFormalization.ExteriorSpokeExtrema.class_move
+#print axioms NspFormalization.ExteriorSpokeExtrema.value_eq
+#print axioms NspFormalization.ExteriorSpokeExtrema.value_lt
+#print axioms NspFormalization.ExteriorSpokeExtrema.order_move
+#print axioms NspFormalization.ExteriorSpokeExtrema.extreme_fixed
+#print axioms NspFormalization.ExteriorSpokeExtrema.parent_orbit_infinite
+#print axioms NspFormalization.ExteriorSpokeExtrema.no_extreme
