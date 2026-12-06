@@ -1918,3 +1918,26 @@ import NspFormalization
 #print axioms NspFormalization.FinitarySiteTransport.transport
 #print axioms NspFormalization.FinitarySiteTransport.recurrent_opposite
 #print axioms NspFormalization.FinitarySiteTransport.rigid_transport
+
+#print axioms NspFormalization.OwnerSiteCoarsening.value_move
+#print axioms NspFormalization.OwnerSiteCoarsening.value_fixed
+#print axioms NspFormalization.OwnerSiteCoarsening.order_move
+#print axioms NspFormalization.OwnerSiteCoarsening.fixed_of_le
+#print axioms NspFormalization.OwnerSiteCoarsening.upper_chain
+#print axioms NspFormalization.OwnerSiteCoarsening.upper_kind_injective
+#print axioms NspFormalization.OwnerSiteCoarsening.finite_upper
+#print axioms NspFormalization.OwnerSiteCoarsening.unary
+#print axioms NspFormalization.OwnerSiteCoarsening.geometry
+#print axioms NspFormalization.OwnerSiteCoarsening.site_transitive
+#print axioms NspFormalization.OwnerSiteCoarsening.siteGeometry
+#print axioms NspFormalization.OwnerSiteCoarsening.readout_base
+#print axioms NspFormalization.OwnerSiteCoarsening.readout_ancestor
+#print axioms NspFormalization.OwnerSiteCoarsening.kernel_mono
+#print axioms NspFormalization.OwnerSiteCoarsening.common_ancestor
+#print axioms NspFormalization.OwnerSiteCoarsening.coarsen
+#print axioms NspFormalization.OwnerSiteCoarsening.canonicalEquiv
+#print axioms NspFormalization.OwnerSiteCoarsening.encode_injective
+#print axioms NspFormalization.OwnerSiteCoarsening.encode_ancestor
+#print axioms NspFormalization.OwnerSiteCoarsening.cut_readout
+#print axioms NspFormalization.OwnerSiteCoarsening.rooted_slice
+#print axioms NspFormalization.OwnerSiteCoarsening.two_coarsenings

@@ -308,3 +308,5 @@ import NspFormalization.OwnerSupportStabilizers
 import NspFormalization.SiteCoarseningWitness
 import NspFormalization.SupportBooleanCode
 import NspFormalization.FinitarySiteTransport
+
+import NspFormalization.OwnerSiteCoarsening
