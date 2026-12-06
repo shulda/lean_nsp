@@ -1268,3 +1268,6 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveDefectSigns.rule_nae
 #print axioms NspFormalization.PrimitiveDefectSigns.code
 #print axioms NspFormalization.PrimitiveDefectSigns.no_defect_of_cones
+
+#print axioms NspFormalization.PrimitiveOrdered.free_of_order
+#print axioms NspFormalization.PrimitiveOrdered.ordered_of_acyclic
