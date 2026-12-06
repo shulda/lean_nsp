@@ -188,3 +188,5 @@ import NspFormalization.TransversalRecurrence
 import NspFormalization.PrimitiveOrderPlacement
 
 import NspFormalization.PrimitiveAcyclicOrder
+
+import NspFormalization.PrimitiveOrdered
