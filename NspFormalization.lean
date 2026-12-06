@@ -196,3 +196,5 @@ import NspFormalization.RankFold
 import NspFormalization.PrimitiveDefectSigns
 
 import NspFormalization.PrimitiveOrdered
+
+import NspFormalization.RankOrderReadout

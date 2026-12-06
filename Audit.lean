@@ -1271,3 +1271,15 @@ import NspFormalization
 
 #print axioms NspFormalization.PrimitiveOrdered.free_of_order
 #print axioms NspFormalization.PrimitiveOrdered.ordered_of_acyclic
+
+#print axioms NspFormalization.RankOrderReadout.pair_realized
+#print axioms NspFormalization.RankOrderReadout.read_iff
+#print axioms NspFormalization.RankOrderReadout.reads
+#print axioms NspFormalization.RankOrderReadout.orientation
+#print axioms NspFormalization.RankOrderReadout.lift_three
+#print axioms NspFormalization.RankOrderReadout.free_triangle
+#print axioms NspFormalization.RankOrderReadout.between
+#print axioms NspFormalization.RankOrderReadout.outside
+#print axioms NspFormalization.RankOrderReadout.quotient_order
+#print axioms NspFormalization.RankOrderReadout.no_returns
+#print axioms NspFormalization.RankOrderReadout.native_quotient_order
