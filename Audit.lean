@@ -1762,3 +1762,10 @@ import NspFormalization
 #print axioms NspFormalization.SafeMenuCompiler.compile_time
 #print axioms NspFormalization.SafeMenuCompiler.native_binary
 #print axioms NspFormalization.SafeMenuCompiler.native_time
+#print axioms NspFormalization.SafeMenuCompilerCorrect.raw_sat_iff
+#print axioms NspFormalization.SafeMenuCompilerCorrect.native_row_iff
+#print axioms NspFormalization.SafeMenuCompilerCorrect.dense_correct
+#print axioms NspFormalization.SafeMenuCompilerCorrect.raw_correct
+#print axioms NspFormalization.SafeMenuCompilerCorrect.compile_correct
+#print axioms NspFormalization.SafeMenuCompilerCorrect.hard
+#print axioms NspFormalization.SafeMenuCompilerCorrect.safe_of_signs
