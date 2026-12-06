@@ -1218,3 +1218,17 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveOrderPlacement.forward_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangles_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangleFreedom
+
+#print axioms NspFormalization.PrimitiveDefectSigns.irrefl
+#print axioms NspFormalization.PrimitiveDefectSigns.asymmetric
+#print axioms NspFormalization.PrimitiveDefectSigns.same_tail
+#print axioms NspFormalization.PrimitiveDefectSigns.same_head
+#print axioms NspFormalization.PrimitiveDefectSigns.move_connected
+#print axioms NspFormalization.PrimitiveDefectSigns.output_step
+#print axioms NspFormalization.PrimitiveDefectSigns.move_monotone
+#print axioms NspFormalization.PrimitiveDefectSigns.replace_positive
+#print axioms NspFormalization.PrimitiveDefectSigns.replace_sign
+#print axioms NspFormalization.PrimitiveDefectSigns.sign_uniform
+#print axioms NspFormalization.PrimitiveDefectSigns.rule_nae
+#print axioms NspFormalization.PrimitiveDefectSigns.code
+#print axioms NspFormalization.PrimitiveDefectSigns.no_defect_of_cones
