@@ -1218,3 +1218,13 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveOrderPlacement.forward_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangles_reverse
 #print axioms NspFormalization.PrimitiveOrderPlacement.triangleFreedom
+
+#print axioms NspFormalization.PrimitiveAcyclicOrder.acyclic_strict
+#print axioms NspFormalization.PrimitiveAcyclicOrder.strictOrder
+#print axioms NspFormalization.PrimitiveAcyclicOrder.strictOrder_lt
+#print axioms NspFormalization.PrimitiveAcyclicOrder.order_of_acyclic
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_realized
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_ne_id
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_reads
+#print axioms NspFormalization.PrimitiveAcyclicOrder.forward_or_converse
+#print axioms NspFormalization.PrimitiveAcyclicOrder.realize_finite
