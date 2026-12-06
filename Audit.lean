@@ -1779,3 +1779,6 @@ import NspFormalization
 #print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
 #print axioms NspFormalization.SafeSpokeGeometry.interior_upper
 #print axioms NspFormalization.SafeSpokeGeometry.interior_lower
+#print axioms NspFormalization.SafeCommonEnds.common_repeated
+#print axioms NspFormalization.SafeCommonEnds.common
+#print axioms NspFormalization.SafeCommonEnds.common_anchor
