@@ -269,3 +269,6 @@ import NspFormalization.ResetThreeTests
 import NspFormalization.DominantSpokeLifts
 
 import NspFormalization.CutMapFactorization
+
+import NspFormalization.HiddenRootedTransfer
+import NspFormalization.NativeHiddenRootedTransfer

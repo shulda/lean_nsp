@@ -1620,3 +1620,12 @@ import NspFormalization
 #print axioms NspFormalization.CutMapFactorization.top_separated
 #print axioms NspFormalization.CutMapFactorization.top_kernel
 #print axioms NspFormalization.CutMapFactorization.factor_top
+
+#print axioms NspFormalization.HiddenRootedTransfer.align
+#print axioms NspFormalization.HiddenRootedTransfer.avoid_pair
+#print axioms NspFormalization.HiddenRootedTransfer.restrict_real
+#print axioms NspFormalization.HiddenRootedTransfer.external_transfer
+#print axioms NspFormalization.HiddenRootedTransfer.external_closure
+#print axioms NspFormalization.HiddenRootedTransfer.bottom_closure
+#print axioms NspFormalization.HiddenRootedTransfer.classify
+#print axioms NspFormalization.HiddenRootedTransfer.native
