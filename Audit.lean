@@ -1721,3 +1721,10 @@ import NspFormalization
 #print axioms NspFormalization.SafeGadgetLayout.cross_lt
 #print axioms NspFormalization.SafeGadgetLayout.test_iff
 #print axioms NspFormalization.SafeGadgetLayout.exists_layout
+#print axioms NspFormalization.SafeMenuCompiler.raw_wellFormed
+#print axioms NspFormalization.SafeMenuCompiler.dense_wellFormed
+#print axioms NspFormalization.SafeMenuCompiler.dense_sat_iff
+#print axioms NspFormalization.SafeMenuCompiler.raw_time
+#print axioms NspFormalization.SafeMenuCompiler.compile_time
+#print axioms NspFormalization.SafeMenuCompiler.native_binary
+#print axioms NspFormalization.SafeMenuCompiler.native_time
