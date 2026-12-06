@@ -204,3 +204,5 @@ import NspFormalization.PrimitiveDefectConeBase
 import NspFormalization.RankOrdered
 
 import NspFormalization.RankSigns
+
+import NspFormalization.RankMenuGeometry
