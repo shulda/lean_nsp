@@ -67,8 +67,17 @@ theorem pair_data (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
     exact funext fun a => funext fun b => g.preserves _ _ _ _
   · exact pair_align hh
 
+/-- Recurrence of the ranks used by the two-role argument. -/
+def RecurrentRanks (A : Palette.{0,v,0} S X) : Prop :=
+  ∀ s (E H : Setoid (X s)), Adjacent (A := A) E H → AboveFloor A s E → RankRecurrent.Recurrent (A := A) E H
+
+theorem recurrentRanks_of_self (hr : ∀ s (r : A.Colour s s), (∃ x y, A.colour s s x y = r) →
+    TransversalRecurrence.Returns (fun x y : X s => A.colour s s x y = r)) : RecurrentRanks A := by
+  intro s E H _ _ r ⟨x,y,hxy,_,_⟩
+  exact hr s r ⟨x,y,hxy⟩
+
 section Native
-variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)]
 variable (hn : ∀ I : S → Type v, TriangleNormal A I)
 variable (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
 variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
@@ -104,17 +113,7 @@ theorem rank_of_triangle {s : S} {r : A.Colour s s} (hr : r ≠ A.identity s)
   have hnot : ¬ Refines H G := fun h => hGxy (h x y hH)
   exact k.maximal G hG ((chain G H hG k.upper).resolve_right hnot) hnot
 
-omit hh hno
-
-/-- Recurrence of the ranks used by the two-role argument. -/
-def RecurrentRanks (A : Palette.{0,v,0} S X) : Prop :=
-  ∀ s (E H : Setoid (X s)), Adjacent (A := A) E H → AboveFloor A s E → RankRecurrent.Recurrent (A := A) E H
-
-theorem recurrentRanks_of_self (hr : ∀ s (r : A.Colour s s), (∃ x y, A.colour s s x y = r) →
-    TransversalRecurrence.Returns (fun x y : X s => A.colour s s x y = r)) : RecurrentRanks A := by
-  intro s E H _ _ r ⟨x,y,hxy,_,_⟩
-  exact hr s r ⟨x,y,hxy⟩
-
+variable [∀ s, Countable (X s)]
 variable (hre : RecurrentRanks A)
 include hn hh hno hre
 
