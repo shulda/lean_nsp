@@ -1139,3 +1139,24 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRootActions.root_no_endpoints
 #print axioms NspFormalization.OrderedRootActions.root_infinite
 #print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
+
+#print axioms NspFormalization.DenseFrameInduction.same_refl
+#print axioms NspFormalization.DenseFrameInduction.same_symm
+#print axioms NspFormalization.DenseFrameInduction.same_trans
+#print axioms NspFormalization.DenseFrameInduction.same_mono
+#print axioms NspFormalization.DenseFrameInduction.outside
+#print axioms NspFormalization.DenseFrameInduction.convex
+#print axioms NspFormalization.DenseFrameInduction.gap_dense
+#print axioms NspFormalization.DenseFrameInduction.gap_no_min
+#print axioms NspFormalization.DenseFrameInduction.gap_no_max
+#print axioms NspFormalization.DenseFrameInduction.delete_bound
+#print axioms NspFormalization.DenseFrameInduction.frame_finite
+#print axioms NspFormalization.DenseFrameInduction.root_iff
+#print axioms NspFormalization.DenseFrameInduction.root_gap
+#print axioms NspFormalization.DenseFrameInduction.fixes
+#print axioms NspFormalization.DenseFrameInduction.root_move
+#print axioms NspFormalization.DenseFrameInduction.gap_move
+#print axioms NspFormalization.DenseFrameInduction.gapAction
+#print axioms NspFormalization.DenseFrameInduction.new_type_ends
+#print axioms NspFormalization.DenseFrameInduction.density_step
+#print axioms NspFormalization.DenseFrameInduction.density_of_unique
