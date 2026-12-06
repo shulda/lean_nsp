@@ -1924,3 +1924,27 @@ import NspFormalization
 #print axioms NspFormalization.SafeTopAnchor.reading_unique
 #print axioms NspFormalization.SafeTopAnchor.mapped_ends
 #print axioms NspFormalization.SafeTopAnchor.common_end
+
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.pair_eq
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.readPair_injective
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.readPair_range
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.site_invariant
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.site_preserved
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.site_eligible
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.op_project
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.projected_inputs
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.kernel_pullback
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_left_ops
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_right_ops
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_rel_preserved
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_rel_invariant
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_rel_no01
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_rel_branches
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.owner_transport
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.ofPackets
+#print axioms NspFormalization.FinitaryOwnerTransport.full_recurrent
+#print axioms NspFormalization.FinitaryOwnerTransport.classAction
+#print axioms NspFormalization.FinitaryOwnerTransport.class_action_eq
+#print axioms NspFormalization.FinitaryOwnerTransport.relative_recurrent
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.oppositeProjection
+#print axioms NspFormalization.FinitaryOwnerTransport.Projection.rigid_owner_transport
