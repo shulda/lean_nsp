@@ -251,3 +251,5 @@ import NspFormalization.ExteriorSpokeExtrema
 import NspFormalization.ExteriorSpokeCuts
 
 import NspFormalization.IndependentParentMotion
+
+import NspFormalization.ExteriorSpokeCofinality

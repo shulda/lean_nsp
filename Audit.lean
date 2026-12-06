@@ -1520,3 +1520,7 @@ import NspFormalization
 
 #print axioms NspFormalization.IndependentParentMotion.move_ray
 #print axioms NspFormalization.IndependentParentMotion.move_two_rays
+
+#print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
+#print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
+#print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
