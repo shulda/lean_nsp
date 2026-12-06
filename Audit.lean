@@ -1461,3 +1461,14 @@ import NspFormalization
 #print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
 #print axioms NspFormalization.ReferenceRankPlacement.safeMenu
 #print axioms NspFormalization.ReferenceRankPlacement.move_reference
+
+#print axioms NspFormalization.SiteCyclicDiagram.ForwardData.back
+#print axioms NspFormalization.SiteCyclicDiagram.rotate
+#print axioms NspFormalization.SiteCyclicDiagram.repeated_role
+#print axioms NspFormalization.SiteCyclicDiagram.cycle_triangles
+#print axioms NspFormalization.SiteCyclicDiagram.cyclicLabel_conv
+#print axioms NspFormalization.SiteCyclicDiagram.cyclicLabel_triangle
+#print axioms NspFormalization.SiteCyclicDiagram.slots_finite
+#print axioms NspFormalization.SiteCyclicDiagram.admissible
+#print axioms NspFormalization.SiteCyclicDiagram.realize_cycle
+#print axioms NspFormalization.SiteCyclicDiagram.close_sites
