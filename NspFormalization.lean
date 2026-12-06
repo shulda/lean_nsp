@@ -263,3 +263,5 @@ import NspFormalization.MixedSpokeSquares
 import NspFormalization.OneSidedSpokes
 
 import NspFormalization.OrderedRankActions
+
+import NspFormalization.DominantSpokeLifts

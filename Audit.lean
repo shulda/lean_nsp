@@ -1584,3 +1584,17 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRankActions.forward_implication
 #print axioms NspFormalization.OrderedRankActions.uniqueOrder
 #print axioms NspFormalization.OrderedRankActions.global_inputs
+
+#print axioms NspFormalization.DominantSpokeLifts.exists_lift
+#print axioms NspFormalization.DominantSpokeLifts.exists_representative
+#print axioms NspFormalization.DominantSpokeLifts.absorbs_record
+#print axioms NspFormalization.DominantSpokeLifts.repeated_covers
+#print axioms NspFormalization.DominantSpokeLifts.menu_nonempty
+#print axioms NspFormalization.DominantSpokeLifts.selected_dominant
+#print axioms NspFormalization.DominantSpokeLifts.output_dominant
+#print axioms NspFormalization.DominantSpokeLifts.output_dominant_right
+#print axioms NspFormalization.DominantSpokeLifts.external_iff
+#print axioms NspFormalization.DominantSpokeLifts.invariant_of_kernel
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_representative
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_coverage
+#print axioms NspFormalization.DominantSpokeLifts.coordinate_menu_nonempty
