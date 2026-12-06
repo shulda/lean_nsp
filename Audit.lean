@@ -1620,3 +1620,9 @@ import NspFormalization
 #print axioms NspFormalization.CutMapFactorization.top_separated
 #print axioms NspFormalization.CutMapFactorization.top_kernel
 #print axioms NspFormalization.CutMapFactorization.factor_top
+
+#print axioms NspFormalization.ResetCommonMenu.steps
+#print axioms NspFormalization.ResetCommonMenu.local_menu
+#print axioms NspFormalization.ResetCommonMenu.global_menu
+#print axioms NspFormalization.ResetCommonMenu.common
+#print axioms NspFormalization.ResetCommonMenu.coordinate_common
