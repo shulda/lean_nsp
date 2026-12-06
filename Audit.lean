@@ -1517,3 +1517,6 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCuts.root_reads
 #print axioms NspFormalization.ExteriorSpokeCuts.base_mem
 #print axioms NspFormalization.ExteriorSpokeCuts.pivots
+
+#print axioms NspFormalization.IndependentParentMotion.move_ray
+#print axioms NspFormalization.IndependentParentMotion.move_two_rays
