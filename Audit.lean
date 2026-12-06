@@ -1139,3 +1139,10 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRootActions.root_no_endpoints
 #print axioms NspFormalization.OrderedRootActions.root_infinite
 #print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
+
+#print axioms NspFormalization.StandardTransversal.mask_iff
+#print axioms NspFormalization.StandardTransversal.wellFormed
+#print axioms NspFormalization.StandardTransversal.correct
+#print axioms NspFormalization.StandardTransversal.compile_time
+#print axioms NspFormalization.StandardTransversal.reducible
+#print axioms NspFormalization.StandardTransversal.nonhard
