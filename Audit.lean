@@ -1814,3 +1814,23 @@ import NspFormalization
 #print axioms NspFormalization.SafeParentChart.slice_homogeneous
 #print axioms NspFormalization.SafeParentChart.slice_nonhard
 #print axioms NspFormalization.SafeParentChart.outside_ends
+
+#print axioms NspFormalization.SiteCoarseningWitness.classStab
+#print axioms NspFormalization.SiteCoarseningWitness.pointStab_le
+#print axioms NspFormalization.SiteCoarseningWitness.alg_move
+#print axioms NspFormalization.SiteCoarseningWitness.tuple_orbit_finite
+#print axioms NspFormalization.SiteCoarseningWitness.fixAlg_index
+#print axioms NspFormalization.SiteCoarseningWitness.avoid_nonalg
+#print axioms NspFormalization.SiteCoarseningWitness.upper_finite
+#print axioms NspFormalization.SiteCoarseningWitness.alg_upper
+#print axioms NspFormalization.SiteCoarseningWitness.alg_finite
+#print axioms NspFormalization.SiteCoarseningWitness.fresh_translate
+#print axioms NspFormalization.SiteCoarseningWitness.coarsening_witness
+#print axioms NspFormalization.SiteCoarseningWitness.propagate
+#print axioms NspFormalization.SiteCoarseningWitness.list_least
+#print axioms NspFormalization.SiteCoarseningWitness.finite_least
+#print axioms NspFormalization.SiteCoarseningWitness.choose_bound
+#print axioms NspFormalization.SiteCoarseningWitness.predecessor
+#print axioms NspFormalization.SiteCoarseningWitness.descendSetoid
+#print axioms NspFormalization.SiteCoarseningWitness.descend_iff
+#print axioms NspFormalization.SiteCoarseningWitness.descend_invariant
