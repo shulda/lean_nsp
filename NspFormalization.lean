@@ -296,3 +296,5 @@ import NspFormalization.SafeMenuCompiler
 
 import NspFormalization.SafeMenuCompilerCorrect
 import NspFormalization.SafeSpokeGeometry
+
+import NspFormalization.SafeSliceRank
