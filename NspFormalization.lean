@@ -232,3 +232,7 @@ import NspFormalization.RankRecurrent
 import NspFormalization.ReversalCode
 
 import NspFormalization.BalancedReversal
+
+import NspFormalization.RecurrentRankSquares
+
+import NspFormalization.RankBalancedReversal

@@ -1445,3 +1445,9 @@ import NspFormalization
 #print axioms NspFormalization.BalancedReversal.edge_component
 #print axioms NspFormalization.BalancedReversal.uniform
 #print axioms NspFormalization.BalancedReversal.reverse
+
+#print axioms NspFormalization.RecurrentRankSquares.squares_equal
+#print axioms NspFormalization.RecurrentRankSquares.inputs
+
+#print axioms NspFormalization.RankBalancedReversal.reverse
+#print axioms NspFormalization.RankBalancedReversal.menu_swap_iff
