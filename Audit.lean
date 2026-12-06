@@ -1243,3 +1243,17 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_reads
 #print axioms NspFormalization.PrimitiveAcyclicOrder.forward_or_converse
 #print axioms NspFormalization.PrimitiveAcyclicOrder.realize_finite
+
+#print axioms NspFormalization.PrimitiveDefectSigns.irrefl
+#print axioms NspFormalization.PrimitiveDefectSigns.asymmetric
+#print axioms NspFormalization.PrimitiveDefectSigns.same_tail
+#print axioms NspFormalization.PrimitiveDefectSigns.same_head
+#print axioms NspFormalization.PrimitiveDefectSigns.move_connected
+#print axioms NspFormalization.PrimitiveDefectSigns.output_step
+#print axioms NspFormalization.PrimitiveDefectSigns.move_monotone
+#print axioms NspFormalization.PrimitiveDefectSigns.replace_positive
+#print axioms NspFormalization.PrimitiveDefectSigns.replace_sign
+#print axioms NspFormalization.PrimitiveDefectSigns.sign_uniform
+#print axioms NspFormalization.PrimitiveDefectSigns.rule_nae
+#print axioms NspFormalization.PrimitiveDefectSigns.code
+#print axioms NspFormalization.PrimitiveDefectSigns.no_defect_of_cones
