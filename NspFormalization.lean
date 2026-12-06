@@ -190,3 +190,7 @@ import NspFormalization.PrimitiveOrderPlacement
 import NspFormalization.RankTransversal
 
 import NspFormalization.PrimitiveAcyclicOrder
+
+import NspFormalization.RankFold
+
+import NspFormalization.PrimitiveDefectSigns
