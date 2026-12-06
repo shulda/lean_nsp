@@ -1403,3 +1403,11 @@ import NspFormalization
 #print axioms NspFormalization.PrimitiveRecurrent.realize_tournament
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_cycle
 #print axioms NspFormalization.PrimitiveRecurrent.rooted_strongly
+
+#print axioms NspFormalization.RankRecurrent.signed_triangle_in_class
+#print axioms NspFormalization.RankRecurrent.signed_triangle
+#print axioms NspFormalization.RankRecurrent.mono_and_cyclic
+#print axioms NspFormalization.RankRecurrent.cyclic_rank
+#print axioms NspFormalization.RankRecurrent.realize_tournament
+#print axioms NspFormalization.RankRecurrent.rank_cases
+#print axioms NspFormalization.RankRecurrent.full_menu
