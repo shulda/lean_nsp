@@ -1671,3 +1671,13 @@ import NspFormalization
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends
 #print axioms NspFormalization.TopSpokeCutMaps.real_map_iff_top
 #print axioms NspFormalization.TopSpokeCutMaps.exterior_ends_of_top
+
+#print axioms NspFormalization.InteriorSpokeEnds.upper_ray
+#print axioms NspFormalization.InteriorSpokeEnds.lower_ray
+#print axioms NspFormalization.InteriorSpokeEnds.unique_real_map
+#print axioms NspFormalization.InteriorSpokeEnds.side_reads
+#print axioms NspFormalization.InteriorSpokeEnds.upper_ends
+#print axioms NspFormalization.InteriorSpokeEnds.lower_ends
+#print axioms NspFormalization.InteriorSpokeEnds.mixed_orders
+#print axioms NspFormalization.InteriorSpokeEnds.forward_read
+#print axioms NspFormalization.InteriorSpokeEnds.mixed_menu
