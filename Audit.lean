@@ -1721,3 +1721,8 @@ import NspFormalization
 #print axioms NspFormalization.SafeGadgetLayout.cross_lt
 #print axioms NspFormalization.SafeGadgetLayout.test_iff
 #print axioms NspFormalization.SafeGadgetLayout.exists_layout
+
+#print axioms NspFormalization.NativeHiddenRootedClassification.four_frame
+#print axioms NspFormalization.NativeHiddenRootedClassification.bottom_inputs
+#print axioms NspFormalization.NativeHiddenRootedClassification.real_classification
+#print axioms NspFormalization.NativeHiddenRootedClassification.quotient_classification
