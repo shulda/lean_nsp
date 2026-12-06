@@ -247,3 +247,5 @@ import NspFormalization.RootedOrderRectangles
 import NspFormalization.SiteCyclicDiagram
 
 import NspFormalization.ExteriorSpokeExtrema
+
+import NspFormalization.IndependentParentMotion

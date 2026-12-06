@@ -1501,3 +1501,6 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeExtrema.extreme_fixed
 #print axioms NspFormalization.ExteriorSpokeExtrema.parent_orbit_infinite
 #print axioms NspFormalization.ExteriorSpokeExtrema.no_extreme
+
+#print axioms NspFormalization.IndependentParentMotion.move_ray
+#print axioms NspFormalization.IndependentParentMotion.move_two_rays
