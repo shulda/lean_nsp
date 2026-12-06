@@ -1139,3 +1139,17 @@ import NspFormalization
 #print axioms NspFormalization.OrderedRootActions.root_no_endpoints
 #print axioms NspFormalization.OrderedRootActions.root_infinite
 #print axioms NspFormalization.OrderedRootActions.unique_order_of_partial_total
+
+#print axioms NspFormalization.TransversalCuts.read_congr
+#print axioms NspFormalization.TransversalCuts.read_symm
+#print axioms NspFormalization.TransversalCuts.read_iff
+#print axioms NspFormalization.TransversalCuts.real_triangle
+#print axioms NspFormalization.TransversalCuts.read_trans
+#print axioms NspFormalization.TransversalCuts.square_contains
+#print axioms NspFormalization.TransversalCuts.fresh_successor
+#print axioms NspFormalization.TransversalCuts.saturated_left
+#print axioms NspFormalization.TransversalCuts.extend
+#print axioms NspFormalization.TransversalCuts.primitive_top
+#print axioms NspFormalization.TransversalCuts.restrict_iff
+#print axioms NspFormalization.TransversalCuts.restrictCut
+#print axioms NspFormalization.TransversalCuts.restrict_invariant
