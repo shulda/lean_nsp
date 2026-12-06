@@ -1543,3 +1543,13 @@ import NspFormalization
 #print axioms NspFormalization.ExteriorSpokeCofinality.unbounded
 #print axioms NspFormalization.ExteriorSpokeCofinality.cofinal_coinitial
 #print axioms NspFormalization.ExteriorSpokeCofinality.of_crossing_square
+
+#print axioms NspFormalization.OrderedRankActions.action
+#print axioms NspFormalization.OrderedRankActions.pair_align
+#print axioms NspFormalization.OrderedRankActions.transitive
+#print axioms NspFormalization.OrderedRankActions.finitePairs
+#print axioms NspFormalization.OrderedRankActions.primitive
+#print axioms NspFormalization.OrderedRankActions.read_relation
+#print axioms NspFormalization.OrderedRankActions.forward_implication
+#print axioms NspFormalization.OrderedRankActions.uniqueOrder
+#print axioms NspFormalization.OrderedRankActions.global_inputs
