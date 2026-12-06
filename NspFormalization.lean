@@ -277,3 +277,5 @@ import NspFormalization.HiddenSpokeRepresentatives
 import NspFormalization.ResetCommonMenu
 
 import NspFormalization.CutSynchronization
+
+import NspFormalization.TopSpokeCutMaps
