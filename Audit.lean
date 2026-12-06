@@ -1691,3 +1691,8 @@ import NspFormalization
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_orders
 #print axioms NspFormalization.InteriorSpokeEnds.forward_read
 #print axioms NspFormalization.InteriorSpokeEnds.mixed_menu
+#print axioms NspFormalization.SafeRepeatedColour.globalRead_injective
+#print axioms NspFormalization.SafeRepeatedColour.globalRead_value
+#print axioms NspFormalization.SafeRepeatedColour.anchor_orbit_infinite
+#print axioms NspFormalization.SafeRepeatedColour.fibre_infinite
+#print axioms NspFormalization.SafeRepeatedColour.common_repeated
