@@ -1461,3 +1461,24 @@ import NspFormalization
 #print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
 #print axioms NspFormalization.ReferenceRankPlacement.safeMenu
 #print axioms NspFormalization.ReferenceRankPlacement.move_reference
+
+#print axioms NspFormalization.RankBalancedReversal.reverse
+#print axioms NspFormalization.RankBalancedReversal.menu_swap_iff
+
+#print axioms NspFormalization.SiteReturnRamsey.orbital_iff
+#print axioms NspFormalization.SiteReturnRamsey.serial
+#print axioms NspFormalization.SiteReturnRamsey.serial_path
+#print axioms NspFormalization.SiteReturnRamsey.segment
+#print axioms NspFormalization.SiteReturnRamsey.expand
+#print axioms NspFormalization.SiteReturnRamsey.pairColour_pair
+#print axioms NspFormalization.SiteReturnRamsey.ordered_three
+#print axioms NspFormalization.SiteReturnRamsey.returns_of_three
+#print axioms NspFormalization.SiteReturnRamsey.return_at
+#print axioms NspFormalization.SiteReturnRamsey.back_of_return
+#print axioms NspFormalization.SiteReturnRamsey.point_recurrence
+
+#print axioms NspFormalization.RootedOrderRectangles.top_rank
+#print axioms NspFormalization.RootedOrderRectangles.distinct_at_top
+#print axioms NspFormalization.RootedOrderRectangles.copy_triangle
+#print axioms NspFormalization.RootedOrderRectangles.same_sign_comparison
+#print axioms NspFormalization.RootedOrderRectangles.no_rectangles

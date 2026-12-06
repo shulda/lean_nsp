@@ -237,3 +237,9 @@ import NspFormalization.BalancedReversal
 
 import NspFormalization.ExteriorRankMenu
 import NspFormalization.ReferenceRankPlacement
+
+import NspFormalization.RankBalancedReversal
+
+import NspFormalization.SiteReturnRamsey
+
+import NspFormalization.RootedOrderRectangles
