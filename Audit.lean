@@ -1762,3 +1762,13 @@ import NspFormalization
 #print axioms NspFormalization.SafeMenuCompiler.compile_time
 #print axioms NspFormalization.SafeMenuCompiler.native_binary
 #print axioms NspFormalization.SafeMenuCompiler.native_time
+#print axioms NspFormalization.SafeSpokeGeometry.end_move
+#print axioms NspFormalization.SafeSpokeGeometry.end_transfer
+#print axioms NspFormalization.SafeSpokeGeometry.infinite_of_end
+#print axioms NspFormalization.SafeSpokeGeometry.state_infinite
+#print axioms NspFormalization.SafeSpokeGeometry.mixed_orders
+#print axioms NspFormalization.SafeSpokeGeometry.mixed_signs
+#print axioms NspFormalization.SafeSpokeGeometry.crossing_ends
+#print axioms NspFormalization.SafeSpokeGeometry.exterior_ends
+#print axioms NspFormalization.SafeSpokeGeometry.interior_upper
+#print axioms NspFormalization.SafeSpokeGeometry.interior_lower

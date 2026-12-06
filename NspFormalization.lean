@@ -293,3 +293,5 @@ import NspFormalization.TransportReturns
 import NspFormalization.SafeMixedMenu
 import NspFormalization.NativeHiddenRootedClassification
 import NspFormalization.SafeMenuCompiler
+
+import NspFormalization.SafeSpokeGeometry
