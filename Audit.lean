@@ -1441,3 +1441,23 @@ import NspFormalization
 #print axioms NspFormalization.ReversalCode.code_invariant
 #print axioms NspFormalization.ReversalCode.code_induces
 #print axioms NspFormalization.ReversalCode.obstruction
+
+#print axioms NspFormalization.RecurrentRankSquares.squares_equal
+#print axioms NspFormalization.RecurrentRankSquares.inputs
+
+#print axioms NspFormalization.BalancedReversal.edge_component
+#print axioms NspFormalization.BalancedReversal.uniform
+#print axioms NspFormalization.BalancedReversal.reverse
+
+#print axioms NspFormalization.ExteriorRankMenu.adjacent_of_pair
+#print axioms NspFormalization.ExteriorRankMenu.exterior_full
+#print axioms NspFormalization.ExteriorRankMenu.exterior_full_class
+#print axioms NspFormalization.ReferenceRankPlacement.cutList_iff
+#print axioms NspFormalization.ReferenceRankPlacement.value_of_class
+#print axioms NspFormalization.ReferenceRankPlacement.localOrder
+#print axioms NspFormalization.ReferenceRankPlacement.local_domain
+#print axioms NspFormalization.ReferenceRankPlacement.fibreLink
+#print axioms NspFormalization.ReferenceRankPlacement.forward_iff
+#print axioms NspFormalization.ReferenceRankPlacement.triangleFreedom
+#print axioms NspFormalization.ReferenceRankPlacement.safeMenu
+#print axioms NspFormalization.ReferenceRankPlacement.move_reference
