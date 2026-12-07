@@ -3318,3 +3318,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandProjectedAge.root_hereditary
 #print axioms NspFormalization.SafeBandProjectedAge.canonical_limit
 #print axioms NspFormalization.SafeBandProjectedAge.root_limit
+
+#print axioms NspFormalization.RelativeNativeMatch.parent_related
+#print axioms NspFormalization.RelativeNativeMatch.actual_test
+#print axioms NspFormalization.RelativeNativeMatch.transfer_pins
+#print axioms NspFormalization.RelativeNativeMatch.deletion_refined
+#print axioms NspFormalization.RelativeNativeMatch.Compared
+#print axioms NspFormalization.RelativeNativeMatch.compare_local
+#print axioms NspFormalization.RelativeNativeMatch.native_match_of_refined
+#print axioms NspFormalization.RelativeNativeMatch.compare_refined
+#print axioms NspFormalization.RelativeNativeMatch.real_deletion_refined
+#print axioms NspFormalization.RelativeNativeMatch.enhanced_deletion_lift
+#print axioms NspFormalization.RelativeNativeMatch.cancel_refined
