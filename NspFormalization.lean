@@ -333,3 +333,5 @@ import NspFormalization.SafeComponentProduct
 import NspFormalization.SafeComponentDisplay
 
 import NspFormalization.SafeNativeOrientation
+
+import NspFormalization.SimultaneousBooleanTerms
