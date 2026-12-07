@@ -378,3 +378,7 @@ import NspFormalization.SupportFibreTransport
 import NspFormalization.SafeBandCharts
 
 import NspFormalization.TernaryObstructionTransport
+
+import NspFormalization.RelativeNativeSupportFibre
+
+import NspFormalization.SafeBandCorrespondence
