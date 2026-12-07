@@ -3117,3 +3117,16 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandGeometry.finite_frame
 #print axioms NspFormalization.SafeBandGeometry.canonicalFamilyGeometry
 #print axioms NspFormalization.SafeBandGeometry.rootFamilyGeometry
+
+#print axioms NspFormalization.RelativeGlobalCancellation.finite_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.coordinate_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.global_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.iterated_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_state
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.readWord
+#print axioms NspFormalization.RelativeGlobalCancellation.support_op
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_positions
+#print axioms NspFormalization.RelativeGlobalCancellation.AlignedInputs
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_ordered

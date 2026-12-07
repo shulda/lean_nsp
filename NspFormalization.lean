@@ -384,3 +384,5 @@ import NspFormalization.RelativeNativeSupportFibre
 import NspFormalization.SafeBandCorrespondence
 
 import NspFormalization.SafeBandGeometry
+
+import NspFormalization.RelativeGlobalCancellation
