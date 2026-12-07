@@ -329,3 +329,5 @@ import NspFormalization.SafeComponentIndependence
 import NspFormalization.OwnerBoundedCoarsening
 import NspFormalization.RelativeBottomSites
 import NspFormalization.SafeComponentProduct
+
+import NspFormalization.SafeComponentDisplay
