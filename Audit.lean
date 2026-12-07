@@ -2565,3 +2565,10 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeTransport.localCombine_forget
 #print axioms NspFormalization.RelativeNativeTransport.normalized_projecting
 #print axioms NspFormalization.RelativeNativeTransport.rotations_of_cyclic
+
+#print axioms NspFormalization.RelativeReducedReadouts.ReducedSpec
+#print axioms NspFormalization.RelativeReducedReadouts.Extends
+#print axioms NspFormalization.RelativeReducedReadouts.reduce_ordered
+#print axioms NspFormalization.RelativeReducedReadouts.actual_extends
+#print axioms NspFormalization.RelativeReducedReadouts.native_reduce_ordered
+#print axioms NspFormalization.RelativeReducedReadouts.native_reduced

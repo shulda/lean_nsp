@@ -344,3 +344,5 @@ import NspFormalization.RelativeSupportPattern
 import NspFormalization.SafeNativeRowCompiler
 
 import NspFormalization.RelativeNativeTransport
+
+import NspFormalization.RelativeReducedReadouts
