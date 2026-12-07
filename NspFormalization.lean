@@ -326,3 +326,4 @@ import NspFormalization.OwnerRootedSlices
 import NspFormalization.NativeBottomFamily
 import NspFormalization.RelativeKernelGlobalization
 import NspFormalization.SafeComponentIndependence
+import NspFormalization.OwnerBoundedCoarsening

@@ -2243,3 +2243,14 @@ import NspFormalization
 #print axioms NspFormalization.SafeComponentIndependence.networkDisplay
 #print axioms NspFormalization.SafeComponentIndependence.parent_network_tests
 #print axioms NspFormalization.SafeComponentIndependence.fixes_displayed_parents
+#print axioms NspFormalization.OwnerBoundedCoarsening.LowerSlices
+#print axioms NspFormalization.OwnerBoundedCoarsening.bounded_bounds
+#print axioms NspFormalization.OwnerBoundedCoarsening.bounded_ordered
+#print axioms NspFormalization.OwnerBoundedCoarsening.ancestor_of_kernel
+#print axioms NspFormalization.OwnerBoundedCoarsening.ParentOrdered
+#print axioms NspFormalization.OwnerBoundedCoarsening.parent_ordered
+#print axioms NspFormalization.OwnerBoundedCoarsening.combines_unique
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel_invariant
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel_preserved
+#print axioms NspFormalization.OwnerBoundedCoarsening.native_parent_ordered
