@@ -3224,3 +3224,6 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeMatch.compare_local
 #print axioms NspFormalization.RelativeNativeMatch.native_match_of_refined
 #print axioms NspFormalization.RelativeNativeMatch.compare_refined
+#print axioms NspFormalization.RelativeNativeMatch.real_deletion_refined
+#print axioms NspFormalization.RelativeNativeMatch.enhanced_deletion_lift
+#print axioms NspFormalization.RelativeNativeMatch.cancel_refined
