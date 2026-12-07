@@ -2126,3 +2126,24 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeMenu.parent_inputs
 #print axioms NspFormalization.SafeNativeMenu.root_inputs
 #print axioms NspFormalization.SafeNativeMenu.uniform_parent_menu
+
+#print axioms NspFormalization.SafeComponentIndependence.reading_iff
+#print axioms NspFormalization.SafeComponentIndependence.domain_iff
+#print axioms NspFormalization.SafeComponentIndependence.different_parent
+#print axioms NspFormalization.SafeComponentIndependence.overlap_transport
+#print axioms NspFormalization.SafeComponentIndependence.native_equal_or_disjoint
+#print axioms NspFormalization.SafeComponentIndependence.place_over_exterior
+#print axioms NspFormalization.SafeComponentIndependence.Geometry
+#print axioms NspFormalization.SafeComponentIndependence.places
+#print axioms NspFormalization.SafeComponentIndependence.parent_geometry
+#print axioms NspFormalization.SafeComponentIndependence.root_geometry
+#print axioms NspFormalization.SafeComponentIndependence.combine_moves
+#print axioms NspFormalization.SafeComponentIndependence.place_components
+#print axioms NspFormalization.SafeComponentIndependence.parent_prepend
+#print axioms NspFormalization.SafeComponentIndependence.networkPos
+#print axioms NspFormalization.SafeComponentIndependence.NetworkValid
+#print axioms NspFormalization.SafeComponentIndependence.ppNetwork
+#print axioms NspFormalization.SafeComponentIndependence.network_place
+#print axioms NspFormalization.SafeComponentIndependence.networkDisplay
+#print axioms NspFormalization.SafeComponentIndependence.parent_network_tests
+#print axioms NspFormalization.SafeComponentIndependence.fixes_displayed_parents

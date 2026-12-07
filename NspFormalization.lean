@@ -322,3 +322,5 @@ import NspFormalization.SafeComponentOrder
 import NspFormalization.OwnerOrderedCancellation
 import NspFormalization.OwnerOrderedKernel
 import NspFormalization.SafeNativeMenu
+
+import NspFormalization.SafeComponentIndependence
