@@ -2380,3 +2380,13 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeOrientation.exists_oriented_slice
 #print axioms NspFormalization.SafeNativeOrientation.native_lt_iff
 #print axioms NspFormalization.SafeNativeOrientation.native_exact
+#print axioms NspFormalization.SafeNativeOrientation.Framed
+#print axioms NspFormalization.SafeNativeOrientation.Framed.ForwardRule
+#print axioms NspFormalization.SafeNativeOrientation.Framed.BackwardRule
+#print axioms NspFormalization.SafeNativeOrientation.Framed.pack
+#print axioms NspFormalization.SafeNativeOrientation.uniform_all_frames
+#print axioms NspFormalization.SafeNativeOrientation.family_exact
+#print axioms NspFormalization.SafeNativeOrientation.parent_oriented
+#print axioms NspFormalization.SafeNativeOrientation.factor_order_of_first
+#print axioms NspFormalization.SafeNativeOrientation.factor_order_of_last
+#print axioms NspFormalization.SafeNativeOrientation.assemble_orders
