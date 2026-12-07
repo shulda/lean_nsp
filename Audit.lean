@@ -3117,3 +3117,18 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandGeometry.finite_frame
 #print axioms NspFormalization.SafeBandGeometry.canonicalFamilyGeometry
 #print axioms NspFormalization.SafeBandGeometry.rootFamilyGeometry
+
+#print axioms NspFormalization.RelativeFamilyPins.movedOp
+#print axioms NspFormalization.RelativeFamilyPins.moved_allowed
+#print axioms NspFormalization.RelativeFamilyPins.moved_output
+#print axioms NspFormalization.RelativeFamilyPins.projection_family
+#print axioms NspFormalization.RelativeFamilyPins.local_parent
+#print axioms NspFormalization.RelativeFamilyPins.ordered_of_agrees
+#print axioms NspFormalization.RelativeFamilyPins.reversed_of_points
+#print axioms NspFormalization.RelativeFamilyPins.reverse_compose
+#print axioms NspFormalization.RelativeFamilyPins.reversed_opposite
+#print axioms NspFormalization.RelativeFamilyPins.FamilyAligned
+#print axioms NspFormalization.RelativeFamilyPins.distinct_family
+#print axioms NspFormalization.RelativeFamilyPins.ordered_class_move
+#print axioms NspFormalization.RelativeFamilyPins.moved_read
+#print axioms NspFormalization.RelativeFamilyPins.moved_fibres
