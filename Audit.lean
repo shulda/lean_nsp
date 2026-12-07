@@ -3419,6 +3419,25 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandRecurrence.realized_visible_return_iff
 #print axioms NspFormalization.SafeBandRecurrence.all_self_returns
 
+#print axioms NspFormalization.RelativeResetDriver.internal_pair
+#print axioms NspFormalization.RelativeResetDriver.PairRotation
+#print axioms NspFormalization.RelativeResetDriver.easy_pair
+#print axioms NspFormalization.RelativeResetDriver.finite_pair
+#print axioms NspFormalization.RelativeResetDriver.tables_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.infinite_of_strict
+#print axioms NspFormalization.RelativeResetDriver.cutColours
+#print axioms NspFormalization.RelativeResetDriver.mem_cutColours
+#print axioms NspFormalization.RelativeResetDriver.cutColours_subset
+#print axioms NspFormalization.RelativeResetDriver.strict_rank
+#print axioms NspFormalization.RelativeResetDriver.height_induction
+#print axioms NspFormalization.RelativeResetDriver.PairStep
+#print axioms NspFormalization.RelativeResetDriver.reset_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.align_all_strict
+#print axioms NspFormalization.RelativeResetDriver.native_pair
+#print axioms NspFormalization.RelativeResetDriver.native_step
+#print axioms NspFormalization.RelativeResetDriver.alignment_of_common
+#print axioms NspFormalization.RelativeResetDriver.native_alignment
+
 #print axioms NspFormalization.NativeInactiveSites.LeftInactive
 #print axioms NspFormalization.NativeInactiveSites.RightInactive
 #print axioms NspFormalization.NativeInactiveSites.Inactive
@@ -3430,9 +3449,16 @@ import NspFormalization
 #print axioms NspFormalization.NativeInactiveSites.right_iff_at
 #print axioms NspFormalization.NativeInactiveSites.inactive_iff_at
 #print axioms NspFormalization.NativeInactiveSites.inactive_converse
+#print axioms NspFormalization.NativeInactiveSites.inactive_of_identity
+#print axioms NspFormalization.NativeInactiveSites.left_iff_swap
+#print axioms NspFormalization.NativeInactiveSites.left_active_pair
 #print axioms NspFormalization.NativeInactiveSites.projection
 #print axioms NspFormalization.NativeInactiveSites.cuts
 #print axioms NspFormalization.NativeInactiveSites.bottomSpec
 #print axioms NspFormalization.NativeInactiveSites.left_ready
 #print axioms NspFormalization.NativeInactiveSites.right_ready
 #print axioms NspFormalization.NativeInactiveSites.ordered_of_alignment
+#print axioms NspFormalization.NativeInactiveSites.selected_higher
+#print axioms NspFormalization.NativeInactiveSites.selectedProjection
+#print axioms NspFormalization.NativeInactiveSites.selectedCuts
+#print axioms NspFormalization.NativeInactiveSites.selected_ordered

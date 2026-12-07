@@ -1,4 +1,5 @@
 import NspFormalization.RelativeBottomSites
+import NspFormalization.RelativeResetDriver
 
 namespace NspFormalization.NativeInactiveSites
 noncomputable section
@@ -105,6 +106,60 @@ theorem inactive_converse {s t : S} (a : X s) (b : X t) :
   rw [← A.colour_converse s t a b,← A.colour_converse t s b a]
   exact and_comm
 
+/-- Identity bottoms have no active endpoint colours. -/
+theorem inactive_of_identity {s t : S} (h : ∀ x y, (D s).cut.r x y ↔ x = y)
+    (c : A.Colour s t) : LeftInactive D c := by
+  intro x y z hxy hc
+  rw [(h x y).mp hxy] at hc
+  exact hc
+
+/-- The selected packet action and inactivity are the same condition,
+    also for unrealized potential palette entries. -/
+theorem left_iff_swap {s t : S} (P : PacketSwaps.Packet A s)
+    (hd : ∀ x y, P.Domain x y ↔ (D s).cut.r x y)
+    (ht : (full A).EdgeTransitive) (c : A.Colour s t) :
+    LeftInactive D c ↔ P.swap ht c = c := by
+  constructor
+  · intro h
+    classical
+    by_cases hr : PacketSwaps.Packet.Realized (A := A) c
+    · obtain ⟨x,y,rfl⟩ := hr
+      rw [P.swap_actual]
+      exact h x (P.mate x) y ((hd _ _).mp (Or.inr rfl)) rfl
+    · simp [PacketSwaps.Packet.swap,hr]
+  · intro h x x' y hx hc
+    rcases (hd _ _).mpr hx with he | he
+    · rwa [he]
+    · rw [he,← P.swap_actual ht,hc,h]
+
+/-- At each infinite endpoint, nonhardness permits at most one
+    two-element active pair. If one active colour exists the pair
+    is exact, with no unrealized entries. -/
+theorem left_active_pair {s t : S} (hi : Infinite (X s))
+    (ht : (full A).EdgeTransitive) (hno : ¬ Coordinate.HasNAEObstruction A)
+    (c : A.Colour s t) (ha : ¬ LeftInactive D c) :
+    ∃ d : A.Colour s t, c ≠ d ∧
+      ∀ e : A.Colour s t, ¬ LeftInactive D e ↔ e = c ∨ e = d := by
+  rcases (D s).bottom hi with hTwo | ⟨he,_⟩
+  · let : Infinite (X s) := hi
+    let o : X s := Classical.choice (inferInstance : Nonempty (X s))
+    let P := PacketSwaps.Packet.ofCut hTwo (D s).invariant ht o
+    have hd (x y : X s) : P.Domain x y ↔ (D s).cut.r x y :=
+      PacketSwaps.Packet.ofCut_domain_iff hTwo (D s).invariant ht o x y
+    have hm : P.swap ht c ≠ c :=
+      fun h => ha ((left_iff_swap D P hd ht c).mpr h)
+    refine ⟨P.swap ht c,Ne.symm hm,?_⟩
+    intro e
+    rw [left_iff_swap D P hd ht e]
+    constructor
+    · intro he
+      exact P.single_transposition ht c e o hno hm he
+    · rintro (rfl | he)
+      · exact hm
+      · rw [he,P.swap_involutive]
+        exact Ne.symm hm
+  · exact (ha (inactive_of_identity D he c)).elim
+
 variable (p : Word A)
 
 /-- A pair of inactive fine colours gives a state-faithful projection
@@ -204,6 +259,68 @@ theorem ordered_of_alignment
     (left_ready D p hfirst hsecond hs ht htrans hfree o z)
     (right_ready D p hfirst hsecond hs ht htrans hfree o z)
     higher hforest
+
+end
+
+noncomputable section
+open ActualCutForest CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction CoordinateCharts
+open OwnerSupportStabilizers OwnerSiteCoarsening OwnerSiteOrbit OwnerRootedSlices
+open FinitaryOwnerTransport FinitaryImplications FinitarySiteTransport RelativeOperations
+open NativeBottomFamily CanonicalCutOperations Cslib.Complexity
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+
+section Selected
+open NativeSiteRecurrence
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ t, Countable (X t)]
+
+/-- The selected original bottom index has the required actual strict
+    higher alignment, now without a slice or rotation premise. -/
+theorem selected_higher
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+    (hre : RecurrentRanks A) (s : S) (hi : Infinite (X s)) :
+    HigherAlign ((chooseData s hh hno).index hi) := by
+  intro E hE href hstrict _
+  exact RelativeResetDriver.native_alignment hn hh hno hre s E hE href hstrict
+
+variable (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+variable (p : Word A)
+variable (hfirst : Inactive (fun t => chooseData t hh hno) p.first)
+variable (hsecond : Inactive (fun t => chooseData t hh hno) p.second)
+variable (hs : Infinite (X p.s)) (ht : Infinite (X p.t))
+
+abbrev selectedProjection : Projection p :=
+  projection (fun t => chooseData t hh hno) p hfirst hsecond
+
+omit [∀ t, Countable (X t)] in
+include hs ht in
+theorem selectedCuts : Cuts (selectedProjection hh hno p hfirst hsecond) :=
+  cuts (fun t => chooseData t hh hno) p hfirst hsecond hs ht
+
+/-- In the actual nonhard recurrent-ranks branch, the largest kernel
+    on either state of an inactive pair has its ordered support.
+    Neither rooted alignment nor an injection is an additional input. -/
+theorem selected_ordered
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hre : RecurrentRanks A)
+    {b : Bool} (o : StateFibre (selectedProjection hh hno p hfirst hsecond) b)
+    (z : NativeSite (selectedProjection hh hno p hfirst hsecond)
+      (selectedCuts hh hno p hfirst hsecond hs ht)
+      (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) o) :
+    OwnerOrderedKernel.Ordered (selectedProjection hh hno p hfirst hsecond)
+      (selectedCuts hh hno p hfirst hsecond hs ht)
+      (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) o z := by
+  obtain ⟨f,hf,hc,hforest,_⟩ := NativeBottomFamily.common_of_recurrentRanks hh hno hre
+  exact ordered_of_alignment (fun t => chooseData t hh hno) p hfirst hsecond hs ht
+    (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) o
+    hn hh hno hf hc hforest z
+    (fun E hE href hstrict _ =>
+      RelativeResetDriver.alignment_of_common hn hh hno hre hf hc hforest p.s E hE href hstrict)
+
+end Selected
 
 end
 end NspFormalization.NativeInactiveSites
