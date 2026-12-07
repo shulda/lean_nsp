@@ -2064,3 +2064,11 @@ import NspFormalization
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel_invariant
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel_preserved
+#print axioms NspFormalization.SafeParentUniform.end_move_between
+#print axioms NspFormalization.SafeParentUniform.end_move_between_iff
+#print axioms NspFormalization.SafeParentUniform.end_reverse
+#print axioms NspFormalization.SafeParentUniform.common_end_reverse
+#print axioms NspFormalization.SafeParentUniform.orientation
+#print axioms NspFormalization.SafeParentUniform.common_end_between
+#print axioms NspFormalization.SafeParentUniform.uniform_common_anchor
+#print axioms NspFormalization.SafeParentUniform.uniform_parent_safe
