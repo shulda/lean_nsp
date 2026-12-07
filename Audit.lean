@@ -2453,3 +2453,22 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeRowCompiler.intermediate
 #print axioms NspFormalization.SafeNativeRowCompiler.intermediate_iff
 #print axioms NspFormalization.SafeNativeRowCompiler.full_of_intermediate
+
+#print axioms NspFormalization.SafeNativeRowCompiler.placedOrder
+#print axioms NspFormalization.SafeNativeRowCompiler.placed_valid
+#print axioms NspFormalization.SafeNativeRowCompiler.placed_forward
+#print axioms NspFormalization.SafeNativeRowCompiler.placed_centre
+#print axioms NspFormalization.SafeNativeRowCompiler.selected
+#print axioms NspFormalization.SafeNativeRowCompiler.tested
+#print axioms NspFormalization.SafeNativeRowCompiler.rowComparison
+#print axioms NspFormalization.SafeNativeRowCompiler.rowBase
+#print axioms NspFormalization.SafeNativeRowCompiler.rowComparisons
+#print axioms NspFormalization.SafeNativeRowCompiler.rowNetwork
+#print axioms NspFormalization.SafeNativeRowCompiler.rowComparison_mem
+#print axioms NspFormalization.SafeNativeRowCompiler.placed_intermediate
+#print axioms NspFormalization.SafeNativeRowCompiler.oneCentre
+#print axioms NspFormalization.SafeNativeRowCompiler.oneCentre_self
+#print axioms NspFormalization.SafeNativeRowCompiler.rowNetwork_none
+#print axioms NspFormalization.SafeNativeRowCompiler.row_of_full
+#print axioms NspFormalization.SafeNativeRowCompiler.exists_directions
+#print axioms NspFormalization.SafeNativeRowCompiler.strict_rows_suffice
