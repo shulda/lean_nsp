@@ -343,3 +343,81 @@ theorem pack_reduced
 
 end
 end NspFormalization.RelativePatternPackaging
+
+namespace NspFormalization.RelativePatternPackaging
+noncomputable section
+open ActualCutForest CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction CoordinateCharts
+open OwnerSupportStabilizers OwnerSiteCoarsening OwnerRootedSlices OwnerSiteOrbit
+open FinitaryOwnerTransport FinitaryImplications FinitarySiteTransport RelativeOperations
+open RelativeSupportPattern RelativeSupportAssembly NativeBottomFamily RelativeBottomSites RelativeLowerSlices OwnerBoundedCoarsening CanonicalCutOperations Cslib.Complexity
+open RelativeReducedReadouts
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable {s : S} (D : ∀ t, Data A t) (p : ExternalPair (D s)) (hi : Infinite (X s))
+variable [∀ t r, Finite (A.Colour t r)]
+variable (ht : (full A).EdgeTransitive) (hf : CutChain.ObstructionFree A)
+local notation "P" => Point A ht hf
+local instance : PartialOrder P := OwnerSiteCoarsening.instPartialOrderPointOfFiniteColour ht hf
+local notation "OD" => OwnerDomain (D s) p
+local notation "Q" => RelativeBottomSites.projection (D s) p
+local notation "C" => RelativeBottomSites.cuts (D s) p hi
+variable (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E) (href : Refines (D s).cut E)
+variable (r : ParentRead D hi ht hf E hE href)
+
+/-- The irredundancy and strict height conditions hold on actual owner
+    values, not just on a chosen quotient representative. -/
+def ReducedAt (L : Pattern (D s) hi) (x : OD) : Prop :=
+    (∀ i, supportPoint D p hi ht hf L x i < parentValue D p hi ht hf E hE href r x) ∧
+    (∀ i j, i ≠ j → ¬ supportPoint D p hi ht hf L x i ≤ supportPoint D p hi ht hf L x j)
+
+variable [Finite S] [DecidableEq S] [∀ t, Countable (X t)]
+variable (hn : ∀ J : S → Type v, TriangleNormal A J)
+variable (hh : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+variable (within : ∀ a : FineDomain (D s) p, E.r a.val.1 a.val.2)
+variable {j : Operation X 2} (hj : ListPreserving A j) (hc : Canonical A j)
+variable (hinj : ∀ t, Function.Injective ((D t).coord.induced j ()))
+variable (hforest : ∀ k : InfiniteKind A, Function.Injective (induced (pick k.val) j))
+variable (lower : LowerAlign D E)
+
+include hn hh hno within hj hc hinj hforest lower in
+/-- Existence of an actual reduced state-wise pattern. Its readouts are
+    available on the whole two-colour domain. -/
+theorem state_pattern (b : Bool) : ∃ L : Pattern (D s) hi,
+    HasPattern D p hi E L b ∧ ∀ x : OD, state x = b → ReducedAt D p hi ht hf E hE href r L x := by
+  obtain ⟨x,hx⟩ := state_onto (D s) p b
+  let q := (siteOwnerEquiv (D s) p).symm x
+  have hq : siteToOwner (D s) p q = x := (siteOwnerEquiv (D s) p).apply_symm_apply x
+  let o : StateFibre Q b := ⟨q,(siteToOwner_state (D s) p q).symm.trans
+    ((congrArg (fun z : OD => state z) hq).trans hx)⟩
+  let z := toNative (D s) p hi ht hf o x hx
+  let par := parent D p hi ht hf o E hE href r
+  let K := parentKernel Q C ht hf o par
+  have spec := native_reduced D p hi ht hf o E hE href r hn hh hno within hj hc hinj lower z hforest
+  obtain ⟨L,hL⟩ := pack_reduced p ht hf o K par z spec (fun _ _ h => h.2)
+  exact ⟨L,hasPattern_of_native D p hi ht hf o E hE href r L z hL,
+    fun y hy => native_bounds D p hi ht hf E hE href r L o z K hL y hy⟩
+
+variable (a : X s)
+local notation "H" => Data.higherCut (D s) E
+local notation "owner" => Coordinate.value (Data.coord (D s)) a
+local notation "LC" => classClone (Data.coord (D s)) H owner
+local notation "word" => RelativeKernelGlobalization.classWord H owner (ownerFirst (D s) p) (ownerSecond (D s) p) (read_distinct (D s) p)
+
+include hn hh hno within hj hc hinj hforest lower in
+/-- In the rigid case there is one ordered readout pattern that works on
+    either state of the actual parent-refined domain. The two initial
+    reduced patterns are retained for comparison of their stabilizers. -/
+theorem native_common_pattern (rigid : ¬ RelativeNativeTransport.MixedConstant LC word) :
+    ∃ L : Bool → Pattern (D s) hi,
+      (∀ b, HasPattern D p hi E (L b) b ∧ ∀ x : OD, state x = b → ReducedAt D p hi ht hf E hE href r (L b) x) ∧
+      ∀ b (x y : OD), Refined D p E x y ↔ state x = state y ∧ (H).r x.val.1 y.val.1 ∧ Agrees (L b) p x y := by
+  classical
+  have hex := state_pattern D p hi ht hf E hE href r hn hh hno within hj hc hinj hforest lower
+  let L : Bool → Pattern (D s) hi := fun b => Classical.choose (hex b)
+  have hL (b : Bool) := Classical.choose_spec (hex b)
+  obtain ⟨f,hf',_,_,hin,proj⟩ := RelativeNativeTransport.normalized_projecting (D s) p E hE href a hh hj hc hforest rigid
+  exact ⟨L,hL,common_pattern D p hi ht E hE href hf' L (fun b => (hL b).1) hin proj⟩
+
+end
+end NspFormalization.RelativePatternPackaging

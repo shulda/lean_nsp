@@ -2675,3 +2675,6 @@ import NspFormalization
 #print axioms NspFormalization.RelativePatternPackaging.parentValue_native
 #print axioms NspFormalization.RelativePatternPackaging.native_bounds
 #print axioms NspFormalization.RelativePatternPackaging.pack_reduced
+#print axioms NspFormalization.RelativePatternPackaging.ReducedAt
+#print axioms NspFormalization.RelativePatternPackaging.state_pattern
+#print axioms NspFormalization.RelativePatternPackaging.native_common_pattern
