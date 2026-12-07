@@ -2142,3 +2142,12 @@ import NspFormalization
 #print axioms NspFormalization.NativeBottomFamily.Data.induced_injective
 #print axioms NspFormalization.NativeBottomFamily.Data.read_internal
 #print axioms NspFormalization.NativeBottomFamily.common_of_recurrentRanks
+#print axioms NspFormalization.NativeBottomFamily.Data.higherMap_value
+#print axioms NspFormalization.NativeBottomFamily.Data.higherCut_iff
+#print axioms NspFormalization.NativeBottomFamily.Data.higherCut_invariant
+#print axioms NspFormalization.NativeBottomFamily.Data.internal_nonempty
+#print axioms NspFormalization.NativeBottomFamily.reset_of_rotations
+#print axioms NspFormalization.NativeBottomFamily.postcompose_cut_injective
+#print axioms NspFormalization.NativeBottomFamily.postcompose_canonical
+#print axioms NspFormalization.NativeBottomFamily.normalized_common
+#print axioms NspFormalization.NativeBottomFamily.relative_common

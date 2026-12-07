@@ -1,6 +1,7 @@
 import NspFormalization.CanonicalCutOperations
 import NspFormalization.NativeHiddenRootedClassification
 import NspFormalization.StandardSortFactors
+import NspFormalization.CoordinateEssentiality
 
 namespace NspFormalization.NativeBottomFamily
 noncomputable section
@@ -256,6 +257,154 @@ theorem common_of_recurrentRanks (hr : NativeSiteRecurrence.RecurrentRanks A) :
   obtain ⟨f,hf,hc,hi⟩ := CanonicalCutOperations.common_of_recurrentRanks hh hno hr
   exact ⟨f,hf,hc,hi,fun t => (chooseData t hh hno).induced_injective
     (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) hf hi⟩
+
+end
+end NspFormalization.NativeBottomFamily
+
+namespace NspFormalization.NativeBottomFamily
+noncomputable section
+open ActualCutForest CoordinateCharts CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction
+open OwnerSupportStabilizers PacketSwaps Cslib.Complexity RelativeOperations
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+
+namespace Data
+variable {s : S} (D : Data A s)
+variable (E : Setoid (X s))
+
+/-- Read a higher cut from its actual bottom owner. -/
+def higherMap (q : D.carrier) : Quotient E := Quotient.mk E (D.coord.rep q)
+
+theorem higherMap_value (href : Refines D.cut E) (x : X s) :
+    D.higherMap E (D.coord.value x) = Quotient.mk E x :=
+  Quotient.sound (href _ _ ((D.kernel _ _).mpr (D.coord.value_rep _)))
+
+def higherCut : Setoid D.carrier := Setoid.ker (D.higherMap E)
+
+theorem higherCut_iff (href : Refines D.cut E) (x y : X s) :
+    E.r x y ↔ (D.higherCut E).r (D.coord.value x) (D.coord.value y) := by
+  change E.r x y ↔ D.higherMap E (D.coord.value x) = D.higherMap E (D.coord.value y)
+  rw [D.higherMap_value E href,D.higherMap_value E href]
+  exact ⟨Quotient.sound,Quotient.exact⟩
+
+theorem higherCut_invariant (href : Refines D.cut E) (hE : ColourInvariant (A.colour s s) E) :
+    ColourInvariant (D.palette.colour () ()) (D.higherCut E) := by
+  intro a b c d h
+  obtain ⟨x,y,z,w,hx,hy,hz,hw,hcol⟩ := D.coord.lift_edges a b c d h
+  rw [← hx,← hy,← hz,← hw]
+  exact (D.higherCut_iff E href x y).symm.trans ((hE _ _ _ _ hcol).trans (D.higherCut_iff E href z w))
+
+theorem internal_nonempty (hne : ¬ Refines E D.cut) :
+    ∃ r, OneSidedSpokes.Internal (A := A) E D.cut r := by
+  classical
+  by_contra h
+  apply hne
+  intro x y he
+  by_contra hn
+  exact h ⟨A.colour s s x y,x,y,he,hn,rfl⟩
+
+end Data
+
+variable [∀ t r, Finite (A.Colour t r)] [Finite S] [DecidableEq S]
+variable (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+local notation "C" => (fun t => Data.coord (chooseData t hh hno))
+
+/-- RESET on the actual selected family needs only the relative rotation
+    table on this class and the existing common ambient injection. -/
+theorem reset_of_rotations (hn : ∀ I : S → Type v, TriangleNormal A I)
+    {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+    (hi : ∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) f))
+    {s : S} (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E)
+    (href : Refines (chooseData s hh hno).cut E) (hstrict : ¬ Refines E (chooseData s hh hno).cut)
+    (o : X s) (cl : AmbientClone A)
+    (rot : NativeResetAlignment.RotationTables C (chooseData s hh hno).cut E
+      ((chooseData s hh hno).higherCut E) o cl) : HiddenSpokeRepresentatives.Aligns A E := by
+  let D := chooseData s hh hno
+  exact NativeResetAlignment.reset hE hn hh hf hc C
+    (fun t => (chooseData t hh hno).induced_injective (full_edge_transitive hh)
+      (StandardNonhard.obstructionFree hno hh) hf hi)
+    D.kernel (D.higherCut E) (D.higherCut_iff E href) o
+    (D.internal_nonempty E hstrict) (fun _ _ => D.read_internal) cl rot
+
+end
+end NspFormalization.NativeBottomFamily
+
+namespace NspFormalization.NativeBottomFamily
+noncomputable section
+open ActualCutForest CoordinateCharts CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction
+open OwnerSupportStabilizers PacketSwaps Cslib.Complexity RelativeOperations
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+
+/-- Postcomposition by one real relabelling keeps all the induced cut
+    injections, since the descended action is bijective. -/
+theorem postcompose_cut_injective (c : CutIndex A) (a : Relabelling A) {n : Nat}
+    {f : Operation X n} (hi : Function.Injective (CanonicalCutOperations.induced c f)) :
+    Function.Injective (CanonicalCutOperations.induced c (postcompose a f)) := by
+  intro x y he
+  apply hi
+  apply c.action.act_injective a
+  exact he
+
+theorem postcompose_canonical (a : Relabelling A) {f : Operation X 2} (hc : Canonical A f) :
+    Canonical A (postcompose a f) := by
+  intro s t e d e' d' he hd
+  have preserves (u w : Edge X s t) : colour A (applyEdge (postcompose a f) u w) =
+      colour A (applyEdge f u w) := a.preserves _ _ _ _
+  rw [preserves,preserves]
+  exact hc s t e d e' d' he hd
+
+variable [∀ t r, Finite (A.Colour t r)] [Finite S] [DecidableEq S]
+variable (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+variable {s : S}
+
+/-- The same ambient injection can be normalized over one actual class
+    representative, retaining injection on every canonical owner cut. -/
+theorem normalized_common (o : X s) {f : Operation X 2}
+    (hf : ListPreserving A f) (hc : Canonical A f)
+    (hi : ∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) f)) :
+    ∃ g : Operation X 2, ListPreserving A g ∧ Canonical A g ∧
+      Pins (pairAssignment.{0,v,v} (o,o)) g ∧
+      (∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) g)) ∧
+      ∀ t, Function.Injective ((chooseData t hh hno).coord.induced g ()) := by
+  obtain ⟨a,ha⟩ := ResetFrameFold.normalize (pairAssignment.{0,v,v} (o,o)) hf
+    (pairSlots_finite s s) (relocates_of_homogeneous hh)
+  let g := postcompose a f
+  have hg := postcompose_preserves a hf
+  have hgi (k : InfiniteKind A) : Function.Injective (CanonicalCutOperations.induced (pick k.val) g) :=
+    postcompose_cut_injective (pick k.val) a (hi k)
+  exact ⟨g,hg,postcompose_canonical a hc,ha,hgi,fun t => (chooseData t hh hno).induced_injective
+    (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) hg hgi⟩
+
+/-- Restrict the normalized operation to the actual owner class. The
+    operation is a member of its relative clone, with exact finite
+    witnesses given by the single ambient operation. -/
+theorem relative_common (o : X s) (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E)
+    (href : Refines (chooseData s hh hno).cut E)
+    {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+    (hi : ∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) f)) :
+    let D := chooseData s hh hno
+    let K := D.higherCut E
+    ∃ g : Operation X 2, ListPreserving A g ∧ Canonical A g ∧
+      Pins (pairAssignment.{0,v,v} (o,o)) g ∧
+      (∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) g)) ∧
+      ∃ h : Operation (fun _ : Unit => CutClass K (D.coord.value o)) 2,
+        (D.coord.classChart K (D.coord.value o)).Local (unrestrictedClone A) h ∧
+        Function.Injective (h ()) ∧
+        ∀ x, (h () x).val = D.coord.induced g () (fun i => (x i).val) := by
+  dsimp only
+  let D := chooseData s hh hno
+  let K := D.higherCut E
+  obtain ⟨g,hg,hgc,hpin,hgi,hb⟩ := normalized_common hh hno o hf hc hi
+  let inv := D.higherCut_invariant E href hE
+  let h := D.coord.classInduced K (D.coord.value o) hg inv o rfl hpin
+  refine ⟨g,hg,hgc,hpin,hgi,h,D.coord.class_local K (D.coord.value o) hg inv o rfl hpin,?_,fun _ => rfl⟩
+  intro x y he
+  have he' : D.coord.induced g () (fun i => (x i).val) = D.coord.induced g () (fun i => (y i).val) :=
+    congrArg Subtype.val he
+  exact funext (fun i => Subtype.ext (congrFun (hb s he') i))
 
 end
 end NspFormalization.NativeBottomFamily
