@@ -2442,3 +2442,14 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeRowCompiler.tie_iff
 #print axioms NspFormalization.SafeNativeRowCompiler.partition_iff
 #print axioms NspFormalization.SafeNativeRowCompiler.valid_partition_iff
+
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.swapConstraint
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.swap_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.orient
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.orient_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.relaxed
+#print axioms NspFormalization.SafeNativeRowCompiler.Edge.relaxed_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.intermediate
+#print axioms NspFormalization.SafeNativeRowCompiler.intermediate_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.full_of_intermediate

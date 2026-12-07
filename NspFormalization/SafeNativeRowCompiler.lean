@@ -139,4 +139,109 @@ theorem valid_partition_iff (hV : FiniteFamily V) (cs : List (BinaryConstraint A
     exact ⟨hd,hi,fun c hc => hc.elim ((partition_iff L reader tag node anchor hV w hd).mp hp c) (hcs c)⟩
 
 end Partition
+section Relaxation
+variable {K : Type v} {B : K → Type v} {V : S → Type v}
+variable {J : K → S → Type v} {g : ∀ k, Assignment (J k) X}
+variable {Q : K → Type a} [∀ k, LinearOrder (Q k)]
+variable (L : ∀ k, LocalOrder A (g k) (Q k))
+variable (tag : ∀ k, Sigma V → Option (B k)) (node : ∀ k, B k → Sigma V)
+variable (xs : ∀ k, List (B k))
+
+/-- A strict list between two different blocks, read in the direction of
+    the proposed final order. Its endpoints may be any representatives. -/
+structure Edge where
+  factor : K
+  leftBlock : B factor
+  rightBlock : B factor
+  before : Before (xs factor) leftBlock rightBlock
+  constraint : BinaryConstraint A V
+  left_tag : tag factor ⟨constraint.s,constraint.left⟩ = some leftBlock
+  right_tag : tag factor ⟨constraint.t,constraint.right⟩ = some rightBlock
+
+variable {tag xs}
+namespace Edge
+/-- Reverse colours, not the underlying real sorts. -/
+def swapConstraint (c : BinaryConstraint A V) : BinaryConstraint A V :=
+  ⟨c.t,c.s,c.right,c.left,fun d => c.allowed (A.converse c.t c.s d)⟩
+
+theorem swap_iff (c : BinaryConstraint A V) (w : Assignment V X) :
+    (swapConstraint c).Holds w ↔ c.Holds w := by
+  change c.allowed (A.converse c.t c.s (A.colour c.t c.s (w c.t c.right) (w c.s c.left))) ↔ _
+  rw [← A.colour_converse]
+  rfl
+
+/-- Orient any strict list, without requiring the input to be oriented. -/
+noncomputable def orient (k : K) (a b : B k) (c : BinaryConstraint A V)
+    (ha : tag k ⟨c.s,c.left⟩ = some a) (hb : tag k ⟨c.t,c.right⟩ = some b)
+    (hne : a ≠ b) (hall : ∀ k x, x ∈ xs k) : Edge (A := A) tag xs := by
+  classical
+  exact if h : Before (xs k) a b then ⟨k,a,b,h,c,ha,hb⟩
+    else ⟨k,b,a,(Before.total (hall k a) (hall k b) hne).resolve_left h,swapConstraint c,hb,ha⟩
+
+theorem orient_iff (k : K) (a b : B k) (c : BinaryConstraint A V)
+    (ha : tag k ⟨c.s,c.left⟩ = some a) (hb : tag k ⟨c.t,c.right⟩ = some b)
+    (hne : a ≠ b) (hall : ∀ k x, x ∈ xs k) (w : Assignment V X) :
+    (orient (xs := xs) (tag := tag) k a b c ha hb hne hall).constraint.Holds w ↔ c.Holds w := by
+  classical
+  by_cases h : Before (xs k) a b
+  · simp [orient,h]
+  · simpa [orient,h] using swap_iff c w
+
+/-- Backwards colours impose no restriction in the intermediate instance. -/
+def relaxed (e : Edge (A := A) tag xs) : BinaryConstraint A V :=
+  { e.constraint with allowed := fun c => e.constraint.allowed c ∨
+    (L e.factor).lessList e.constraint.t e.constraint.s (A.converse e.constraint.s e.constraint.t c) }
+
+theorem relaxed_iff (e : Edge (A := A) tag xs) (w : Assignment V X)
+    (hp : Partitioned L tag node w) :
+    (relaxed L e).Holds w ↔ e.constraint.Holds w ∨
+      networkPos (L e.factor) (node e.factor) w e.rightBlock <
+      networkPos (L e.factor) (node e.factor) w e.leftBlock := by
+  have hl := (hp e.factor).2 ⟨e.constraint.s,e.constraint.left⟩ e.leftBlock e.left_tag
+  have hr := (hp e.factor).2 ⟨e.constraint.t,e.constraint.right⟩ e.rightBlock e.right_tag
+  change (e.constraint.Holds w ∨ (L e.factor).lessList _ _ (A.converse _ _ (A.colour _ _ (w _ e.constraint.left) (w _ e.constraint.right)))) ↔ _
+  rw [← A.colour_converse,← (L e.factor).reads _ _ _ _ hr.1 hl.1,hr.2,hl.2]
+
+end Edge
+
+variable (reader : ∀ k, DomainReader (L k)) (anchor : ∀ k, B k) [Finite K]
+variable (base : List (BinaryConstraint A V)) (es : List (Edge (A := A) tag xs))
+
+/-- The actual finite intermediate instance, with full partition pins. -/
+noncomputable def intermediate (hV : FiniteFamily V) : List (BinaryConstraint A V) :=
+  partitionLists L reader tag node anchor hV ++ (base ++ es.map (Edge.relaxed L))
+
+theorem intermediate_iff (hV : FiniteFamily V) (w : Assignment V X) :
+    SafeComponentProduct.Valid L node (intermediate L node reader anchor base es hV) w ↔
+    Partitioned L tag node w ∧ SafeComponentProduct.Valid L node base w ∧
+      ∀ e ∈ es, e.constraint.Holds w ∨
+        networkPos (L e.factor) (node e.factor) w e.rightBlock < networkPos (L e.factor) (node e.factor) w e.leftBlock := by
+  rw [intermediate,valid_partition_iff]
+  constructor
+  · rintro ⟨hp,hd,hi,hcs⟩
+    refine ⟨hp,⟨hd,hi,fun c hc => hcs c (List.mem_append_left _ hc)⟩,?_⟩
+    intro e he
+    exact (e.relaxed_iff L node w hp).mp (hcs _ (List.mem_append_right _ (List.mem_map.mpr ⟨e,he,rfl⟩)))
+  · rintro ⟨hp,⟨hd,hi,hbase⟩,he⟩
+    refine ⟨hp,hd,hi,?_⟩
+    intro c hc
+    rcases List.mem_append.mp hc with hc | hc
+    · exact hbase c hc
+    · obtain ⟨e,hm,rfl⟩ := List.mem_map.mp hc
+      exact (e.relaxed_iff L node w hp).mpr (he e hm)
+
+/-- Recover exactly the original strict lists after attaining the trial order. -/
+theorem full_of_intermediate (hV : FiniteFamily V) (w : Assignment V X)
+    (hw : SafeComponentProduct.Valid L node (intermediate L node reader anchor base es hV) w)
+    (ho : SafeNativeRowPlacement.Realizes L Sigma.fst node xs (fun i : Sigma V => w i.1 i.2)) :
+    Partitioned L tag node w ∧ SafeComponentProduct.Valid L node (base ++ es.map Edge.constraint) w := by
+  obtain ⟨hp,hb,he⟩ := (intermediate_iff L node reader anchor base es hV w).mp hw
+  refine ⟨hp,hb.1,hb.2.1,?_⟩
+  intro c hc
+  rcases List.mem_append.mp hc with hc | hc
+  · exact hb.2.2 c hc
+  · obtain ⟨e,hm,rfl⟩ := List.mem_map.mp hc
+    exact (he e hm).resolve_right (not_lt_of_ge (le_of_lt (ho e.factor e.leftBlock e.rightBlock e.before)))
+
+end Relaxation
 end NspFormalization.SafeNativeRowCompiler
