@@ -2654,3 +2654,24 @@ import NspFormalization
 #print axioms NspFormalization.RelativeReducedReadouts.actual_extends
 #print axioms NspFormalization.RelativeReducedReadouts.native_reduce_ordered
 #print axioms NspFormalization.RelativeReducedReadouts.native_reduced
+
+#print axioms NspFormalization.RelativePatternPackaging.empty
+#print axioms NspFormalization.RelativePatternPackaging.single
+#print axioms NspFormalization.RelativePatternPackaging.pair
+#print axioms NspFormalization.RelativePatternPackaging.agrees_empty
+#print axioms NspFormalization.RelativePatternPackaging.native_empty
+#print axioms NspFormalization.RelativePatternPackaging.native_single
+#print axioms NspFormalization.RelativePatternPackaging.native_pair
+#print axioms NspFormalization.RelativePatternPackaging.ancestor_of_fixed_frame
+#print axioms NspFormalization.RelativePatternPackaging.support_subset
+#print axioms NspFormalization.RelativePatternPackaging.support_equal
+#print axioms NspFormalization.RelativePatternPackaging.parentValue
+#print axioms NspFormalization.RelativePatternPackaging.parentValue_move
+#print axioms NspFormalization.RelativePatternPackaging.parentValue_kernel
+#print axioms NspFormalization.RelativePatternPackaging.supportPoint
+#print axioms NspFormalization.RelativePatternPackaging.supportPoint_move
+#print axioms NspFormalization.RelativePatternPackaging.agrees_iff_points
+#print axioms NspFormalization.RelativePatternPackaging.pattern_stabilizer
+#print axioms NspFormalization.RelativePatternPackaging.parentValue_native
+#print axioms NspFormalization.RelativePatternPackaging.native_bounds
+#print axioms NspFormalization.RelativePatternPackaging.pack_reduced
