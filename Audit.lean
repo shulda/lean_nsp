@@ -3397,3 +3397,24 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeMatch.owner_other_bit
 #print axioms NspFormalization.RelativeNativeMatch.finite_of_aligned
 #print axioms NspFormalization.RelativeNativeMatch.rigid_finite_rule
+
+#print axioms NspFormalization.SafeBandRecurrence.Single
+#print axioms NspFormalization.SafeBandRecurrence.slot
+#print axioms NspFormalization.SafeBandRecurrence.display
+#print axioms NspFormalization.SafeBandRecurrence.display_slot
+#print axioms NspFormalization.SafeBandRecurrence.single_finite
+#print axioms NspFormalization.SafeBandRecurrence.visible_read
+#print axioms NspFormalization.SafeBandRecurrence.maximal_sign
+#print axioms NspFormalization.SafeBandRecurrence.maximal_converse_at
+#print axioms NspFormalization.SafeBandRecurrence.pairMaximal_symm
+#print axioms NspFormalization.SafeBandRecurrence.self_pairValid
+#print axioms NspFormalization.SafeBandRecurrence.self_pairMaximal_diag
+#print axioms NspFormalization.SafeBandRecurrence.self_hidden_representative
+#print axioms NspFormalization.SafeBandRecurrence.self_hidden_transport
+#print axioms NspFormalization.SafeBandRecurrence.normalize_indexed
+#print axioms NspFormalization.SafeBandRecurrence.visible_return_lift
+#print axioms NspFormalization.SafeBandRecurrence.visible_return_iff
+#print axioms NspFormalization.SafeBandRecurrence.hidden_triangle
+#print axioms NspFormalization.SafeBandRecurrence.hidden_return
+#print axioms NspFormalization.SafeBandRecurrence.realized_visible_return_iff
+#print axioms NspFormalization.SafeBandRecurrence.all_self_returns
