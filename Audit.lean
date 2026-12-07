@@ -3215,3 +3215,18 @@ import NspFormalization
 #print axioms NspFormalization.RelativeFamilyPins.reference_moves
 #print axioms NspFormalization.RelativeFamilyPins.common_family
 #print axioms NspFormalization.RelativeFamilyPins.common_rule
+
+#print axioms NspFormalization.SafeBandAPAssembly.canonicalInputs
+#print axioms NspFormalization.SafeBandAPAssembly.rootInputs
+#print axioms NspFormalization.SafeBandAPAssembly.unionLabel
+#print axioms NspFormalization.SafeBandAPAssembly.L
+#print axioms NspFormalization.SafeBandAPAssembly.D
+#print axioms NspFormalization.SafeBandAPAssembly.union_labels
+#print axioms NspFormalization.SafeBandAPAssembly.union_covered
+#print axioms NspFormalization.SafeBandAPAssembly.match_of_union
+#print axioms NspFormalization.SafeBandAPAssembly.Amalgam
+#print axioms NspFormalization.SafeBandAPAssembly.normalize_placed
+#print axioms NspFormalization.SafeBandAPAssembly.amalgamate_shared
+#print axioms NspFormalization.SafeBandAPAssembly.amalgamate_indexed
+#print axioms NspFormalization.SafeBandAPAssembly.canonical_amalgamate
+#print axioms NspFormalization.SafeBandAPAssembly.root_amalgamate
