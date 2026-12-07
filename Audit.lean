@@ -2390,3 +2390,8 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeOrientation.factor_order_of_first
 #print axioms NspFormalization.SafeNativeOrientation.factor_order_of_last
 #print axioms NspFormalization.SafeNativeOrientation.assemble_orders
+
+#print axioms NspFormalization.SafeNativeRowPlacement.move_block
+#print axioms NspFormalization.SafeNativeRowPlacement.Classified
+#print axioms NspFormalization.SafeNativeRowPlacement.Protected
+#print axioms NspFormalization.SafeNativeRowPlacement.rearrange
