@@ -2126,3 +2126,14 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeMenu.parent_inputs
 #print axioms NspFormalization.SafeNativeMenu.root_inputs
 #print axioms NspFormalization.SafeNativeMenu.uniform_parent_menu
+#print axioms NspFormalization.OwnerBoundedCoarsening.LowerSlices
+#print axioms NspFormalization.OwnerBoundedCoarsening.bounded_bounds
+#print axioms NspFormalization.OwnerBoundedCoarsening.bounded_ordered
+#print axioms NspFormalization.OwnerBoundedCoarsening.ancestor_of_kernel
+#print axioms NspFormalization.OwnerBoundedCoarsening.ParentOrdered
+#print axioms NspFormalization.OwnerBoundedCoarsening.parent_ordered
+#print axioms NspFormalization.OwnerBoundedCoarsening.combines_unique
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel_invariant
+#print axioms NspFormalization.OwnerBoundedCoarsening.parentKernel_preserved
+#print axioms NspFormalization.OwnerBoundedCoarsening.native_parent_ordered
