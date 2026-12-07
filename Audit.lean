@@ -2395,3 +2395,13 @@ import NspFormalization
 #print axioms NspFormalization.SafeNativeRowPlacement.Classified
 #print axioms NspFormalization.SafeNativeRowPlacement.Protected
 #print axioms NspFormalization.SafeNativeRowPlacement.rearrange
+#print axioms NspFormalization.SafeNativeRowPlacement.positions
+#print axioms NspFormalization.SafeNativeRowPlacement.FamilyProtected
+#print axioms NspFormalization.SafeNativeRowPlacement.rearrange_family
+#print axioms NspFormalization.SafeNativeRowPlacement.intervals_above
+#print axioms NspFormalization.SafeNativeRowPlacement.intervals_below
+#print axioms NspFormalization.SafeNativeRowPlacement.ordered_intervals
+#print axioms NspFormalization.SafeNativeRowPlacement.Realizes
+#print axioms NspFormalization.SafeNativeRowPlacement.rearrange_orders
+#print axioms NspFormalization.SafeNativeRowPlacement.Partitioned
+#print axioms NspFormalization.SafeNativeRowPlacement.network_rearrange
