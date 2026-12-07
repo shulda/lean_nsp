@@ -396,3 +396,7 @@ import NspFormalization.SafeBandAPAssembly
 import NspFormalization.RelativeArityCompactness
 
 import NspFormalization.SafeBandProjectedAge
+
+import NspFormalization.SafeBandListReduction
+
+import NspFormalization.RelativeNativeMatch
