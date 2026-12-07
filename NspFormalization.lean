@@ -357,4 +357,8 @@ import NspFormalization.SafeBandUniform
 
 import NspFormalization.RelativePatternPackaging
 
+import NspFormalization.SafeBandAlignment
+
+import NspFormalization.RelativeMatchedStabilizers
+
 import NspFormalization.RelativeSupportOrbits
