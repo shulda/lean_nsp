@@ -354,3 +354,5 @@ import NspFormalization.SafeBandFamily
 import NspFormalization.RelativeReducedReadouts
 
 import NspFormalization.SafeBandUniform
+
+import NspFormalization.RelativePatternPackaging
