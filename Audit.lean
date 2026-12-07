@@ -2977,3 +2977,16 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandCharts.band_of_classified
 #print axioms NspFormalization.SafeBandCharts.classified_good
 #print axioms NspFormalization.SafeBandCharts.shared_bands
+
+#print axioms NspFormalization.RelativeNativeSupportFibre.SameFibre
+#print axioms NspFormalization.RelativeNativeSupportFibre.ReverseFibre
+#print axioms NspFormalization.RelativeNativeSupportFibre.real_domain
+#print axioms NspFormalization.RelativeNativeSupportFibre.reverse_same
+#print axioms NspFormalization.RelativeNativeSupportFibre.swapped_domains
+#print axioms NspFormalization.RelativeNativeSupportFibre.fibre_uniform
+#print axioms NspFormalization.RelativeNativeSupportFibre.FibreRule
+#print axioms NspFormalization.RelativeNativeSupportFibre.fibre_rule
+#print axioms NspFormalization.RelativeNativeSupportFibre.real_common_term
+#print axioms NspFormalization.RelativeNativeSupportFibre.parent_diagonal
+#print axioms NspFormalization.RelativeNativeSupportFibre.restrict_rule
+#print axioms NspFormalization.RelativeNativeSupportFibre.native_fibre_term
