@@ -340,3 +340,5 @@ import NspFormalization.RelativeLowerSlices
 import NspFormalization.SimultaneousBooleanTerms
 
 import NspFormalization.RelativeSupportPattern
+
+import NspFormalization.RelativeSupportAssembly
