@@ -313,4 +313,6 @@ import NspFormalization.SafeSliceEndTransfer
 import NspFormalization.OwnerSiteCoarsening
 import NspFormalization.FinitaryOwnerTransport
 import NspFormalization.SafeSliceAnchorApplication
+import NspFormalization.CanonicalCutOperations
+import NspFormalization.OwnerKernelStructure
 import NspFormalization.OwnerSiteOrbit
