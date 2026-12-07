@@ -2370,3 +2370,13 @@ import NspFormalization
 #print axioms NspFormalization.SafeComponentDisplay.opposite_obstruction
 #print axioms NspFormalization.SafeComponentDisplay.uniform_transport_family
 #print axioms NspFormalization.SafeComponentDisplay.uniform_from_base
+
+#print axioms NspFormalization.SafeNativeOrientation.ExactReference
+#print axioms NspFormalization.SafeNativeOrientation.exact_extend
+#print axioms NspFormalization.SafeNativeOrientation.exact_transport
+#print axioms NspFormalization.SafeNativeOrientation.uniform_exact
+#print axioms NspFormalization.SafeNativeOrientation.slice_triangle_iff
+#print axioms NspFormalization.SafeNativeOrientation.slice_forward_iff
+#print axioms NspFormalization.SafeNativeOrientation.exists_oriented_slice
+#print axioms NspFormalization.SafeNativeOrientation.native_lt_iff
+#print axioms NspFormalization.SafeNativeOrientation.native_exact
