@@ -2840,3 +2840,22 @@ import NspFormalization
 #print axioms NspFormalization.RelativeSupportOrbits.CommonSupport
 #print axioms NspFormalization.RelativeSupportOrbits.common_of_transport
 #print axioms NspFormalization.RelativeSupportOrbits.native_support_orbits
+
+#print axioms NspFormalization.RelativeSupportFibre.realRead
+#print axioms NspFormalization.RelativeSupportFibre.slotCut
+#print axioms NspFormalization.RelativeSupportFibre.slotCut_invariant
+#print axioms NspFormalization.RelativeSupportFibre.slotCut_refines
+#print axioms NspFormalization.RelativeSupportFibre.slotCut_missing
+#print axioms NspFormalization.RelativeSupportFibre.support
+#print axioms NspFormalization.RelativeSupportFibre.read_at_slot
+#print axioms NspFormalization.RelativeSupportFibre.domain_cuts
+#print axioms NspFormalization.RelativeSupportFibre.agrees_iff_slots
+#print axioms NspFormalization.RelativeSupportFibre.right_parent
+#print axioms NspFormalization.RelativeSupportFibre.cuts_iff
+#print axioms NspFormalization.RelativeSupportFibre.parent_iff
+#print axioms NspFormalization.RelativeSupportFibre.domain_iff
+#print axioms NspFormalization.RelativeSupportFibre.bit_owner
+#print axioms NspFormalization.RelativeSupportFibre.equal_bit_kernel
+#print axioms NspFormalization.RelativeSupportFibre.uniform
+#print axioms NspFormalization.RelativeSupportFibre.both
+#print axioms NspFormalization.RelativeSupportFibre.cyclic_term
