@@ -327,3 +327,5 @@ import NspFormalization.NativeBottomFamily
 import NspFormalization.RelativeKernelGlobalization
 import NspFormalization.SafeComponentIndependence
 import NspFormalization.OwnerBoundedCoarsening
+import NspFormalization.RelativeBottomSites
+import NspFormalization.SafeComponentProduct
