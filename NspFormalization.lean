@@ -394,3 +394,5 @@ import NspFormalization.RelativeFamilyPins
 import NspFormalization.SafeBandAPAssembly
 
 import NspFormalization.RelativeArityCompactness
+
+import NspFormalization.SafeBandProjectedAge
