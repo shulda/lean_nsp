@@ -3184,3 +3184,34 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandProjectedAP.family_labels
 #print axioms NspFormalization.SafeBandProjectedAP.family_maximal
 #print axioms NspFormalization.SafeBandProjectedAP.align_first
+
+#print axioms NspFormalization.RelativeGlobalCancellation.finite_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.coordinate_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.global_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.iterated_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_state
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.readWord
+#print axioms NspFormalization.RelativeGlobalCancellation.support_op
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_positions
+#print axioms NspFormalization.RelativeGlobalCancellation.AlignedInputs
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_ordered
+
+#print axioms NspFormalization.RelativeFamilyPins.movedOp
+#print axioms NspFormalization.RelativeFamilyPins.moved_allowed
+#print axioms NspFormalization.RelativeFamilyPins.moved_output
+#print axioms NspFormalization.RelativeFamilyPins.projection_family
+#print axioms NspFormalization.RelativeFamilyPins.local_parent
+#print axioms NspFormalization.RelativeFamilyPins.ordered_of_agrees
+#print axioms NspFormalization.RelativeFamilyPins.reversed_of_points
+#print axioms NspFormalization.RelativeFamilyPins.reverse_compose
+#print axioms NspFormalization.RelativeFamilyPins.reversed_opposite
+#print axioms NspFormalization.RelativeFamilyPins.FamilyAligned
+#print axioms NspFormalization.RelativeFamilyPins.distinct_family
+#print axioms NspFormalization.RelativeFamilyPins.ordered_class_move
+#print axioms NspFormalization.RelativeFamilyPins.moved_read
+#print axioms NspFormalization.RelativeFamilyPins.moved_fibres
+#print axioms NspFormalization.RelativeFamilyPins.reference_moves
+#print axioms NspFormalization.RelativeFamilyPins.common_family
+#print axioms NspFormalization.RelativeFamilyPins.common_rule
