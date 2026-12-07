@@ -323,3 +323,5 @@ import NspFormalization.OwnerOrderedCancellation
 import NspFormalization.OwnerOrderedKernel
 import NspFormalization.SafeNativeMenu
 import NspFormalization.OwnerRootedSlices
+import NspFormalization.NativeBottomFamily
+import NspFormalization.RelativeKernelGlobalization
