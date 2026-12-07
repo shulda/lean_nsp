@@ -2432,3 +2432,13 @@ import NspFormalization
 #print axioms NspFormalization.RelativeLowerSlices.native_ordered
 #print axioms NspFormalization.RelativeLowerSlices.local_parent
 #print axioms NspFormalization.RelativeLowerSlices.local_parentKernel
+
+#print axioms NspFormalization.SafeNativeRowCompiler.DomainReader
+#print axioms NspFormalization.SafeNativeRowCompiler.nativeReader
+#print axioms NspFormalization.SafeNativeRowCompiler.membershipList
+#print axioms NspFormalization.SafeNativeRowCompiler.tieList
+#print axioms NspFormalization.SafeNativeRowCompiler.partitionLists
+#print axioms NspFormalization.SafeNativeRowCompiler.membership_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.tie_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.partition_iff
+#print axioms NspFormalization.SafeNativeRowCompiler.valid_partition_iff
