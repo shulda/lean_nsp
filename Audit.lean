@@ -1982,3 +1982,19 @@ import NspFormalization
 #print axioms NspFormalization.SafeSliceAnchorApplication.RootCondition
 #print axioms NspFormalization.SafeSliceAnchorApplication.root_common_end
 #print axioms NspFormalization.SafeSliceAnchorApplication.root_safe
+
+#print axioms NspFormalization.SafeReferenceCompletion.SameSide
+#print axioms NspFormalization.SafeReferenceCompletion.sameSide_transport
+#print axioms NspFormalization.SafeReferenceCompletion.map_reading
+#print axioms NspFormalization.SafeReferenceCompletion.reading_exists_iff
+#print axioms NspFormalization.SafeReferenceCompletion.AnchorCondition
+#print axioms NspFormalization.SafeReferenceCompletion.condition_transport
+#print axioms NspFormalization.SafeReferenceCompletion.transport_of_reading
+#print axioms NspFormalization.SafeReferenceCompletion.principal_reading
+#print axioms NspFormalization.SafeReferenceCompletion.native_condition_iff
+#print axioms NspFormalization.SafeReferenceCompletion.real_reading_iff_transport
+#print axioms NspFormalization.SafeReferenceCompletion.anchor_reading_iff_transport
+#print axioms NspFormalization.SafeReferenceCompletion.condition_of_reading
+#print axioms NspFormalization.SafeReferenceCompletion.slice_condition_iff
+#print axioms NspFormalization.SafeReferenceCompletion.common_reference_end
+#print axioms NspFormalization.SafeReferenceCompletion.common_reference_safe
