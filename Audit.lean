@@ -2611,3 +2611,10 @@ import NspFormalization
 #print axioms NspFormalization.RelativeSupportAssembly.pad_transfer
 #print axioms NspFormalization.RelativeSupportAssembly.pad_reflect
 #print axioms NspFormalization.RelativeSupportAssembly.common_pattern
+
+#print axioms NspFormalization.RelativeReducedReadouts.ReducedSpec
+#print axioms NspFormalization.RelativeReducedReadouts.Extends
+#print axioms NspFormalization.RelativeReducedReadouts.reduce_ordered
+#print axioms NspFormalization.RelativeReducedReadouts.actual_extends
+#print axioms NspFormalization.RelativeReducedReadouts.native_reduce_ordered
+#print axioms NspFormalization.RelativeReducedReadouts.native_reduced
