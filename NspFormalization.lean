@@ -336,3 +336,5 @@ import NspFormalization.SafeNativeOrientation
 
 import NspFormalization.SafeNativeRowPlacement
 import NspFormalization.RelativeLowerSlices
+
+import NspFormalization.SimultaneousBooleanTerms
