@@ -1,6 +1,7 @@
 import NspFormalization.OwnerSiteCoarsening
 import NspFormalization.NativeHiddenRootedClassification
 import NspFormalization.CanonicalCutOperations
+import NspFormalization.OwnerOrderedKernel
 
 namespace NspFormalization.OwnerRootedSlices
 noncomputable section
@@ -325,5 +326,161 @@ theorem slice_of_base (c : CutIndex A) [Infinite c.Point] (ρ : Hom T c.action)
   exact h L hL
 
 end Forest
+end
+end NspFormalization.OwnerRootedSlices
+
+namespace NspFormalization.OwnerRootedSlices
+noncomputable section
+open ActualCutForest CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction
+open OwnerSiteCoarsening SiteCoarseningWitness OwnerSiteOrbit FinitaryOwnerTransport
+open FinitaryImplications FinitarySiteTransport RootedQuotientDescent CoordinateCharts
+open Cslib.Complexity
+universe v u
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable {Y : S → Type u} {B : ∀ t, Palette Unit (fun _ => Y t)}
+variable (C : ∀ t, Coordinate A t (B t))
+
+/-- The selected actual bottom coordinate, with the exact two alternatives
+    for its real cut. -/
+structure BottomSpec (s : S) where
+  cut : Setoid (X s)
+  invariant : ColourInvariant (A.colour s s) cut
+  kernel : ∀ x y, cut.r x y ↔ (C s).value x = (C s).value y
+  bottom : PacketSwaps.TwoPointClasses cut ∨ ((∀ x y, cut.r x y ↔ x = y) ∧
+    ∀ D : Setoid (X s), ColourInvariant (A.colour s s) D → ¬ PacketSwaps.TwoPointClasses D)
+
+/-- At the original fixed slot use either actual alignment or a single
+    representative whose spoke is constant on the fibre. -/
+def AnchorReady (c d : CutIndex A) (b : X c.sort) (a : X d.sort) : Prop :=
+  HiddenSpokeRepresentatives.Aligns A d.cut ∨
+    (∀ x z, d.cut.r a x → A.colour d.sort c.sort x z = A.colour d.sort c.sort a b →
+      A.colour d.sort c.sort a z = A.colour d.sort c.sort a b)
+
+/-- Strictly higher proper cuts of the original sort only. -/
+def HigherAlign (d : CutIndex A) : Prop :=
+  ∀ E : Setoid (X d.sort), ColourInvariant (A.colour d.sort d.sort) E →
+    Refines d.cut E → ¬ Refines E d.cut → TopCuts.Proper E → HiddenSpokeRepresentatives.Aligns A E
+
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable (hn : ∀ J : S → Type v, TriangleNormal A J)
+variable (hh : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+variable {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+variable (hi : ∀ t, Function.Injective ((C t).induced f ()))
+
+include hn hh hno hf hc hi in
+theorem ready_orbit (c d : CutIndex A) [Infinite c.Point] (L : BottomSpec C c.sort)
+    (b : X c.sort) (a : X d.sort) (ready : AnchorReady c d b a) :
+    OrbitCuts c (d.action.stabilizer (Quotient.mk d.cut a)) (Quotient.mk c.cut b) := by
+  rcases ready with ha | hs
+  · exact aligned_orbit hn hh hno C hf hc c d L.cut L.invariant L.kernel L.bottom hi ha _ _
+  · exact constant_orbit hn hh hno c d b a hs
+
+section Readout
+variable (ht : (full A).EdgeTransitive) (hfree : CutChain.ObstructionFree A)
+variable {Z : Type u} (T : Action (Relabelling A) Z)
+variable (htrans : Hom.Transitive T)
+
+omit [Finite S] [DecidableEq S] [∀ s, Countable (X s)] in
+include htrans in
+/-- Unfold a canonical owner readout on a transitive orbit back into its
+    specified original actual cut, without choosing representatives at
+    each site or demanding a quotient automorphism lift. -/
+theorem unfold_readout (c : CutIndex A) [Infinite c.Point] (s : Z) (q : c.Point)
+    (slot : Hom T (OwnerSiteCoarsening.action ht hfree))
+    (he : slot s = encode ht hfree c q) :
+    ∃ ρ : Hom T c.action, ρ s = q ∧ (encode ht hfree c).comp ρ = slot := by
+  have fixed : Hom.Fixed T c.action s q := by
+    intro a ha
+    apply encode_injective ht hfree c
+    rw [(encode ht hfree c).equivariant,← he]
+    exact slot.fixed s a ha
+  let ρ := Hom.ofFixed htrans s q fixed
+  have hr : ρ s = q := Hom.ofFixed_apply htrans s q fixed
+  exact ⟨ρ,hr,Hom.ext_at htrans s (by rw [Hom.comp_apply,hr,← he])⟩
+
+end Readout
+
+section Native
+variable {p : Word A} (Q : Projection p) (D : Cuts Q)
+variable (ht : (full A).EdgeTransitive) (hfree : CutChain.ObstructionFree A)
+variable {b : Bool} (o : StateFibre Q b)
+local notation "P" => Point A ht hfree
+local notation "Z" => NativeSite Q D ht hfree o
+local notation "W" => OwnerSiteCoarsening.action ht hfree
+local notation "T" => siteAction ht hfree (OwnerSiteOrbit.readPair Q D ht hfree o.val)
+local notation "K" => nativeKernel Q D ht hfree o
+local notation "slot" => siteSlot ht hfree (OwnerSiteOrbit.readPair Q D ht hfree o.val)
+local notation "L" => leftIndex Q D
+local notation "R" => rightIndex Q D
+
+include hn hh hno hf hc hi in
+/-- Both concrete slice classifications needed for the ordered kernel
+    follow from alignment/constant-spoke hypotheses at the original
+    slots and higher alignment on the original first-slot sort. -/
+theorem native_slices (s : Z) (BL : BottomSpec C p.s) (BR : BottomSpec C p.t)
+    (leftReady : AnchorReady R L (nativeRep Q D ht hfree o s).val.2 (nativeRep Q D ht hfree o s).val.1)
+    (rightReady : AnchorReady L R (nativeRep Q D ht hfree o s).val.1 (nativeRep Q D ht hfree o s).val.2)
+    (higher : HigherAlign L) : OwnerOrderedKernel.SliceInputs Q D ht hfree o := by
+  let a := nativeRep Q D ht hfree o s
+  let ql : (leftIndex Q D).Point := Quotient.mk Q.left a.val.1
+  let qr : (rightIndex Q D).Point := Quotient.mk Q.right a.val.2
+  have hsl : slot 0 s = encode ht hfree L ql := by
+    change s.val 0 = _
+    rw [← nativeRep_read Q D ht hfree o s]
+    rfl
+  have hsr : slot 1 s = encode ht hfree R qr := by
+    change s.val 1 = _
+    rw [← nativeRep_read Q D ht hfree o s]
+    rfl
+  let trans := site_transitive ht hfree (OwnerSiteOrbit.readPair Q D ht hfree o.val)
+  let inv := nativeKernel_invariant Q D ht hfree o
+  obtain ⟨ρl,hrl,hcompL⟩ := unfold_readout ht hfree (T) trans L s ql (slot 0) hsl
+  obtain ⟨ρr,hrr,hcompR⟩ := unfold_readout ht hfree (T) trans R s qr (slot 1) hsr
+  have originalL : OrbitCuts L ((rightIndex Q D).action.stabilizer qr) ql := ready_orbit C hn hh hno hf hc hi L R BL a.val.1 a.val.2 rightReady
+  have originalR : OrbitCuts R ((leftIndex Q D).action.stabilizer ql) qr := ready_orbit C hn hh hno hf hc hi R L BR a.val.2 a.val.1 leftReady
+  constructor
+  · have base : OrbitCuts L ((W).stabilizer (slot 1 s)) (ρl s) := by
+      rw [hrl,hsr,stabilizer_encode]
+      exact originalL
+    have ker (x y : Z) (hopp : slot 1 x = slot 1 y) (hvar : ρl x = ρl y) : (K).r x y := by
+      have hl : slot 0 x = slot 0 y := by
+        rw [← hcompL,Hom.comp_apply,Hom.comp_apply,hvar]
+      have he : x = y := Subtype.ext (funext (fun i => by
+        rcases fin2_cases i with rfl | rfl
+        · exact hl
+        · exact hopp))
+      rw [he]
+    have h := slice_of_base ht hfree (T) trans K inv L ρl (slot 1) s ker base
+    rw [hcompL] at h
+    exact h
+  · intro opp hb hk
+    have base : OrbitCuts R ((W).stabilizer (opp s)) (ρr s) := by
+      rw [hrr]
+      have he : encode ht hfree L ql ≤ opp s := hsl ▸ hb s
+      exact ancestor_orbit hn hh hno ht hfree C hf hc R L BR.cut BR.invariant BR.kernel BR.bottom hi a.val.2 a.val.1
+        originalR higher (opp s) he
+    have ker (x y : Z) (hopp : opp x = opp y) (hvar : ρr x = ρr y) : (K).r x y := by
+      apply hk x y hopp
+      rw [← hcompR,Hom.comp_apply,Hom.comp_apply,hvar]
+    have h := slice_of_base ht hfree (T) trans K inv R ρr opp s ker base
+    rw [hcompR] at h
+    exact h
+
+include hn hh hno hf hc hi in
+/-- The native ordered kernel, with concrete rooted alignment inputs in
+    place of the two abstract slice classifications. The same genuine
+    ambient injection is used throughout. -/
+theorem native_ordered (s : Z) (BL : BottomSpec C p.s) (BR : BottomSpec C p.t)
+    (leftReady : AnchorReady R L (nativeRep Q D ht hfree o s).val.2 (nativeRep Q D ht hfree o s).val.1)
+    (rightReady : AnchorReady L R (nativeRep Q D ht hfree o s).val.1 (nativeRep Q D ht hfree o s).val.2)
+    (higher : HigherAlign L)
+    (hforest : ∀ k : OwnerSupportStabilizers.InfiniteKind A,
+      Function.Injective (CanonicalCutOperations.induced (OwnerSupportStabilizers.pick k.val) f)) :
+    OwnerOrderedKernel.Ordered Q D ht hfree o s :=
+  OwnerOrderedKernel.ordered_of_injection Q D ht hfree o hn hh hno s
+    (native_slices C hn hh hno hf hc hi Q D ht hfree o s BL BR leftReady rightReady higher) f hf hforest
+
+end Native
 end
 end NspFormalization.OwnerRootedSlices

@@ -2127,3 +2127,10 @@ import NspFormalization
 #print axioms NspFormalization.OwnerRootedSlices.ancestor_stabilizer
 #print axioms NspFormalization.OwnerRootedSlices.ancestor_orbit
 #print axioms NspFormalization.OwnerRootedSlices.slice_of_base
+#print axioms NspFormalization.OwnerRootedSlices.BottomSpec
+#print axioms NspFormalization.OwnerRootedSlices.AnchorReady
+#print axioms NspFormalization.OwnerRootedSlices.HigherAlign
+#print axioms NspFormalization.OwnerRootedSlices.ready_orbit
+#print axioms NspFormalization.OwnerRootedSlices.unfold_readout
+#print axioms NspFormalization.OwnerRootedSlices.native_slices
+#print axioms NspFormalization.OwnerRootedSlices.native_ordered
