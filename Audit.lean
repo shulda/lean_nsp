@@ -2565,3 +2565,8 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeTransport.localCombine_forget
 #print axioms NspFormalization.RelativeNativeTransport.normalized_projecting
 #print axioms NspFormalization.RelativeNativeTransport.rotations_of_cyclic
+
+#print axioms NspFormalization.SafeBandProfiles.exteriorRule
+#print axioms NspFormalization.SafeBandProfiles.exactOutside
+#print axioms NspFormalization.SafeBandProfiles.fibreLink
+#print axioms NspFormalization.SafeBandProfiles.profile_iff_exterior
