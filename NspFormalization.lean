@@ -366,3 +366,5 @@ import NspFormalization.SafeBandAlignmentFamily
 import NspFormalization.SafeBandIntervals
 
 import NspFormalization.RelativeSupportOrbits
+
+import NspFormalization.SafeBandPlacementFamily
