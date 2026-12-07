@@ -2432,3 +2432,18 @@ import NspFormalization
 #print axioms NspFormalization.RelativeLowerSlices.native_ordered
 #print axioms NspFormalization.RelativeLowerSlices.local_parent
 #print axioms NspFormalization.RelativeLowerSlices.local_parentKernel
+
+#print axioms NspFormalization.RelativeSupportPattern.reduce_pair
+#print axioms NspFormalization.RelativeSupportPattern.ownerQuotient
+#print axioms NspFormalization.RelativeSupportPattern.ownerQuotient_value
+#print axioms NspFormalization.RelativeSupportPattern.ownerQuotient_act
+#print axioms NspFormalization.RelativeSupportPattern.ownerQuotient_induced
+#print axioms NspFormalization.RelativeSupportPattern.SlotRead
+#print axioms NspFormalization.RelativeSupportPattern.readOwner
+#print axioms NspFormalization.RelativeSupportPattern.valueOwner
+#print axioms NspFormalization.RelativeSupportPattern.readOwner_move
+#print axioms NspFormalization.RelativeSupportPattern.valueOwner_move
+#print axioms NspFormalization.RelativeSupportPattern.readOwner_op
+#print axioms NspFormalization.RelativeSupportPattern.nativeHom
+#print axioms NspFormalization.RelativeSupportPattern.nativeHom_owner
+#print axioms NspFormalization.RelativeSupportPattern.extend_readout
