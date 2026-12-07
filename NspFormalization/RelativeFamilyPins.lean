@@ -200,5 +200,56 @@ theorem moved_fibres (x : LS) (t z : Triple word) (gs : Fin 3 → G)
     rwa [reverseIndex_involutive] at eq
 
 
+theorem reference_moves (orbit : ∀ x y : OD, O x y) (x : LS) (t : Triple word) :
+    ∃ gs : Fin 3 → G, ∀ i j, pts (F (move (gs i) (t i))) j = pts (F x) j := by
+  let ex (i : Fin 3) : ∃ g : G, ∀ j, (W).act g.val (pts (F (t i)) j) = pts (F x) j :=
+    ordered_class_move D p hi ht hf E hE href r L a (t i) x (orbit (F (t i)) (F x))
+  let gs (i : Fin 3) : G := Classical.choose (ex i)
+  refine ⟨gs,?_⟩
+  intro i j
+  have he : (W).act (gs i).val (pts (F (t i)) j) = pts (F x) j := Classical.choose_spec (ex i) j
+  exact (moved_read D p hi ht hf E hE href L a (gs i) (t i) j).trans he
+
+/-- Realize an entire aligned family by one fixed fibre rule and one
+    precomposition of its argument positions. -/
+theorem common_family (orbit : ∀ x y : OD, O x y) (x : LS)
+    (g : Operation (fun _ : Unit => CutClass H o) 3)
+    (hg : (LC).allowed 3 g) (b : BooleanTerms.Op (Fin 3))
+    (rule : ∀ y : LS, (SF (F x) (F y) ∨ RF (F x) (F y)) →
+      ∀ xs : Fin 3 → LS, (∀ i, SF (F y) (F (xs i))) →
+        state (op LC word g hg xs) = b (fun i => state (xs i)))
+    (M : Finset (Triple word)) (t : Triple word)
+    (align : FamilyAligned D p hi ht hf E L a M t) :
+    Feasible word LC b M := by
+  obtain ⟨gs,hgs⟩ := reference_moves D p hi ht hf E hE href r L a orbit x t
+  let acts : Fin 3 → Action LC := fun i => classAction Q H inv o (gs i)
+  let f := movedOp LC g acts
+  have hff : (LC).allowed 3 f := moved_allowed LC hg acts
+  refine ⟨f,hff,?_⟩
+  intro z hz
+  obtain ⟨y,hy,hz'⟩ := moved_fibres D p hi ht hf E hE href r L a x t z gs hgs (align z hz)
+  apply (hits_iff word LC b hff z).mpr
+  have he : state (op LC word f hff z) = state (op LC word g hg (fun i => act LC word (acts i) (z i))) :=
+    congrArg state (moved_output LC word hg acts z)
+  have he' : state (op LC word g hg (fun i => act LC word (acts i) (z i))) = b (fun i => state (act LC word (acts i) (z i))) :=
+    rule y hy (fun i => move (gs i) (z i)) hz'
+  exact he.trans (he'.trans (congrArg b (funext fun i => act_state LC word (acts i) (z i))))
+
+variable [Countable S] [∀ t, Countable (X t)] [Finite S] [DecidableEq S]
+variable (hh : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J)
+variable (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+variable (within : ∀ z : FineDomain (D s) p, E.r z.val.1 z.val.2)
+variable (common : CommonSupport D p hi ht hf E hE href r L)
+
+include within common hh hno in
+/-- Choose the Boolean rule before any finite test family is specified.
+    Only the finite preautomorphisms depend on the aligned reference. -/
+theorem common_rule (orbit : ∀ x y : OD, O x y) (x : LS) :
+    ∃ b : BooleanTerms.Op (Fin 3), BooleanTerms.Idempotent b ∧ BooleanTerms.Cyclic b ∧
+      ∀ (M : Finset (Triple word)) (t : Triple word),
+        FamilyAligned D p hi ht hf E L a M t → Feasible word LC b M := by
+  obtain ⟨g,b,hg,hi',hc,hr⟩ := native_fibre_term D p hi ht hf E hE href r L within common orbit hh hno a x
+  exact ⟨b,hi',hc,fun M t hal => common_family D p hi ht hf E hE href r L a orbit x g hg b hr M t hal⟩
+
 end
 end NspFormalization.RelativeFamilyPins

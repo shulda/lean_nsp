@@ -3132,3 +3132,6 @@ import NspFormalization
 #print axioms NspFormalization.RelativeFamilyPins.ordered_class_move
 #print axioms NspFormalization.RelativeFamilyPins.moved_read
 #print axioms NspFormalization.RelativeFamilyPins.moved_fibres
+#print axioms NspFormalization.RelativeFamilyPins.reference_moves
+#print axioms NspFormalization.RelativeFamilyPins.common_family
+#print axioms NspFormalization.RelativeFamilyPins.common_rule
