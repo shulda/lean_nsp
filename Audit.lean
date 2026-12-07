@@ -2036,3 +2036,12 @@ import NspFormalization
 #print axioms NspFormalization.SafeReferenceCompletion.slice_condition_iff
 #print axioms NspFormalization.SafeReferenceCompletion.common_reference_end
 #print axioms NspFormalization.SafeReferenceCompletion.common_reference_safe
+
+#print axioms NspFormalization.SafeParentUniform.end_move_between
+#print axioms NspFormalization.SafeParentUniform.end_move_between_iff
+#print axioms NspFormalization.SafeParentUniform.end_reverse
+#print axioms NspFormalization.SafeParentUniform.common_end_reverse
+#print axioms NspFormalization.SafeParentUniform.orientation
+#print axioms NspFormalization.SafeParentUniform.common_end_between
+#print axioms NspFormalization.SafeParentUniform.uniform_common_anchor
+#print axioms NspFormalization.SafeParentUniform.uniform_parent_safe
