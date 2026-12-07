@@ -368,3 +368,9 @@ import NspFormalization.SafeBandIntervals
 import NspFormalization.RelativeSupportOrbits
 
 import NspFormalization.SafeBandPlacementFamily
+
+import NspFormalization.SafeBandUnion
+
+import NspFormalization.RelativeSupportFibre
+
+import NspFormalization.SupportFibreTransport
