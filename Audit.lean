@@ -2064,3 +2064,11 @@ import NspFormalization
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel_invariant
 #print axioms NspFormalization.OwnerSiteOrbit.nativeKernel_preserved
+#print axioms NspFormalization.OwnerOrderedCancellation.Combines
+#print axioms NspFormalization.OwnerOrderedCancellation.combines_value_iff
+#print axioms NspFormalization.OwnerOrderedCancellation.cancel_value
+#print axioms NspFormalization.OwnerOrderedCancellation.binary_map
+#print axioms NspFormalization.OwnerOrderedCancellation.encode_combines
+#print axioms NspFormalization.OwnerOrderedCancellation.encode_real_combines
+#print axioms NspFormalization.OwnerOrderedCancellation.coarsening_combines
+#print axioms NspFormalization.OwnerOrderedCancellation.ordered_dichotomy
