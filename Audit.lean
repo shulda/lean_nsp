@@ -3418,3 +3418,21 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandRecurrence.hidden_return
 #print axioms NspFormalization.SafeBandRecurrence.realized_visible_return_iff
 #print axioms NspFormalization.SafeBandRecurrence.all_self_returns
+
+#print axioms NspFormalization.NativeInactiveSites.LeftInactive
+#print axioms NspFormalization.NativeInactiveSites.RightInactive
+#print axioms NspFormalization.NativeInactiveSites.Inactive
+#print axioms NspFormalization.NativeInactiveSites.right_inactive
+#print axioms NspFormalization.NativeInactiveSites.left_of_at
+#print axioms NspFormalization.NativeInactiveSites.left_iff_at
+#print axioms NspFormalization.NativeInactiveSites.self_left
+#print axioms NspFormalization.NativeInactiveSites.self_inactive
+#print axioms NspFormalization.NativeInactiveSites.right_iff_at
+#print axioms NspFormalization.NativeInactiveSites.inactive_iff_at
+#print axioms NspFormalization.NativeInactiveSites.inactive_converse
+#print axioms NspFormalization.NativeInactiveSites.projection
+#print axioms NspFormalization.NativeInactiveSites.cuts
+#print axioms NspFormalization.NativeInactiveSites.bottomSpec
+#print axioms NspFormalization.NativeInactiveSites.left_ready
+#print axioms NspFormalization.NativeInactiveSites.right_ready
+#print axioms NspFormalization.NativeInactiveSites.ordered_of_alignment
