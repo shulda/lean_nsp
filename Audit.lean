@@ -2708,3 +2708,19 @@ import NspFormalization
 #print axioms NspFormalization.RelativePatternPackaging.ReducedAt
 #print axioms NspFormalization.RelativePatternPackaging.state_pattern
 #print axioms NspFormalization.RelativePatternPackaging.native_common_pattern
+
+#print axioms NspFormalization.RelativeSupportOrbits.index_embedding
+#print axioms NspFormalization.RelativeSupportOrbits.size_le_of_range_subset
+#print axioms NspFormalization.RelativeSupportOrbits.size_eq_of_range_eq
+#print axioms NspFormalization.RelativeSupportOrbits.reindex_of_range_subset
+#print axioms NspFormalization.RelativeSupportOrbits.antichain_injective
+#print axioms NspFormalization.RelativeSupportOrbits.antichain_of_cover
+#print axioms NspFormalization.RelativeSupportOrbits.parent_at_slot
+#print axioms NspFormalization.RelativeSupportOrbits.owner_move_of_state
+#print axioms NspFormalization.RelativeSupportOrbits.below_transfer
+#print axioms NspFormalization.RelativeSupportOrbits.reduced_move
+#print axioms NspFormalization.RelativeSupportOrbits.Matched
+#print axioms NspFormalization.RelativeSupportOrbits.pattern_of_common
+#print axioms NspFormalization.RelativeSupportOrbits.matched_subset
+#print axioms NspFormalization.RelativeSupportOrbits.matched_equal
+#print axioms NspFormalization.RelativeSupportOrbits.reduced_common
