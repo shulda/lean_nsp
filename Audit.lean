@@ -3418,3 +3418,22 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandRecurrence.hidden_return
 #print axioms NspFormalization.SafeBandRecurrence.realized_visible_return_iff
 #print axioms NspFormalization.SafeBandRecurrence.all_self_returns
+
+#print axioms NspFormalization.RelativeResetDriver.internal_pair
+#print axioms NspFormalization.RelativeResetDriver.PairRotation
+#print axioms NspFormalization.RelativeResetDriver.easy_pair
+#print axioms NspFormalization.RelativeResetDriver.finite_pair
+#print axioms NspFormalization.RelativeResetDriver.tables_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.infinite_of_strict
+#print axioms NspFormalization.RelativeResetDriver.cutColours
+#print axioms NspFormalization.RelativeResetDriver.mem_cutColours
+#print axioms NspFormalization.RelativeResetDriver.cutColours_subset
+#print axioms NspFormalization.RelativeResetDriver.strict_rank
+#print axioms NspFormalization.RelativeResetDriver.height_induction
+#print axioms NspFormalization.RelativeResetDriver.PairStep
+#print axioms NspFormalization.RelativeResetDriver.reset_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.align_all_strict
+#print axioms NspFormalization.RelativeResetDriver.native_pair
+#print axioms NspFormalization.RelativeResetDriver.native_step
+#print axioms NspFormalization.RelativeResetDriver.alignment_of_common
+#print axioms NspFormalization.RelativeResetDriver.native_alignment
