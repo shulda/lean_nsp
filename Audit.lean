@@ -2114,3 +2114,15 @@ import NspFormalization
 #print axioms NspFormalization.OwnerOrderedKernel.Ordered
 #print axioms NspFormalization.OwnerOrderedKernel.ordered_of_injection
 #print axioms NspFormalization.OwnerOrderedKernel.ordered_of_recurrentRanks
+#print axioms NspFormalization.SafeNativeMenu.component
+#print axioms NspFormalization.SafeNativeMenu.reference_domain
+#print axioms NspFormalization.SafeNativeMenu.inside_condition
+#print axioms NspFormalization.SafeNativeMenu.common_end
+#print axioms NspFormalization.SafeNativeMenu.menu_of_common
+#print axioms NspFormalization.SafeNativeMenu.safe
+#print axioms NspFormalization.SafeNativeMenu.placement_inputs
+#print axioms NspFormalization.SafeNativeMenu.place_in_gaps
+#print axioms NspFormalization.SafeNativeMenu.parent_outside
+#print axioms NspFormalization.SafeNativeMenu.parent_inputs
+#print axioms NspFormalization.SafeNativeMenu.root_inputs
+#print axioms NspFormalization.SafeNativeMenu.uniform_parent_menu
