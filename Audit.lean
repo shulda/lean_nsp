@@ -2340,3 +2340,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeComponentProduct.corner_obstruction
 #print axioms NspFormalization.SafeComponentProduct.two_feasible
 #print axioms NspFormalization.SafeComponentProduct.product_feasible
+
+#print axioms NspFormalization.SafeComponentDisplay.familyList
+#print axioms NspFormalization.SafeComponentDisplay.family_domain_iff
+#print axioms NspFormalization.SafeComponentDisplay.familyOrder
+#print axioms NspFormalization.SafeComponentDisplay.familyOrder_domain
+#print axioms NspFormalization.SafeComponentDisplay.ppFamily
+#print axioms NspFormalization.SafeComponentDisplay.familyReference
+#print axioms NspFormalization.SafeComponentDisplay.familyReference_domain
+#print axioms NspFormalization.SafeComponentDisplay.familyDisplay
+#print axioms NspFormalization.SafeComponentDisplay.family_orientation
+#print axioms NspFormalization.SafeComponentDisplay.prepend_factor
+#print axioms NspFormalization.SafeComponentDisplay.append_factor
