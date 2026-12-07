@@ -374,3 +374,5 @@ import NspFormalization.SafeBandUnion
 import NspFormalization.RelativeSupportFibre
 
 import NspFormalization.SupportFibreTransport
+
+import NspFormalization.SafeBandCharts
