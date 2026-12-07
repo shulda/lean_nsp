@@ -318,3 +318,4 @@ import NspFormalization.OwnerKernelStructure
 import NspFormalization.SafeReferenceCompletion
 import NspFormalization.OwnerSiteOrbit
 import NspFormalization.OwnerOrderedCancellation
+import NspFormalization.OwnerOrderedKernel

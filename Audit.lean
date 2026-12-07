@@ -2072,3 +2072,10 @@ import NspFormalization
 #print axioms NspFormalization.OwnerOrderedCancellation.encode_real_combines
 #print axioms NspFormalization.OwnerOrderedCancellation.coarsening_combines
 #print axioms NspFormalization.OwnerOrderedCancellation.ordered_dichotomy
+#print axioms NspFormalization.OwnerOrderedKernel.combine
+#print axioms NspFormalization.OwnerOrderedKernel.combine_slots
+#print axioms NspFormalization.OwnerOrderedKernel.combine_preserves
+#print axioms NspFormalization.OwnerOrderedKernel.SliceInputs
+#print axioms NspFormalization.OwnerOrderedKernel.Ordered
+#print axioms NspFormalization.OwnerOrderedKernel.ordered_of_injection
+#print axioms NspFormalization.OwnerOrderedKernel.ordered_of_recurrentRanks
