@@ -2395,3 +2395,5 @@ import NspFormalization
 #print axioms NspFormalization.RelativeLowerSlices.intermediate_slice
 #print axioms NspFormalization.RelativeLowerSlices.lower_slices
 #print axioms NspFormalization.RelativeLowerSlices.native_ordered
+#print axioms NspFormalization.RelativeLowerSlices.local_parent
+#print axioms NspFormalization.RelativeLowerSlices.local_parentKernel

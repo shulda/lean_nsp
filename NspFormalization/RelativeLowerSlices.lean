@@ -348,3 +348,54 @@ theorem native_ordered (lower : LowerAlign D E) (z : Z)
 
 end
 end NspFormalization.RelativeLowerSlices
+
+namespace NspFormalization.RelativeLowerSlices
+noncomputable section
+open ActualCutForest CoordinateForest OrbitAvoidance CutGeometry BinaryExtraction CoordinateCharts
+open OwnerSupportStabilizers OwnerSiteCoarsening OwnerRootedSlices OwnerSiteOrbit
+open FinitaryOwnerTransport FinitaryImplications FinitarySiteTransport RelativeOperations
+open NativeBottomFamily RelativeBottomSites OwnerBoundedCoarsening CanonicalCutOperations Cslib.Complexity
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable {s : S} (D : ∀ t, Data A t) (p : ExternalPair (D s)) (hi : Infinite (X s))
+variable [∀ t r, Finite (A.Colour t r)]
+variable (ht : (full A).EdgeTransitive) (hf : CutChain.ObstructionFree A)
+variable {b : Bool} (o : StateFibre (RelativeBottomSites.projection (D s) p) b)
+local notation "Q" => RelativeBottomSites.projection (D s) p
+local notation "C" => RelativeBottomSites.cuts (D s) p hi
+local notation "Z" => NativeSite Q C ht hf o
+local notation "T" => siteAction ht hf (OwnerSiteOrbit.readPair Q C ht hf o.val)
+local notation "slot" => siteSlot ht hf (OwnerSiteOrbit.readPair Q C ht hf o.val)
+local notation "W" => OwnerSiteCoarsening.action ht hf
+local notation "I" => Data.index (D s) hi
+local notation "P" => Point A ht hf
+local notation "ρ" => RelativeBottomSites.slotHom (D s) p hi ht hf o
+local instance : Infinite (Data.index (D s) hi).Point := (D s).index_infinite hi
+variable (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E) (href : Refines (D s).cut E)
+variable (r : ParentRead D hi ht hf E hE href)
+local notation "pr" => parent D p hi ht hf o E hE href r
+variable (within : ∀ a : FineDomain (D s) p, E.r a.val.1 a.val.2)
+variable (a₀ : X s)
+local notation "LS" => RelativeKernelGlobalization.LocalSite (Data.higherCut (D s) E) (Coordinate.value (Data.coord (D s)) a₀) (ownerFirst (D s) p) (ownerSecond (D s) p) (read_distinct (D s) p)
+local notation "forget" => RelativeKernelGlobalization.forget (Data.higherCut (D s) E) (Coordinate.value (Data.coord (D s)) a₀) (ownerFirst (D s) p) (ownerSecond (D s) p) (read_distinct (D s) p)
+local notation "LK" => RelativeKernelGlobalization.localKernel (Data.coord (D s)) (Data.higherCut (D s) E) (Coordinate.value (Data.coord (D s)) a₀) (ownerFirst (D s) p) (ownerSecond (D s) p) (read_distinct (D s) p)
+
+/-- The selected class has a single parent value on all native images. -/
+theorem local_parent (x y : LS) (hx : state (forget x) = b) (hy : state (forget y) = b) :
+    pr (toNative (D s) p hi ht hf o (forget x) hx) = pr (toNative (D s) p hi ht hf o (forget y) hy) := by
+  apply (parent_kernel D p hi ht hf o E hE href r _ _).mpr
+  rw [nativeOwner_toNative,nativeOwner_toNative]
+  exact ((D s).higherCut E).iseqv.trans
+    (((D s).higherCut E).iseqv.symm x.val.1.property) y.val.1.property
+
+include within in
+/-- On the fixed-state class, the refined native kernel is exactly the
+    largest kernel of the actual relative clone. -/
+theorem local_parentKernel (x y : LS) (hx : state (forget x) = b) (hy : state (forget y) = b) :
+    (LK).r x y ↔ (parentKernel Q C ht hf o pr).r
+      (toNative (D s) p hi ht hf o (forget x) hx) (toNative (D s) p hi ht hf o (forget y) hy) := by
+  have hk := localKernel_native (D s) p E href hi ht hf o a₀ hE within x y hx hy
+  exact ⟨fun h => ⟨hk.mp h,local_parent D p hi ht hf o E hE href r a₀ x y hx hy⟩,fun h => hk.mpr h.1⟩
+
+end
+end NspFormalization.RelativeLowerSlices
