@@ -1,5 +1,6 @@
 import NspFormalization.RelativeSupportOrbits
 import NspFormalization.RelativeArityCompactness
+import NspFormalization.RelativeNativeMatch
 
 namespace NspFormalization.RelativeResetDriver
 noncomputable section
@@ -226,5 +227,101 @@ theorem align_all_strict {f : Operation X 2} (hf : ListPreserving A f) (hc : Can
     (step s E hE href hstrict lower)
 
 end Actual
+section Native
+open RelativeKernelGlobalization RelativeSupportOrbits NativeSiteRecurrence
+open FinitarySiteTransport FinitaryImplications
+variable [Finite S] [DecidableEq S] [∀ t r, Finite (A.Colour t r)] [∀ t, Countable (X t)]
+
+/-- The actual pair-level rotation theorem. The rigid finite argument
+    is used only after its native common support and projection have
+    been derived from the genuine relative dichotomy. -/
+theorem native_pair (D : ∀ t, Data A t) (p : ExternalPair (D s))
+    (hi : Infinite (X s))
+    (ht : (full A).EdgeTransitive) (hfree : CutChain.ObstructionFree A)
+    (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E)
+    (href : Refines (D s).cut E) (o : X s)
+    (within : ∀ z : FineDomain (D s) p, E.r z.val.1 z.val.2)
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+    (hre : RecurrentRanks A)
+    {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+    (hforest : ∀ k : InfiniteKind A, Function.Injective (induced (pick k.val) f))
+    (lower : LowerAlign D E) :
+    PairRotation (D s) E o p := by
+  classical
+  let : Infinite (X s) := hi
+  let r := chooseParent D hi ht hfree E hE href
+  have hinj (t : S) : Function.Injective ((D t).coord.induced f ()) :=
+    (D t).induced_injective ht hfree hf hforest
+  rcases native_support_orbits D p hi ht hfree E hE href r o within hn hh hno hf hc hinj hforest lower hre
+    with easy | ⟨rigid,U,V,_,L,common⟩
+  · exact easy_pair (D s) E o p easy
+  · obtain ⟨j,hj,_,hk,hji,proj⟩ :=
+      RelativeNativeTransport.normalized_projecting (D s) p E hE href o hh hf hc hforest rigid
+    have hpin : j s (diagonal o) = o :=
+      hk s ⟨.inl ⟨rfl⟩⟩
+    let H := (D s).higherCut E
+    let inv := (D s).higherCut_invariant E href hE
+    let word := classWord H ((D s).coord.value o) (ownerFirst (D s) p)
+      (ownerSecond (D s) p) (read_distinct (D s) p)
+    have hrec : Recurrent (classClone (D s).coord H ((D s).coord.value o)) word :=
+      relative_recurrent (D s).coord H inv ((D s).coord.value o) hn hh hno hre word
+    obtain ⟨b,hb,hcy,sat⟩ := RelativeNativeMatch.rigid_finite_rule D p hi ht hfree E hE href r L o
+      within j hj hpin proj hji common hrec U V hh hno
+    exact finite_pair (D s) E o p hh hE href b hb hcy sat
+
+/-- All pair-level rotation tables are obtained under precisely the
+    strict lower alignment hypothesis. -/
+theorem native_step
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+    (hre : RecurrentRanks A)
+    {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+    (hforest : ∀ k : InfiniteKind A, Function.Injective (induced (pick k.val) f))
+    (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E)
+    (href : Refines (chooseData s hh hno).cut E)
+    (hstrict : ¬ Refines E (chooseData s hh hno).cut)
+    (lower : LowerAlign (fun t => chooseData t hh hno) E) :
+    PairStep hh hno s E := by
+  intro o p within
+  exact native_pair (fun t => chooseData t hh hno) p
+    (infinite_of_strict (chooseData s hh hno) E hstrict)
+    (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh)
+    E hE href o within hn hh hno hre hf hc hforest lower
+
+/-- The height induction on all original sorts is now discharged,
+    using a single actual common canonical binary operation. -/
+theorem alignment_of_common
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+    (hre : RecurrentRanks A)
+    {f : Operation X 2} (hf : ListPreserving A f) (hc : Canonical A f)
+    (hforest : ∀ k : InfiniteKind A, Function.Injective (induced (pick k.val) f)) :
+    ∀ (s : S) (E : Setoid (X s)), ColourInvariant (A.colour s s) E →
+      Refines (chooseData s hh hno).cut E → ¬ Refines E (chooseData s hh hno).cut →
+      HiddenSpokeRepresentatives.Aligns A E := by
+  apply align_all_strict hh hno hn hf hc hforest
+  intro s E hE href hstrict lower
+  exact native_step hn hh hno hre hf hc hforest E hE href hstrict lower
+
+/-- In the nonhard recurrent-ranks branch, every strict higher cut
+    above the selected actual bottom is aligned over all finite real
+    frames. No lower or higher alignment premise remains. -/
+theorem native_alignment
+    (hn : ∀ I : S → Type v, TriangleNormal A I)
+    (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
+    (hre : RecurrentRanks A) :
+    ∀ (s : S) (E : Setoid (X s)), ColourInvariant (A.colour s s) E →
+      Refines (chooseData s hh hno).cut E → ¬ Refines E (chooseData s hh hno).cut →
+      HiddenSpokeRepresentatives.Aligns A E := by
+  obtain ⟨f,hf,hc,hforest,_⟩ := NativeBottomFamily.common_of_recurrentRanks hh hno hre
+  exact alignment_of_common hn hh hno hre hf hc hforest
+
+end Native
+
 end
 end NspFormalization.RelativeResetDriver

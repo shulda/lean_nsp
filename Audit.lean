@@ -3412,3 +3412,7 @@ import NspFormalization
 #print axioms NspFormalization.RelativeResetDriver.PairStep
 #print axioms NspFormalization.RelativeResetDriver.reset_of_pairs
 #print axioms NspFormalization.RelativeResetDriver.align_all_strict
+#print axioms NspFormalization.RelativeResetDriver.native_pair
+#print axioms NspFormalization.RelativeResetDriver.native_step
+#print axioms NspFormalization.RelativeResetDriver.alignment_of_common
+#print axioms NspFormalization.RelativeResetDriver.native_alignment
