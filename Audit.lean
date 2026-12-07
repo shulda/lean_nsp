@@ -2684,3 +2684,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandUniform.adjacent_motion
 #print axioms NspFormalization.SafeBandUniform.adjacent_uniform
 #print axioms NspFormalization.SafeBandUniform.parent_uniform
+
+#print axioms NspFormalization.RelativeMatchedStabilizers.RefinedFix
+#print axioms NspFormalization.RelativeMatchedStabilizers.parent_forget
+#print axioms NspFormalization.RelativeMatchedStabilizers.parent_of_fix
+#print axioms NspFormalization.RelativeMatchedStabilizers.forget_classAction
+#print axioms NspFormalization.RelativeMatchedStabilizers.fix_iff_local
+#print axioms NspFormalization.RelativeMatchedStabilizers.lift_matched
+#print axioms NspFormalization.RelativeMatchedStabilizers.opposite_fix_iff
+#print axioms NspFormalization.RelativeMatchedStabilizers.straight_same
+#print axioms NspFormalization.RelativeMatchedStabilizers.straight_opposite
+#print axioms NspFormalization.RelativeMatchedStabilizers.opposite_state
+#print axioms NspFormalization.RelativeMatchedStabilizers.opposite_match
