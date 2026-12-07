@@ -2565,3 +2565,21 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeTransport.localCombine_forget
 #print axioms NspFormalization.RelativeNativeTransport.normalized_projecting
 #print axioms NspFormalization.RelativeNativeTransport.rotations_of_cyclic
+
+#print axioms NspFormalization.RelativeSupportAssembly.Pattern
+#print axioms NspFormalization.RelativeSupportAssembly.Agrees
+#print axioms NspFormalization.RelativeSupportAssembly.NativePattern
+#print axioms NspFormalization.RelativeSupportAssembly.agrees_iff_native
+#print axioms NspFormalization.RelativeSupportAssembly.nonroot_of_below
+#print axioms NspFormalization.RelativeSupportAssembly.HasPattern
+#print axioms NspFormalization.RelativeSupportAssembly.hasPattern_of_native
+#print axioms NspFormalization.RelativeSupportAssembly.state_onto
+#print axioms NspFormalization.RelativeSupportAssembly.Refined
+#print axioms NspFormalization.RelativeSupportAssembly.pad
+#print axioms NspFormalization.RelativeSupportAssembly.pad_parent
+#print axioms NspFormalization.RelativeSupportAssembly.pad_preserved
+#print axioms NspFormalization.RelativeSupportAssembly.pad_agrees
+#print axioms NspFormalization.RelativeSupportAssembly.ProjectsFirst
+#print axioms NspFormalization.RelativeSupportAssembly.pad_transfer
+#print axioms NspFormalization.RelativeSupportAssembly.pad_reflect
+#print axioms NspFormalization.RelativeSupportAssembly.common_pattern
