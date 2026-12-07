@@ -2114,3 +2114,16 @@ import NspFormalization
 #print axioms NspFormalization.OwnerOrderedKernel.Ordered
 #print axioms NspFormalization.OwnerOrderedKernel.ordered_of_injection
 #print axioms NspFormalization.OwnerOrderedKernel.ordered_of_recurrentRanks
+#print axioms NspFormalization.OwnerRootedSlices.OrbitCuts
+#print axioms NspFormalization.OwnerRootedSlices.real_frame_orbit
+#print axioms NspFormalization.OwnerRootedSlices.root_orbit
+#print axioms NspFormalization.OwnerRootedSlices.constant_orbit
+#print axioms NspFormalization.OwnerRootedSlices.inactive_packet_orbit
+#print axioms NspFormalization.OwnerRootedSlices.aligned_orbit
+#print axioms NspFormalization.OwnerRootedSlices.orbitCuts_move
+#print axioms NspFormalization.OwnerRootedSlices.stabilizer_root
+#print axioms NspFormalization.OwnerRootedSlices.stabilizer_encode
+#print axioms NspFormalization.OwnerRootedSlices.stabilizer_value
+#print axioms NspFormalization.OwnerRootedSlices.ancestor_stabilizer
+#print axioms NspFormalization.OwnerRootedSlices.ancestor_orbit
+#print axioms NspFormalization.OwnerRootedSlices.slice_of_base
