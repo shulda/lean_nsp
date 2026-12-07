@@ -3184,3 +3184,23 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandProjectedAP.family_labels
 #print axioms NspFormalization.SafeBandProjectedAP.family_maximal
 #print axioms NspFormalization.SafeBandProjectedAP.align_first
+
+#print axioms NspFormalization.RelativeArityCompactness.Tests
+#print axioms NspFormalization.RelativeArityCompactness.leftInput
+#print axioms NspFormalization.RelativeArityCompactness.rightInput
+#print axioms NspFormalization.RelativeArityCompactness.leftReal
+#print axioms NspFormalization.RelativeArityCompactness.rightReal
+#print axioms NspFormalization.RelativeArityCompactness.outputRead
+#print axioms NspFormalization.RelativeArityCompactness.outputColour
+#print axioms NspFormalization.RelativeArityCompactness.read_of_agrees
+#print axioms NspFormalization.RelativeArityCompactness.read_post
+#print axioms NspFormalization.RelativeArityCompactness.normalize
+#print axioms NspFormalization.RelativeArityCompactness.condition
+#print axioms NspFormalization.RelativeArityCompactness.finite_real
+#print axioms NspFormalization.RelativeArityCompactness.global_real
+#print axioms NspFormalization.RelativeArityCompactness.global_class
+#print axioms NspFormalization.RelativeArityCompactness.global_ternary
+#print axioms NspFormalization.RelativeArityCompactness.state_word
+#print axioms NspFormalization.RelativeArityCompactness.rotation_domain
+#print axioms NspFormalization.RelativeArityCompactness.rotations_of_hits
+#print axioms NspFormalization.RelativeArityCompactness.rotation_table
