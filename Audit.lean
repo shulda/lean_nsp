@@ -2463,3 +2463,14 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeTransport.opposite_kernel
 #print axioms NspFormalization.RelativeNativeTransport.native_test
 #print axioms NspFormalization.RelativeNativeTransport.native_dichotomy
+#print axioms NspFormalization.RelativeNativeTransport.canonical_choices
+#print axioms NspFormalization.RelativeNativeTransport.swapped_preserves_list
+#print axioms NspFormalization.RelativeNativeTransport.swapped_induced_injective
+#print axioms NspFormalization.RelativeNativeTransport.ownerCombine
+#print axioms NspFormalization.RelativeNativeTransport.ownerCombine_lift
+#print axioms NspFormalization.RelativeNativeTransport.owner_bit_table
+#print axioms NspFormalization.RelativeNativeTransport.owner_swap_state
+#print axioms NspFormalization.RelativeNativeTransport.forget_state
+#print axioms NspFormalization.RelativeNativeTransport.localCombine_forget
+#print axioms NspFormalization.RelativeNativeTransport.normalized_projecting
+#print axioms NspFormalization.RelativeNativeTransport.rotations_of_cyclic

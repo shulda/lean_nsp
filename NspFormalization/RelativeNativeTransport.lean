@@ -358,3 +358,263 @@ theorem native_dichotomy (inside : ∀ z : FineDomain D p, E.r z.val.1 z.val.2) 
 
 end
 end NspFormalization.RelativeNativeTransport
+
+namespace NspFormalization.RelativeNativeTransport
+noncomputable section
+open BinaryExtraction RelativeOperations CoordinateCharts CutGeometry
+open FinitaryImplications FinitarySiteTransport FinitaryOwnerTransport
+open RelativeKernelGlobalization NativeBottomFamily RelativeBottomSites
+open OwnerSupportStabilizers CanonicalCutOperations Cslib.Complexity
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+
+section Canonical
+variable (p : Word A) {f : Operation X 2}
+
+theorem canonical_choices (hf : ListPreserving A f) (hc : Canonical A f) (hp : Nonempty (Test p)) :
+    ∃ r : Fin 2, ∀ t : Test p, t.chooses f r := by
+  obtain ⟨test⟩ := hp
+  have tab (t : Test p) : colour A (t.output f) = colour A (test.output f) :=
+    hc p.s p.t _ _ _ _ (t.first_colour.trans test.first_colour.symm) (t.second_colour.trans test.second_colour.symm)
+  rcases test.chooses_some hf with h | h
+  · exact ⟨0,fun t => (tab t).trans h⟩
+  · exact ⟨1,fun t => (tab t).trans h⟩
+
+theorem swapped_preserves_list (hf : ListPreserving A f) : ListPreserving A (swapped f) := by
+  rw [swapped_eq_compose]
+  apply compose_preserves hf
+  intro i
+  rcases fin2_cases i with rfl | rfl
+  · exact projection_preserves 1
+  · rw [two_one]; exact projection_preserves 0
+
+theorem swapped_induced_injective (hf : ListPreserving A f) (k : InfiniteKind A)
+    (hi : Function.Injective (CanonicalCutOperations.induced (pick k.val) f)) :
+    Function.Injective (CanonicalCutOperations.induced (pick k.val) (swapped f)) := by
+  let c := pick k.val
+  have eq (x : Fin 2 → c.Point) : CanonicalCutOperations.induced c (swapped f) x =
+      CanonicalCutOperations.induced c f (two (x 1) (x 0)) := by
+    rw [swapped_eq_compose,CanonicalCutOperations.induced_compose c hf]
+    apply congrArg
+    funext i
+    rcases fin2_cases i with rfl | rfl
+    · exact CanonicalCutOperations.induced_projection c 1 x
+    · rw [two_one,two_one]; exact CanonicalCutOperations.induced_projection c 0 x
+  intro x y he
+  change CanonicalCutOperations.induced c (swapped f) x = CanonicalCutOperations.induced c (swapped f) y at he
+  rw [eq,eq] at he
+  have h := hi he
+  funext i
+  rcases fin2_cases i with rfl | rfl
+  · simpa only [two_one] using congrFun h 1
+  · exact congrFun h 0
+
+end Canonical
+
+variable {s : S} (D : Data A s) (p : ExternalPair D)
+local notation "OD" => OwnerDomain D p
+local notation "F" => fineWord D p
+local notation "U" => unrestrictedClone A
+
+def ownerCombine (f : Operation X 2) (hf : ListPreserving A f) (x y : OD) : OD :=
+  globalOp D.coord (ownerFirst D p) (ownerSecond D p) (read_distinct D p) f hf (two x y)
+
+theorem ownerCombine_lift (f : Operation X 2) (hf : ListPreserving A f) (x y : FineDomain D p) :
+    ownerCombine D p f hf (realToOwner D p x) (realToOwner D p y) =
+      realToOwner D p (combine U F f hf x y) := by
+  unfold combine ownerCombine
+  rw [realToOwner_op D p f hf]
+  congr 1
+  funext i
+  rcases fin2_cases i with rfl | rfl <;> simp
+
+theorem owner_bit_table (f : Operation X 2) (hf : ListPreserving A f) (r t : Fin 2)
+    (h0 : ∀ x : Test F, x.chooses f r) (h1 : ∀ x : Test (opposite F), x.chooses f t) (x y : OD) :
+    state (ownerCombine D p f hf x y) = if state x = state y then state x else
+      if state x = false then decide (r = 1) else decide (t = 0) := by
+  obtain ⟨x,rfl⟩ := realToOwner_surj D p x
+  obtain ⟨y,rfl⟩ := realToOwner_surj D p y
+  rw [ownerCombine_lift,realToOwner_state,realToOwner_state,realToOwner_state]
+  exact bit_table U F f hf r t h0 h1 x y
+
+theorem owner_swap_state (f : Operation X 2) (hf : ListPreserving A f) (x y : OD) :
+    state (ownerCombine D p (swapped f) (swapped_preserves_list hf) x y) =
+      state (ownerCombine D p f hf y x) := by
+  obtain ⟨x,rfl⟩ := realToOwner_surj D p x
+  obtain ⟨y,rfl⟩ := realToOwner_surj D p y
+  rw [ownerCombine_lift,ownerCombine_lift,realToOwner_state,realToOwner_state]
+  apply (state_eq _ _).mpr
+  exact (combine_colour U F (swapped f) (swapped_preserves_list hf) x y).trans
+    ((congrArg (colour A) (applyEdge_swapped f x.val y.val)).trans (combine_colour U F f hf y x).symm)
+
+variable (E : Setoid (X s)) (hE : ColourInvariant (A.colour s s) E) (href : Refines D.cut E) (a : X s)
+local notation "H" => D.higherCut E
+local notation "o" => D.coord.value a
+local notation "L" => classClone D.coord H o
+local notation "W" => classWord H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p)
+local notation "LS" => LocalSite H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p)
+local notation "forget" => RelativeKernelGlobalization.forget H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p)
+
+/-- Bits on the actual class palette are the same bits on the ambient
+    owner palette, including after applying local operations. -/
+theorem forget_state (x : LS) : state (forget x) = state x := rfl
+
+variable {f : Operation X 2} (hf : ListPreserving A f)
+variable (hpin : Pins (pairAssignment.{0,v,v} (a,a)) f)
+local notation "g" => D.coord.classInduced H o hf (D.higherCut_invariant E href hE) a rfl hpin
+local notation "hg" => D.coord.class_local H o hf (D.higherCut_invariant E href hE) a rfl hpin
+
+theorem localCombine_forget (x y : LS) :
+    forget (combine L W g hg x y) = ownerCombine D p f hf (forget x) (forget y) := by
+  have he := forget_op_agrees D.coord H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p) hf g hg (two x y)
+    (D.coord.class_agrees H o hf (D.higherCut_invariant E href hE) a rfl hpin _)
+    (D.coord.class_agrees H o hf (D.higherCut_invariant E href hE) a rfl hpin _)
+  unfold combine ownerCombine
+  rw [he]
+  congr 1
+  funext i
+  rcases fin2_cases i with rfl | rfl <;> simp
+
+variable (hh : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J)
+
+include hh hE href in
+/-- If the actual pair is rigid in the relative clone, normalize the
+    common fine-canonical injection and, if necessary, transpose it.
+    The result projects first on the entire ambient two-state owner
+    domain, not only on a chosen finite family of class tests. -/
+theorem normalized_projecting {j : Operation X 2} (hj : ListPreserving A j) (hc : Canonical A j)
+    (hi : ∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) j))
+    (rigid : ¬ MixedConstant L W) :
+    ∃ (f : Operation X 2) (hf : ListPreserving A f), Canonical A f ∧
+      Pins (pairAssignment.{0,v,v} (a,a)) f ∧
+      (∀ k : InfiniteKind A, Function.Injective (CanonicalCutOperations.induced (pick k.val) f)) ∧
+      ∀ x y : OD, state (ownerCombine D p f hf x y) = state x := by
+  obtain ⟨k,hk⟩ := ResetFrameFold.normalize (pairAssignment.{0,v,v} (a,a)) hj
+    (pairSlots_finite s s) (relocates_of_homogeneous hh)
+  let f := postcompose k j
+  have hf : ListPreserving A f := postcompose_preserves k hj
+  have hfc : Canonical A f := postcompose_canonical k hc
+  have hfi (q : InfiniteKind A) : Function.Injective (CanonicalCutOperations.induced (pick q.val) f) :=
+    postcompose_cut_injective (pick q.val) k (hi q)
+  obtain ⟨x,y,hxy⟩ := p.realizedFirst
+  obtain ⟨z,w,hzw⟩ := p.realizedSecond
+  have hp : Nonempty (Test F) := ⟨⟨(x,y),(z,w),hxy,hzw⟩⟩
+  obtain ⟨r,h0⟩ := canonical_choices F hf hfc hp
+  obtain ⟨t,h1⟩ := canonical_choices (opposite F) hf hfc (opposite_actual hp)
+  have tab := owner_bit_table D p f hf r t h0 h1
+  let lc := D.coord.classInduced H o hf (D.higherCut_invariant E href hE) a rfl hk
+  have hlc : (L).allowed 2 lc := D.coord.class_local H o hf (D.higherCut_invariant E href hE) a rfl hk
+  have localtab (x y : LS) : state (combine L W lc hlc x y) =
+      if state x = state y then state x else if state x = false then decide (r = 1) else decide (t = 0) := by
+    calc
+      state (combine L W lc hlc x y) = state (forget (combine L W lc hlc x y)) :=
+        (forget_state D p E a _).symm
+      _ = state (ownerCombine D p f hf (forget x) (forget y)) :=
+        congrArg state (localCombine_forget D p E hE href a hf hk x y)
+      _ = _ := by
+        have ht := tab (forget x) (forget y)
+        have hx := forget_state D p E a x
+        have hy := forget_state D p E a y
+        by_cases he : state x = state y
+        · have e := hx.trans (he.trans hy.symm)
+          rw [ite_eq_left e,hx] at ht
+          rw [ite_eq_left he]
+          exact ht
+        · have ne : state (forget x) ≠ state (forget y) := fun h => he (hx.symm.trans (h.trans hy))
+          rw [ite_eq_right ne] at ht
+          rw [ite_eq_right he]
+          by_cases h0 : state x = false
+          · have e := hx.trans h0
+            rw [ite_eq_left e] at ht
+            rw [ite_eq_left h0]
+            exact ht
+          · have ne : state (forget x) ≠ false := fun h => h0 (hx.symm.trans h)
+            rw [ite_eq_right ne] at ht
+            rw [ite_eq_right h0]
+            exact ht
+  rcases fin2_cases r with rfl | rfl <;> rcases fin2_cases t with rfl | rfl
+  · refine ⟨f,hf,hfc,hk,hfi,?_⟩
+    intro x y; rw [tab]; cases state x <;> cases state y <;> decide
+  · exfalso
+    apply rigid
+    refine ⟨lc,hlc,false,?_⟩
+    intro x y hn; rw [localtab,ite_eq_right hn]; cases state x <;> decide
+  · exfalso
+    apply rigid
+    refine ⟨lc,hlc,true,?_⟩
+    intro x y hn; rw [localtab,ite_eq_right hn]; cases state x <;> decide
+  · refine ⟨swapped f,swapped_preserves_list hf,swapped_canonical hfc,?_,fun q => swapped_induced_injective hf q (hfi q),?_⟩
+    · intro u i
+      have he : swapTuple (frameIndex (pairAssignment.{0,v,v} (a,a)) 2 u i) = frameIndex (pairAssignment.{0,v,v} (a,a)) 2 u i := by
+        funext q; rcases fin2_cases q with rfl | rfl <;> rfl
+      change f u (swapTuple (frameIndex _ 2 u i)) = _
+      rw [he]
+      exact hk u i
+    · intro x y
+      rw [owner_swap_state D p f hf,tab]; cases state y <;> cases state x <;> decide
+
+end
+end NspFormalization.RelativeNativeTransport
+
+namespace NspFormalization.RelativeNativeTransport
+noncomputable section
+open BinaryExtraction RelativeOperations CoordinateCharts CutGeometry
+open FinitaryImplications FinitarySiteTransport FinitaryOwnerTransport
+open RelativeKernelGlobalization NativeBottomFamily RelativeBottomSites
+universe v
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable {s : S} (D : Data A s) (p : ExternalPair D)
+variable (E : Setoid (X s)) (a : X s)
+local notation "H" => D.higherCut E
+local notation "o" => D.coord.value a
+local notation "L" => classClone D.coord H o
+local notation "W" => classWord H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p)
+local notation "LS" => LocalSite H o (ownerFirst D p) (ownerSecond D p) (read_distinct D p)
+
+/-- The uniform cyclic bit table supplies exactly the rotation input used
+    by native RESET. This handles the semilattice case and is also usable
+    after globalization in the rigid case. -/
+theorem rotations_of_cyclic (h : CyclicTable L W) :
+    ∃ d : A.Colour s s, (d = p.first ∨ d = p.second) ∧
+      ∃ f : Operation (fun _ : Unit => CutClass H o) 3,
+        (D.coord.classChart H o).Local (unrestrictedClone A) f ∧
+        ∀ x y : Fin 3 → CutClass H o,
+          ResetThreeTests.Rotations (ownerFirst D p) (ownerSecond D p)
+            (fun i => D.palette.colour () () (x i).val (y i).val) →
+          D.palette.colour () () (f () x).val (f () y).val = D.coord.read d := by
+  classical
+  obtain ⟨f,hf,w,_hi,hc,hw⟩ := h
+  let b := w (BooleanTerms.triple false false true)
+  let d := if b then p.second else p.first
+  refine ⟨d,?_,f,hf,?_⟩
+  · cases hb : b
+    · exact Or.inl (by simp [d,hb])
+    · exact Or.inr (by simp [d,hb])
+  intro x y hr
+  let c (i : Fin 3) := D.palette.colour () () (x i).val (y i).val
+  change ResetThreeTests.Rotations (ownerFirst D p) (ownerSecond D p) c at hr
+  have hin (i : Fin 3) : c i = ownerFirst D p ∨ c i = ownerSecond D p := by
+    rcases hr with h | h | h <;> rw [h] <;> rcases BooleanTerms.fin3_cases i with rfl | rfl | rfl <;> simp
+  let es (i : Fin 3) : LS := ⟨(x i,y i),hin i⟩
+  have he (i : Fin 3) : state (es i) = decide (c i = ownerSecond D p) := rfl
+  have hbits : ResetThreeTests.Rotations false true (fun i => state (es i)) := by
+    rcases hr with h | h | h
+    · left; funext i; rw [he,h]; rcases BooleanTerms.fin3_cases i with rfl | rfl | rfl <;> simp [read_distinct D p]
+    · right; left; funext i; rw [he,h]; rcases BooleanTerms.fin3_cases i with rfl | rfl | rfl <;> simp [read_distinct D p]
+    · right; right; funext i; rw [he,h]; rcases BooleanTerms.fin3_cases i with rfl | rfl | rfl <;> simp [read_distinct D p]
+  have hb : w (fun i => state (es i)) = b := by
+    rcases hbits with h | h | h
+    · rw [h]; rfl
+    · rw [h]; exact (hc false false true).symm
+    · rw [h]; exact ((hc false false true).trans (hc false true false)).symm
+  have hout : state (FinitarySiteTransport.op L W f hf es) = b := (hw es).trans hb
+  cases h : b
+  · have hcol := (state_false _).mp (hout.trans h)
+    change D.palette.colour () () (f () x).val (f () y).val = ownerFirst D p at hcol
+    simpa [d,h] using hcol
+  · have hcol := (state_true _).mp (hout.trans h)
+    change D.palette.colour () () (f () x).val (f () y).val = ownerSecond D p at hcol
+    simpa [d,h] using hcol
+
+end
+end NspFormalization.RelativeNativeTransport
