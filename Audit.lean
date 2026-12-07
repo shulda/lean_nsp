@@ -3397,3 +3397,18 @@ import NspFormalization
 #print axioms NspFormalization.RelativeNativeMatch.owner_other_bit
 #print axioms NspFormalization.RelativeNativeMatch.finite_of_aligned
 #print axioms NspFormalization.RelativeNativeMatch.rigid_finite_rule
+
+#print axioms NspFormalization.RelativeResetDriver.internal_pair
+#print axioms NspFormalization.RelativeResetDriver.PairRotation
+#print axioms NspFormalization.RelativeResetDriver.easy_pair
+#print axioms NspFormalization.RelativeResetDriver.finite_pair
+#print axioms NspFormalization.RelativeResetDriver.tables_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.infinite_of_strict
+#print axioms NspFormalization.RelativeResetDriver.cutColours
+#print axioms NspFormalization.RelativeResetDriver.mem_cutColours
+#print axioms NspFormalization.RelativeResetDriver.cutColours_subset
+#print axioms NspFormalization.RelativeResetDriver.strict_rank
+#print axioms NspFormalization.RelativeResetDriver.height_induction
+#print axioms NspFormalization.RelativeResetDriver.PairStep
+#print axioms NspFormalization.RelativeResetDriver.reset_of_pairs
+#print axioms NspFormalization.RelativeResetDriver.align_all_strict
