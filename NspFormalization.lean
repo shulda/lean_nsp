@@ -382,3 +382,5 @@ import NspFormalization.TernaryObstructionTransport
 import NspFormalization.RelativeNativeSupportFibre
 
 import NspFormalization.SafeBandCorrespondence
+
+import NspFormalization.RelativeGlobalCancellation

@@ -3078,3 +3078,16 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandCorrespondence.native_baseCover
 #print axioms NspFormalization.SafeBandCorrespondence.localBands
 #print axioms NspFormalization.SafeBandCorrespondence.classified_baseLabels
+
+#print axioms NspFormalization.RelativeGlobalCancellation.finite_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.coordinate_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.global_compose
+#print axioms NspFormalization.RelativeGlobalCancellation.iterated_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_diagonal
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_state
+#print axioms NspFormalization.RelativeGlobalCancellation.enhanced_lift
+#print axioms NspFormalization.RelativeGlobalCancellation.readWord
+#print axioms NspFormalization.RelativeGlobalCancellation.support_op
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_positions
+#print axioms NspFormalization.RelativeGlobalCancellation.AlignedInputs
+#print axioms NspFormalization.RelativeGlobalCancellation.cancel_ordered
