@@ -2869,3 +2869,15 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandPlacementFamily.moved_then
 #print axioms NspFormalization.SafeBandPlacementFamily.place_list
 #print axioms NspFormalization.SafeBandPlacementFamily.place_family
+
+#print axioms NspFormalization.SupportFibreTransport.cut_move_iff
+#print axioms NspFormalization.SupportFibreTransport.domain_move_iff
+#print axioms NspFormalization.SupportFibreTransport.code_transport
+#print axioms NspFormalization.SupportFibreTransport.fixes_of_induces
+#print axioms NspFormalization.SupportFibreTransport.simultaneous
+#print axioms NspFormalization.SupportFibreTransport.weak_class_closed
+#print axioms NspFormalization.SupportFibreTransport.weakClassInduced
+#print axioms NspFormalization.SupportFibreTransport.weak_class_agrees
+#print axioms NspFormalization.SupportFibreTransport.weak_class_local
+#print axioms NspFormalization.SupportFibreTransport.weak_diag_of_point
+#print axioms NspFormalization.SupportFibreTransport.reverse_swap
