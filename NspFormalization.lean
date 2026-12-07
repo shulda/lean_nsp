@@ -360,3 +360,5 @@ import NspFormalization.RelativePatternPackaging
 import NspFormalization.SafeBandAlignment
 
 import NspFormalization.RelativeMatchedStabilizers
+
+import NspFormalization.SafeBandAlignmentFamily
