@@ -506,3 +506,7 @@ import NspFormalization.HierarchicalBaseAlignment
 import NspFormalization.FineOrbitFinitePartitions
 
 import NspFormalization.FinePacketCrossEdit
+
+import NspFormalization.HierarchicalProjectedAmalgamation
+
+import NspFormalization.FineRootedRefinementIndex
