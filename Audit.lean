@@ -4938,3 +4938,35 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalSelfCuts.exists_all_class_orders
 #print axioms NspFormalization.HierarchicalSelfCuts.read_equality
 #print axioms NspFormalization.HierarchicalSelfCuts.readSetoid
+
+#print axioms NspFormalization.FineEdgeMatchedIndex.fineAction
+#print axioms NspFormalization.FineEdgeMatchedIndex.fine_transitive
+#print axioms NspFormalization.FineEdgeMatchedIndex.point_eq
+#print axioms NspFormalization.FineEdgeMatchedIndex.left_read
+#print axioms NspFormalization.FineEdgeMatchedIndex.right_read
+#print axioms NspFormalization.FineEdgeMatchedIndex.full_left
+#print axioms NspFormalization.FineEdgeMatchedIndex.full_right
+#print axioms NspFormalization.FineEdgeMatchedIndex.matched_unary
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.ownerFix
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.mixedFix
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.pair_le_mixed
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.hidden_real_cut
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.owner_orbit_le_two
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.fixed_owner_index
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.algebraic_owner_index
+
+#print axioms NspFormalization.HierarchicalSelfRankKit.native_cut_kit
+#print axioms NspFormalization.HierarchicalSelfRankKit.cut_kit
+#print axioms NspFormalization.HierarchicalSelfRankKit.allowed_iff_rank
+#print axioms NspFormalization.HierarchicalSelfRankKit.atlas_safe_data
+#print axioms NspFormalization.HierarchicalSelfRankKit.native_safe_data
+#print axioms NspFormalization.HierarchicalSelfRankKit.safe_data
+#print axioms NspFormalization.HierarchicalSelfRankKit.exists_kit
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_allowed
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_maximal
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_rank
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_profile
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_flip
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_transversal
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_square
+#print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_exterior
