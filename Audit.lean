@@ -4636,3 +4636,13 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalProjectionMatch.target_child
 #print axioms NspFormalization.HierarchicalProjectionMatch.root_target_domain
 #print axioms NspFormalization.HierarchicalProjectionMatch.root_target_child
+
+#print axioms NspFormalization.HierarchicalDescendantAlignment.level
+#print axioms NspFormalization.HierarchicalDescendantAlignment.TiedAt
+#print axioms NspFormalization.HierarchicalDescendantAlignment.Tied
+#print axioms NspFormalization.HierarchicalDescendantAlignment.strict_not_tied_at
+#print axioms NspFormalization.HierarchicalDescendantAlignment.common_parent
+#print axioms NspFormalization.HierarchicalDescendantAlignment.strict_below_tied
+#print axioms NspFormalization.HierarchicalDescendantAlignment.coherent_tied
+#print axioms NspFormalization.HierarchicalChartAlignment.LocalMatch
+#print axioms NspFormalization.HierarchicalChartAlignment.align_local

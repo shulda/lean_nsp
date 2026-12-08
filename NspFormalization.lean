@@ -498,3 +498,6 @@ import NspFormalization.FineOrbitIndex
 import NspFormalization.FineTableMinorityPromotion
 
 import NspFormalization.HierarchicalProjectionMatch
+
+import NspFormalization.HierarchicalDescendantAlignment
+import NspFormalization.HierarchicalChartAlignment
