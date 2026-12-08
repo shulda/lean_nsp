@@ -488,5 +488,7 @@ import NspFormalization.HierarchicalProjectionReadout
 
 import NspFormalization.FineTableMinorityRealRows
 
+import NspFormalization.FineTableMinorityGlobal
+
 import NspFormalization.HierarchicalLocalNormalization
 import NspFormalization.HierarchicalNormalization
