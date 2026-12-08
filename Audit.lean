@@ -4657,3 +4657,20 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalBaseAlignment.normalized_edit
 #print axioms NspFormalization.HierarchicalBaseAlignment.native_align_step
 #print axioms NspFormalization.HierarchicalBaseAlignment.align_base
+
+#print axioms NspFormalization.FineRootedRefinementIndex.external_identified
+#print axioms NspFormalization.FineRootedRefinementIndex.card_le_two_of_cover
+#print axioms NspFormalization.FineRootedRefinementIndex.bottom_cover
+#print axioms NspFormalization.FineRootedRefinementIndex.refinement_le_two
+#print axioms NspFormalization.FineRootedRefinementIndex.frameSubgroup
+#print axioms NspFormalization.FineRootedRefinementIndex.rootAction
+#print axioms NspFormalization.FineRootedRefinementIndex.root_transitive
+#print axioms NspFormalization.FineRootedRefinementIndex.rootInvariant_of_action
+#print axioms NspFormalization.FineRootedRefinementIndex.rooted_index_le_two
+#print axioms NspFormalization.FineRootedRefinementIndex.rooted_twoIndex
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_le
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrameInclusion
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range_index
+#print axioms NspFormalization.FineRootedRefinementIndex.finite_frame_image_power
