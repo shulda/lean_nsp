@@ -3896,3 +3896,21 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandRetainedTransfer.selected_pair_return
 #print axioms NspFormalization.SafeBandRetainedTransfer.disjoint_site_recurrence
 #print axioms NspFormalization.SafeBandRetainedTransfer.selected_site_recurrence
+
+#print axioms NspFormalization.SafeBandTiedCycle.cycleLabel
+#print axioms NspFormalization.SafeBandTiedCycle.cycleLabel_conv
+#print axioms NspFormalization.SafeBandTiedCycle.cycleLabel_triangle
+#print axioms NspFormalization.SafeBandTiedCycle.cycleLabels
+#print axioms NspFormalization.SafeBandTiedCycle.cycle_admissible
+#print axioms NspFormalization.SafeBandTiedCycle.cycle_realize
+#print axioms NspFormalization.SafeBandTiedCycle.Block
+#print axioms NspFormalization.SafeBandTiedCycle.blockAssign
+#print axioms NspFormalization.SafeBandTiedCycle.blockSlot
+#print axioms NspFormalization.SafeBandTiedCycle.blockFinite
+#print axioms NspFormalization.SafeBandTiedCycle.blockPair
+#print axioms NspFormalization.SafeBandTiedCycle.signed_pair
+#print axioms NspFormalization.SafeBandTiedCycle.tied_visible
+#print axioms NspFormalization.SafeBandTiedCycle.transfer_label
+#print axioms NspFormalization.SafeBandTiedCycle.tied_cycle
+#print axioms NspFormalization.SafeBandTiedCycle.tied_pair_return
+#print axioms NspFormalization.SafeBandTiedCycle.tied_site_recurrence
