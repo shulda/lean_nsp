@@ -522,3 +522,4 @@ import NspFormalization.StandardPairLiftCompiler
 import NspFormalization.HierarchicalListReduction
 
 import NspFormalization.HierarchicalSelfRecurrence
+import NspFormalization.FineEdgeIntersectionAlgebraicity
