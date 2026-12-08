@@ -432,3 +432,6 @@ import NspFormalization.PacketNativeActive
 import NspFormalization.SafeBandSelectedLists
 import NspFormalization.InactiveSupportReadout
 import NspFormalization.SafeBandRetainedTransfer
+
+import NspFormalization.InactiveNativeTransport
+import NspFormalization.InactiveCommonPattern
