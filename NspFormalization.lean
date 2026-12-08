@@ -499,4 +499,9 @@ import NspFormalization.FineTableMinorityPromotion
 
 import NspFormalization.HierarchicalProjectionMatch
 
+import NspFormalization.HierarchicalDescendantAlignment
+import NspFormalization.HierarchicalChartAlignment
+import NspFormalization.HierarchicalBaseAlignment
+
+import NspFormalization.FineOrbitFinitePartitions
 import NspFormalization.FinePacketCrossEdit
