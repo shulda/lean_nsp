@@ -4459,3 +4459,34 @@ import NspFormalization
 #print axioms NspFormalization.FineTableMinorityGlobal.minority_step
 #print axioms NspFormalization.FineTableMinorityGlobal.minority_family
 #print axioms NspFormalization.FineTableMinorityGlobal.minority_global
+
+#print axioms NspFormalization.FineTableMinorityRealRows.RealRows
+#print axioms NspFormalization.FineTableMinorityRealRows.realized_row
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_nonempty
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_surj
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_move
+#print axioms NspFormalization.FineTableMinorityRealRows.inverse
+#print axioms NspFormalization.FineTableMinorityRealRows.move_inverse
+#print axioms NspFormalization.FineTableMinorityRealRows.inverse_move
+#print axioms NspFormalization.FineTableMinorityRealRows.moveEquiv
+#print axioms NspFormalization.FineTableMinorityRealRows.combined
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_preserves
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_keeps
+#print axioms NspFormalization.FineTableMinorityRealRows.combinedEdges
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_eval
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_colour
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_align
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_repeated
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_combine
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_moveEquiv
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_moveEquiv_inv
+#print axioms NspFormalization.FineTableMinorityRealRows.moveEquiv_transitive
+#print axioms NspFormalization.FineTableMinorityRealRows.compact_constant
+
+#print axioms NspFormalization.FineTableMinorityPromotion.flexible
+#print axioms NspFormalization.FineTableMinorityPromotion.moves
+#print axioms NspFormalization.FineTableMinorityPromotion.three_constant
+#print axioms NspFormalization.FineTableMinorityPromotion.minority_global_native
+#print axioms NspFormalization.FineTableMinorityPromotion.CanonicalPromoted
+#print axioms NspFormalization.FineTableMinorityPromotion.finish_promotion
+#print axioms NspFormalization.FineTableMinorityPromotion.native_canonical_promotion
