@@ -4440,3 +4440,22 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalBottomAlgebraicity.base_value_iff
 #print axioms NspFormalization.HierarchicalBottomAlgebraicity.proper_base_value_iff
 #print axioms NspFormalization.HierarchicalBottomAlgebraicity.real_base_value_iff
+
+#print axioms NspFormalization.FineTableMinorityGlobal.NoFiniteWords
+#print axioms NspFormalization.FineTableMinorityGlobal.FineEdge
+#print axioms NspFormalization.FineTableMinorityGlobal.moveEdge
+#print axioms NspFormalization.FineTableMinorityGlobal.NoFiniteEdges
+#print axioms NspFormalization.FineTableMinorityGlobal.edgeAt
+#print axioms NspFormalization.FineTableMinorityGlobal.replaceEdge
+#print axioms NspFormalization.FineTableMinorityGlobal.replaceEdge_self
+#print axioms NspFormalization.FineTableMinorityGlobal.replaceEdge_move
+#print axioms NspFormalization.FineTableMinorityGlobal.finite_slice_trivial
+#print axioms NspFormalization.FineTableMinorityGlobal.noFiniteWords_of_edges
+#print axioms NspFormalization.FineTableMinorityGlobal.refinementClass
+#print axioms NspFormalization.FineTableMinorityGlobal.PowerTwoWords
+#print axioms NspFormalization.FineTableMinorityGlobal.tie_index
+#print axioms NspFormalization.FineTableMinorityGlobal.ThreeConstant
+#print axioms NspFormalization.FineTableMinorityGlobal.not_injective_two
+#print axioms NspFormalization.FineTableMinorityGlobal.minority_step
+#print axioms NspFormalization.FineTableMinorityGlobal.minority_family
+#print axioms NspFormalization.FineTableMinorityGlobal.minority_global
