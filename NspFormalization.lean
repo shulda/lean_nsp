@@ -466,3 +466,6 @@ import NspFormalization.HierarchicalPlacementMotion
 import NspFormalization.FineTableDistinctMinor
 
 import NspFormalization.HierarchicalLevelPlacement
+
+import NspFormalization.FineTableMajorityAggregation
+import NspFormalization.FineTableDistinctRepair
