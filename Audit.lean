@@ -4636,3 +4636,24 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalProjectionMatch.target_child
 #print axioms NspFormalization.HierarchicalProjectionMatch.root_target_domain
 #print axioms NspFormalization.HierarchicalProjectionMatch.root_target_child
+
+#print axioms NspFormalization.HierarchicalDescendantAlignment.level
+#print axioms NspFormalization.HierarchicalDescendantAlignment.TiedAt
+#print axioms NspFormalization.HierarchicalDescendantAlignment.Tied
+#print axioms NspFormalization.HierarchicalDescendantAlignment.strict_not_tied_at
+#print axioms NspFormalization.HierarchicalDescendantAlignment.common_parent
+#print axioms NspFormalization.HierarchicalDescendantAlignment.strict_below_tied
+#print axioms NspFormalization.HierarchicalDescendantAlignment.coherent_tied
+#print axioms NspFormalization.HierarchicalChartAlignment.LocalMatch
+#print axioms NspFormalization.HierarchicalChartAlignment.align_local
+
+#print axioms NspFormalization.HierarchicalBaseAlignment.ChartMatch
+#print axioms NspFormalization.HierarchicalBaseAlignment.align_type
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrictLabels
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict_layout
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict_project
+#print axioms NspFormalization.HierarchicalBaseAlignment.visible_inside
+#print axioms NspFormalization.HierarchicalBaseAlignment.normalized_edit
+#print axioms NspFormalization.HierarchicalBaseAlignment.native_align_step
+#print axioms NspFormalization.HierarchicalBaseAlignment.align_base
