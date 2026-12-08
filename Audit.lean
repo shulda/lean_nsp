@@ -3437,3 +3437,26 @@ import NspFormalization
 #print axioms NspFormalization.RelativeResetDriver.native_step
 #print axioms NspFormalization.RelativeResetDriver.alignment_of_common
 #print axioms NspFormalization.RelativeResetDriver.native_alignment
+
+#print axioms NspFormalization.PacketLocalMinority.generated_minority_of_disjoint
+#print axioms NspFormalization.PacketLocalMinority.rep_domain
+#print axioms NspFormalization.PacketLocalMinority.rep_mate
+#print axioms NspFormalization.PacketLocalMinority.rep_injective
+#print axioms NspFormalization.PacketLocalMinority.phase_rep
+#print axioms NspFormalization.PacketLocalMinority.rep_phase
+#print axioms NspFormalization.PacketLocalMinority.packet_closed
+#print axioms NspFormalization.PacketLocalMinority.rule_reads
+#print axioms NspFormalization.PacketLocalMinority.rule_selfDual
+#print axioms NspFormalization.PacketLocalMinority.rule_idempotent
+#print axioms NspFormalization.PacketLocalMinority.rule_induces
+#print axioms NspFormalization.PacketLocalMinority.pinned_minority_of_disjoint
+#print axioms NspFormalization.PacketLocalMinority.origin_pin
+#print axioms NspFormalization.PacketLocalMinority.nand_invariant
+#print axioms NspFormalization.PacketLocalMinority.nand_nonempty
+#print axioms NspFormalization.PacketLocalMinority.nand_preserved_of_no_minority
+#print axioms NspFormalization.PacketLocalMinority.nand_pp
+#print axioms NspFormalization.PacketLocalMinority.constraints_iff
+#print axioms NspFormalization.PacketLocalMinority.domain_relabel
+#print axioms NspFormalization.PacketLocalMinority.backward_preserves
+#print axioms NspFormalization.PacketLocalMinority.nae_of_nand
+#print axioms NspFormalization.PacketLocalMinority.pinned_minority
