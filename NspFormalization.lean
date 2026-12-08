@@ -419,3 +419,7 @@ import NspFormalization.PacketStateTransport
 
 import NspFormalization.SafeBandDisjointAge
 import NspFormalization.PacketPinAlignment
+
+import NspFormalization.PacketRealClass
+import NspFormalization.SafeBandSelfDiagram
+import NspFormalization.PacketRelativeEnhancement
