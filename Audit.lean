@@ -4910,3 +4910,11 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalRankCoverage.all_coverage
 #print axioms NspFormalization.HierarchicalRankCoverage.all_recurrent
 #print axioms NspFormalization.HierarchicalRankCoverage.all_limit_reducible_recurrent
+#print axioms NspFormalization.FineEdgeMatchedIndex.fineAction
+#print axioms NspFormalization.FineEdgeMatchedIndex.fine_transitive
+#print axioms NspFormalization.FineEdgeMatchedIndex.point_eq
+#print axioms NspFormalization.FineEdgeMatchedIndex.left_read
+#print axioms NspFormalization.FineEdgeMatchedIndex.right_read
+#print axioms NspFormalization.FineEdgeMatchedIndex.full_left
+#print axioms NspFormalization.FineEdgeMatchedIndex.full_right
+#print axioms NspFormalization.FineEdgeMatchedIndex.matched_unary
