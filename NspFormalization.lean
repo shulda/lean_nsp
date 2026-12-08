@@ -412,3 +412,7 @@ import NspFormalization.NativeInactiveSites
 import NspFormalization.SafeBandSelfRefinement
 
 import NspFormalization.PacketLocalMinority
+
+import NspFormalization.SafeBandSelfComparison
+
+import NspFormalization.PacketStateTransport
