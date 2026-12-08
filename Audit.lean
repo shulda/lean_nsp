@@ -3754,3 +3754,8 @@ import NspFormalization
 #print axioms NspFormalization.PacketRelativeEnhancement.class_rule_of_alignment
 #print axioms NspFormalization.PacketRelativeEnhancement.packet_rule
 #print axioms NspFormalization.PacketRelativeEnhancement.class_rule_of_universal
+
+#print axioms NspFormalization.PacketUniformMinority.word_eq
+#print axioms NspFormalization.PacketUniformMinority.class_step
+#print axioms NspFormalization.PacketUniformMinority.class_minority
+#print axioms NspFormalization.PacketUniformMinority.native_uniform_minority
