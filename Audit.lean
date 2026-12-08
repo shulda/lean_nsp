@@ -4819,3 +4819,24 @@ import NspFormalization
 
 #print axioms NspFormalization.FineOrbitPairedPackets.paired_packet_finite
 #print axioms NspFormalization.FineOrbitPairedPackets.native_noFiniteWords
+
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.asData
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.AlgValues
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.alg_move
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.algPerm
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.algHom
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.finite_cover
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.alg_iff_finite_index
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.algEquiv
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.frame_map_unique
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.alg_cut_bound
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.SupportFibre
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_fibre_bound
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.supportHom
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_finite
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_target_power
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_image_power
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_kernel_iff
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.support_kernel_index_power
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.frame_in_kernel
+#print axioms NspFormalization.FineEdgeAlgebraicSupport.relative_index_support_factor

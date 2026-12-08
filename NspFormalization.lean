@@ -517,3 +517,5 @@ import NspFormalization.HierarchicalAgeLimit
 import NspFormalization.FineEdgeFiniteEndpoint
 
 import NspFormalization.FineOrbitPairedPackets
+
+import NspFormalization.FineEdgeAlgebraicSupport
