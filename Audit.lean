@@ -4910,3 +4910,10 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalRankCoverage.all_coverage
 #print axioms NspFormalization.HierarchicalRankCoverage.all_recurrent
 #print axioms NspFormalization.HierarchicalRankCoverage.all_limit_reducible_recurrent
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.ownerFix
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.mixedFix
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.pair_le_mixed
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.hidden_real_cut
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.owner_orbit_le_two
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.fixed_owner_index
+#print axioms NspFormalization.FineEdgeHiddenSliceIndex.algebraic_owner_index
