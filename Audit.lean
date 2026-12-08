@@ -3507,3 +3507,21 @@ import NspFormalization
 #print axioms NspFormalization.NativeInactiveSites.selectedProjection
 #print axioms NspFormalization.NativeInactiveSites.selectedCuts
 #print axioms NspFormalization.NativeInactiveSites.selected_ordered
+
+#print axioms NspFormalization.SafeBandSelfRefinement.TiedSquares
+#print axioms NspFormalization.SafeBandSelfRefinement.strict_converse
+#print axioms NspFormalization.SafeBandSelfRefinement.safe_profile
+#print axioms NspFormalization.SafeBandSelfRefinement.safe_maximal
+#print axioms NspFormalization.SafeBandSelfRefinement.tiedSquares_of_cut
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_tied
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_strict
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_realized
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_converse
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_tied_left
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_triangle
+#print axioms NspFormalization.SafeBandSelfRefinement.refineSelf_exterior
+#print axioms NspFormalization.SafeBandSelfRefinement.safe_pair_profile
+#print axioms NspFormalization.SafeBandSelfRefinement.safe_pair_good
+#print axioms NspFormalization.SafeBandSelfRefinement.native_reference_tied
+#print axioms NspFormalization.SafeBandSelfRefinement.native_reference_squares

@@ -408,3 +408,5 @@ import NspFormalization.RelativeResetDriver
 import NspFormalization.SafeBandComparisonAges
 
 import NspFormalization.NativeInactiveSites
+
+import NspFormalization.SafeBandSelfRefinement
