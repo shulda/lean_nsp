@@ -4007,6 +4007,17 @@ import NspFormalization
 #print axioms NspFormalization.InactiveFamilyPins.cyclic_of_aligned
 #print axioms NspFormalization.InactiveGlobalCyclic.native_inactive
 
+#print axioms NspFormalization.HierarchicalCoordinateStatus.factor_alternatives
+#print axioms NspFormalization.HierarchicalCoordinateStatus.agrees_up
+#print axioms NspFormalization.HierarchicalCoordinateStatus.reference_map_tie
+#print axioms NspFormalization.HierarchicalCoordinateStatus.reference_status
+#print axioms NspFormalization.HierarchicalCoordinateStatus.canonical_status
+#print axioms NspFormalization.HierarchicalCoordinateStatus.canonical_status_invariant
+#print axioms NspFormalization.HierarchicalCoordinateStatus.root_reference_status
+#print axioms NspFormalization.HierarchicalCoordinateStatus.root_status
+#print axioms NspFormalization.HierarchicalCoordinateStatus.strict_parent_unique
+#print axioms NspFormalization.HierarchicalCoordinateStatus.root_proper_disjoint
+
 #print axioms NspFormalization.RecurrentPairTables.finite_transitive
 #print axioms NspFormalization.RecurrentPairTables.finiteCode
 #print axioms NspFormalization.RecurrentPairTables.finite_pair

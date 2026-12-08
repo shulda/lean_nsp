@@ -450,4 +450,6 @@ import NspFormalization.InactiveAlignment
 import NspFormalization.InactiveFamilyPins
 import NspFormalization.InactiveGlobalCyclic
 
+import NspFormalization.HierarchicalCoordinateStatus
+
 import NspFormalization.RecurrentPairTables
