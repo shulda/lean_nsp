@@ -478,4 +478,8 @@ import NspFormalization.HierarchicalCoherentAvoidance
 import NspFormalization.FineTableMinorityThreeOutput
 
 import NspFormalization.HierarchicalAncestorSchedule
+
+import NspFormalization.MinorityProjectionClassification
+import NspFormalization.MinorityTiePermutations
+
 import NspFormalization.HierarchicalBottomAlgebraicity
