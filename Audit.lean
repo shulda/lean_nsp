@@ -4970,3 +4970,9 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_transversal
 #print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_square
 #print axioms NspFormalization.HierarchicalSelfRankKit.Kit.oriented_exterior
+#print axioms NspFormalization.FineEdgeResidualIndex.nonread_index
+#print axioms NspFormalization.FineEdgeResidualIndex.pair_twoIndex
+#print axioms NspFormalization.FineEdgeResidualIndex.native_powerTwoEdges
+#print axioms NspFormalization.FineEdgeResidualIndex.native_powerTwoEdgeRelations
+#print axioms NspFormalization.FineEdgeResidualIndex.native_powerTwoWords
+#print axioms NspFormalization.FineEdgeResidualIndex.native_canonical_promotion
