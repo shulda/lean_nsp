@@ -3845,3 +3845,16 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandComparisonReturns.oneChild_self_returns
 #print axioms NspFormalization.SafeBandComparisonReturns.selected_self_returns
 #print axioms NspFormalization.SafeBandComparisonReturns.disjoint_self_returns
+
+#print axioms NspFormalization.SafeBandSelectedLists.selectedMask
+#print axioms NspFormalization.SafeBandSelectedLists.selected_exact
+#print axioms NspFormalization.SafeBandSelectedLists.selected_reducible
+#print axioms NspFormalization.SafeBandSelectedLists.selected_nonhard
+#print axioms NspFormalization.SafeBandSelectedLists.finite_role_identity
+#print axioms NspFormalization.SafeBandSelectedLists.close_forward_all
+#print axioms NspFormalization.SafeBandSelectedLists.returns_of_forward_all
+#print axioms NspFormalization.SafeBandSelectedLists.all_point_recurrence
+#print axioms NspFormalization.SafeBandSelectedLists.model_point_recurrence
+#print axioms NspFormalization.SafeBandSelectedLists.visible_point_recurrence
+#print axioms NspFormalization.SafeBandSelectedLists.disjoint_point_recurrence
+#print axioms NspFormalization.SafeBandSelectedLists.selected_point_recurrence
