@@ -436,3 +436,6 @@ import NspFormalization.InactiveNativeTransport
 import NspFormalization.InactiveCommonPattern
 import NspFormalization.SafeBandTiedCycle
 import NspFormalization.InactiveOrbitCode
+
+import NspFormalization.InactiveReferenceRule
+import NspFormalization.InactiveSupportOrbits
