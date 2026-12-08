@@ -441,3 +441,7 @@ import NspFormalization.SafeBandRetainedOrbitals
 
 import NspFormalization.InactiveReferenceRule
 import NspFormalization.InactiveSupportOrbits
+
+import NspFormalization.InactiveAlignment
+import NspFormalization.InactiveFamilyPins
+import NspFormalization.InactiveGlobalCyclic
