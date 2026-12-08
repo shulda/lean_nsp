@@ -423,3 +423,6 @@ import NspFormalization.PacketPinAlignment
 import NspFormalization.PacketRealClass
 import NspFormalization.SafeBandSelfDiagram
 import NspFormalization.PacketRelativeEnhancement
+import NspFormalization.PacketActivePairs
+import NspFormalization.PacketUniformMinority
+import NspFormalization.SafeBandComparisonLists
