@@ -457,3 +457,6 @@ import NspFormalization.RecurrentPairTables
 import NspFormalization.HierarchicalBracketAvoidance
 
 import NspFormalization.FineTableMinors
+
+import NspFormalization.FineTableRowAggregation
+import NspFormalization.FineTableBinaryPromotion
