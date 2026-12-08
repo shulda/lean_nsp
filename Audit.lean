@@ -4552,3 +4552,11 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalNormalization.project_visible
 #print axioms NspFormalization.HierarchicalNormalization.retains_maximal
 #print axioms NspFormalization.HierarchicalNormalization.normalize_retains
+
+#print axioms NspFormalization.FineTableMinorityPromotion.flexible
+#print axioms NspFormalization.FineTableMinorityPromotion.moves
+#print axioms NspFormalization.FineTableMinorityPromotion.three_constant
+#print axioms NspFormalization.FineTableMinorityPromotion.minority_global_native
+#print axioms NspFormalization.FineTableMinorityPromotion.CanonicalPromoted
+#print axioms NspFormalization.FineTableMinorityPromotion.finish_promotion
+#print axioms NspFormalization.FineTableMinorityPromotion.native_canonical_promotion

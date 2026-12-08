@@ -492,3 +492,5 @@ import NspFormalization.FineTableMinorityGlobal
 
 import NspFormalization.HierarchicalLocalNormalization
 import NspFormalization.HierarchicalNormalization
+
+import NspFormalization.FineTableMinorityPromotion
