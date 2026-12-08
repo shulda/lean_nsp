@@ -4065,3 +4065,24 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalBracketAvoidance.protect_canonical
 #print axioms NspFormalization.HierarchicalBracketAvoidance.protect_root
 #print axioms NspFormalization.HierarchicalBracketAvoidance.avoid_protected_family
+
+#print axioms NspFormalization.HierarchicalPlacementMotion.common_maps
+#print axioms NspFormalization.HierarchicalPlacementMotion.earlier_owner
+#print axioms NspFormalization.HierarchicalPlacementMotion.earlier_chart
+#print axioms NspFormalization.HierarchicalPlacementMotion.earlier_root
+#print axioms NspFormalization.HierarchicalPlacementMotion.LocalMove
+#print axioms NspFormalization.HierarchicalPlacementMotion.KeepsReadout
+#print axioms NspFormalization.HierarchicalPlacementMotion.disjoint_move
+#print axioms NspFormalization.HierarchicalPlacementMotion.moved_parent
+#print axioms NspFormalization.HierarchicalPlacementMotion.move_keeps_owner
+#print axioms NspFormalization.HierarchicalPlacementMotion.move_keeps_chart
+#print axioms NspFormalization.HierarchicalPlacementMotion.move_keeps_root
+#print axioms NspFormalization.HierarchicalPlacementMotion.InChart
+#print axioms NspFormalization.HierarchicalPlacementMotion.Frame
+#print axioms NspFormalization.HierarchicalPlacementMotion.frame
+#print axioms NspFormalization.HierarchicalPlacementMotion.finite_frame
+#print axioms NspFormalization.HierarchicalPlacementMotion.BandDisplay
+#print axioms NspFormalization.HierarchicalPlacementMotion.place_family
+#print axioms NspFormalization.HierarchicalPlacementMotion.CommonPlacement
+#print axioms NspFormalization.HierarchicalPlacementMotion.canonical_place_family
+#print axioms NspFormalization.HierarchicalPlacementMotion.root_place_family
