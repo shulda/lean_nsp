@@ -510,3 +510,5 @@ import NspFormalization.FinePacketCrossEdit
 import NspFormalization.HierarchicalProjectedAmalgamation
 
 import NspFormalization.FineRootedRefinementIndex
+
+import NspFormalization.FineOrbitPairedPackets

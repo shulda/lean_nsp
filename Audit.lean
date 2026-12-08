@@ -4758,3 +4758,6 @@ import NspFormalization
 #print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range
 #print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range_index
 #print axioms NspFormalization.FineRootedRefinementIndex.finite_frame_image_power
+
+#print axioms NspFormalization.FineOrbitPairedPackets.paired_packet_finite
+#print axioms NspFormalization.FineOrbitPairedPackets.native_noFiniteWords
