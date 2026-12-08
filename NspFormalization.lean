@@ -500,3 +500,7 @@ import NspFormalization.FineTableMinorityPromotion
 import NspFormalization.HierarchicalProjectionMatch
 
 import NspFormalization.FinePacketCrossEdit
+
+import NspFormalization.FineOrbitFinitePartitions
+
+import NspFormalization.FineOrbitPairedPackets
