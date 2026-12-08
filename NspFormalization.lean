@@ -484,4 +484,8 @@ import NspFormalization.MinorityTiePermutations
 
 import NspFormalization.HierarchicalBottomAlgebraicity
 
+import NspFormalization.HierarchicalProjectionReadout
+
+import NspFormalization.FineTableMinorityRealRows
+
 import NspFormalization.FineTableMinorityGlobal
