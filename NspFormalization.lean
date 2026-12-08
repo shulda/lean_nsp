@@ -473,6 +473,9 @@ import NspFormalization.FineTableDistinctRepair
 import NspFormalization.FineTableAffineFibres
 
 import NspFormalization.HierarchicalLevelPreservation
+import NspFormalization.HierarchicalCoherentAvoidance
+
+import NspFormalization.FineTableMinorityThreeOutput
 
 import NspFormalization.MinorityProjectionClassification
 import NspFormalization.MinorityTiePermutations
