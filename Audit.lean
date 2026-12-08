@@ -3981,3 +3981,28 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalRankReadout.parent_kind_of_kernel
 #print axioms NspFormalization.HierarchicalRankReadout.parent_map_exists
 #print axioms NspFormalization.HierarchicalRankReadout.canonical_strict_same_kind
+
+#print axioms NspFormalization.HierarchicalCommonChild.matched_tie
+#print axioms NspFormalization.HierarchicalCommonChild.reference_child_map
+#print axioms NspFormalization.HierarchicalCommonChild.common_child
+#print axioms NspFormalization.HierarchicalCommonChild.canonical_child_parent
+
+#print axioms NspFormalization.InactiveAlignment.support_op
+#print axioms NspFormalization.InactiveAlignment.cancel_positions
+#print axioms NspFormalization.InactiveAlignment.cancel_ordered
+#print axioms NspFormalization.InactiveAlignment.matched_project
+#print axioms NspFormalization.InactiveAlignment.pair_alignment
+#print axioms NspFormalization.InactiveAlignment.family_alignment
+#print axioms NspFormalization.InactiveAlignment.hitCondition
+#print axioms NspFormalization.InactiveAlignment.global_hits
+#print axioms NspFormalization.InactiveFamilyPins.ordered_of_agrees
+#print axioms NspFormalization.InactiveFamilyPins.reversed_of_points
+#print axioms NspFormalization.InactiveFamilyPins.reverse_compose
+#print axioms NspFormalization.InactiveFamilyPins.reversed_opposite
+#print axioms NspFormalization.InactiveFamilyPins.distinct_family
+#print axioms NspFormalization.InactiveFamilyPins.moved_read
+#print axioms NspFormalization.InactiveFamilyPins.reference_moves
+#print axioms NspFormalization.InactiveFamilyPins.moved_fibres
+#print axioms NspFormalization.InactiveFamilyPins.common_family
+#print axioms NspFormalization.InactiveFamilyPins.cyclic_of_aligned
+#print axioms NspFormalization.InactiveGlobalCyclic.native_inactive
