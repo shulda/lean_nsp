@@ -3830,6 +3830,21 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandComparisonLists.disjoint_reducible
 #print axioms NspFormalization.SafeBandComparisonLists.visible_nonhard
 #print axioms NspFormalization.SafeBandComparisonLists.disjoint_nonhard
+
+#print axioms NspFormalization.SafeBandComparisonReturns.matching_symmetric
+#print axioms NspFormalization.SafeBandComparisonReturns.short_return
+#print axioms NspFormalization.SafeBandComparisonReturns.transfer_return
+#print axioms NspFormalization.SafeBandComparisonReturns.selected_returns
+#print axioms NspFormalization.SafeBandComparisonReturns.disjoint_display
+#print axioms NspFormalization.SafeBandComparisonReturns.disjoint_returns
+#print axioms NspFormalization.SafeBandComparisonReturns.visible_transport
+#print axioms NspFormalization.SafeBandComparisonReturns.visible_display
+#print axioms NspFormalization.SafeBandComparisonReturns.visible_cycle_display
+#print axioms NspFormalization.SafeBandComparisonReturns.visible_returns
+#print axioms NspFormalization.SafeBandComparisonReturns.RetainedRecurrent
+#print axioms NspFormalization.SafeBandComparisonReturns.oneChild_self_returns
+#print axioms NspFormalization.SafeBandComparisonReturns.selected_self_returns
+#print axioms NspFormalization.SafeBandComparisonReturns.disjoint_self_returns
 #print axioms NspFormalization.PacketNativeActive.exists_uniform
 #print axioms NspFormalization.PacketNativeActive.native_left
 #print axioms NspFormalization.PacketNativeActive.native_right
