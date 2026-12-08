@@ -4017,3 +4017,15 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalCoordinateStatus.root_status
 #print axioms NspFormalization.HierarchicalCoordinateStatus.strict_parent_unique
 #print axioms NspFormalization.HierarchicalCoordinateStatus.root_proper_disjoint
+
+#print axioms NspFormalization.RecurrentPairTables.finite_transitive
+#print axioms NspFormalization.RecurrentPairTables.finiteCode
+#print axioms NspFormalization.RecurrentPairTables.finite_pair
+#print axioms NspFormalization.RecurrentPairTables.mixed_no_test
+#print axioms NspFormalization.RecurrentPairTables.mixed_no_test_converse
+#print axioms NspFormalization.RecurrentPairTables.finiteOp_preserves
+#print axioms NspFormalization.RecurrentPairTables.finite_cyclic
+#print axioms NspFormalization.RecurrentPairTables.cyclic_nonprojection
+#print axioms NspFormalization.RecurrentPairTables.table_nonprojection
+#print axioms NspFormalization.RecurrentPairTables.infinite_cyclic
+#print axioms NspFormalization.RecurrentPairTables.all_pairs
