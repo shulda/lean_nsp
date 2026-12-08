@@ -457,3 +457,5 @@ import NspFormalization.RecurrentPairTables
 import NspFormalization.HierarchicalBracketAvoidance
 
 import NspFormalization.FineTableMinors
+
+import NspFormalization.FineTableDistinctMinor
