@@ -469,3 +469,5 @@ import NspFormalization.HierarchicalLevelPlacement
 
 import NspFormalization.FineTableMajorityAggregation
 import NspFormalization.FineTableDistinctRepair
+
+import NspFormalization.FineTableAffineFibres

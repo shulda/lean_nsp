@@ -4227,3 +4227,22 @@ import NspFormalization
 #print axioms NspFormalization.FineTableDistinctRepair.majority_step
 #print axioms NspFormalization.FineTableDistinctRepair.majority_family
 #print axioms NspFormalization.FineTableDistinctRepair.majority_global
+
+#print axioms NspFormalization.FineTableAffineFibres.parity
+#print axioms NspFormalization.FineTableAffineFibres.Affine
+#print axioms NspFormalization.FineTableAffineFibres.parity_cancel
+#print axioms NspFormalization.FineTableAffineFibres.parity_equal
+#print axioms NspFormalization.FineTableAffineFibres.Fibre
+#print axioms NspFormalization.FineTableAffineFibres.fibre_infinite
+#print axioms NspFormalization.FineTableAffineFibres.differing_rows
+#print axioms NspFormalization.FineTableAffineFibres.Invariant
+#print axioms NspFormalization.FineTableAffineFibres.NoFinitePartition
+#print axioms NspFormalization.FineTableAffineFibres.infinite_of_nonconstant
+#print axioms NspFormalization.FineTableAffineFibres.outputPair
+#print axioms NspFormalization.FineTableAffineFibres.Rows
+#print axioms NspFormalization.FineTableAffineFibres.keeps_reads
+#print axioms NspFormalization.FineTableAffineFibres.rows_affine
+#print axioms NspFormalization.FineTableAffineFibres.rows_move
+#print axioms NspFormalization.FineTableAffineFibres.seed_mem
+#print axioms NspFormalization.FineTableAffineFibres.actual_rows_infinite
+#print axioms NspFormalization.FineTableAffineFibres.actual_differing_rows
