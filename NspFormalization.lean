@@ -513,3 +513,7 @@ import NspFormalization.FineRootedRefinementIndex
 
 import NspFormalization.HierarchicalCopiedAge
 import NspFormalization.HierarchicalAgeLimit
+
+import NspFormalization.FineEdgeFiniteEndpoint
+
+import NspFormalization.FineOrbitPairedPackets
