@@ -4336,3 +4336,26 @@ import NspFormalization
 #print axioms NspFormalization.FineTableMinorityThreeOutput.three_output_of_infinite
 #print axioms NspFormalization.FineTableMinorityThreeOutput.three_output_of_noFinitePartition
 #print axioms NspFormalization.FineTableMinorityThreeOutput.uniform_or_three_output
+
+#print axioms NspFormalization.FineTableMinorityRealRows.RealRows
+#print axioms NspFormalization.FineTableMinorityRealRows.realized_row
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_nonempty
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_surj
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_move
+#print axioms NspFormalization.FineTableMinorityRealRows.inverse
+#print axioms NspFormalization.FineTableMinorityRealRows.move_inverse
+#print axioms NspFormalization.FineTableMinorityRealRows.inverse_move
+#print axioms NspFormalization.FineTableMinorityRealRows.moveEquiv
+#print axioms NspFormalization.FineTableMinorityRealRows.combined
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_preserves
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_keeps
+#print axioms NspFormalization.FineTableMinorityRealRows.combinedEdges
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_eval
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_colour
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_align
+#print axioms NspFormalization.FineTableMinorityRealRows.combined_repeated
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_combine
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_moveEquiv
+#print axioms NspFormalization.FineTableMinorityRealRows.rows_moveEquiv_inv
+#print axioms NspFormalization.FineTableMinorityRealRows.moveEquiv_transitive
+#print axioms NspFormalization.FineTableMinorityRealRows.compact_constant

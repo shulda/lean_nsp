@@ -476,3 +476,5 @@ import NspFormalization.HierarchicalLevelPreservation
 import NspFormalization.HierarchicalCoherentAvoidance
 
 import NspFormalization.FineTableMinorityThreeOutput
+
+import NspFormalization.FineTableMinorityRealRows
