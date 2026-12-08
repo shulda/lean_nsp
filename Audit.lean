@@ -4999,3 +4999,17 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalSelfFineLift.one_copy_normal
 #print axioms NspFormalization.HierarchicalSelfFineLift.projected_self_normal
 #print axioms NspFormalization.HierarchicalSelfFineLift.full_limit
+#print axioms NspFormalization.FineCertificateRestriction.realized_colour
+#print axioms NspFormalization.FineCertificateRestriction.retract_val
+#print axioms NspFormalization.FineCertificateRestriction.eval_eq
+#print axioms NspFormalization.FineCertificateRestriction.sat_forget
+#print axioms NspFormalization.FineCertificateRestriction.passes_realized
+#print axioms NspFormalization.FineCertificateRestriction.passes_retract
+#print axioms NspFormalization.FineCertificateRestriction.raw_sat_iff
+#print axioms NspFormalization.FineCertificateRestriction.dense_sat_iff
+#print axioms NspFormalization.FineCertificateRestriction.dense_mem_iff
+#print axioms NspFormalization.FineCertificateRestriction.reject_not_mem
+#print axioms NspFormalization.FineCertificateRestriction.compile_mem_iff
+#print axioms NspFormalization.FineCertificateRestriction.compileTotal_mem_iff
+#print axioms NspFormalization.FineCertificateRestriction.compileTotal_correct
+#print axioms NspFormalization.FineCertificateRestriction.polyTimeReducible
