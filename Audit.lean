@@ -3972,3 +3972,12 @@ import NspFormalization
 #print axioms NspFormalization.InactiveSupportOrbits.selected_orbits
 #print axioms NspFormalization.InactiveSupportOrbits.native_orbits
 #print axioms NspFormalization.InactiveSupportOrbits.selected_local_cyclic
+
+#print axioms NspFormalization.HierarchicalRankReadout.lower_unique
+#print axioms NspFormalization.HierarchicalRankReadout.interval_unique
+#print axioms NspFormalization.HierarchicalRankReadout.participating_rank
+#print axioms NspFormalization.HierarchicalRankReadout.strict_pair_rank
+#print axioms NspFormalization.HierarchicalRankReadout.strict_same_kernel
+#print axioms NspFormalization.HierarchicalRankReadout.parent_kind_of_kernel
+#print axioms NspFormalization.HierarchicalRankReadout.parent_map_exists
+#print axioms NspFormalization.HierarchicalRankReadout.canonical_strict_same_kind
