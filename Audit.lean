@@ -4758,3 +4758,25 @@ import NspFormalization
 #print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range
 #print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range_index
 #print axioms NspFormalization.FineRootedRefinementIndex.finite_frame_image_power
+
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.asData
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.orbitEquiv
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.orbit_index
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.orbit_nonempty
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.power_of_small
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.card_le_two_of_unique
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.pairFix
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.pairFrame
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.pairFrame_mem
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.bottom_orbit_le_two
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_sort_orbit_le_two
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_real_orbit_power
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_pair_index_power
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.pairFix_edge
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.leftHom
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.rightHom
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_edge_class
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_class_refinement_power
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.unaryFrame_eq
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.one_finite_endpoint_power
+#print axioms NspFormalization.FineEdgeFiniteEndpoint.finite_endpoint_refinement_power
