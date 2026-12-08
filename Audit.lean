@@ -3830,3 +3830,7 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandComparisonLists.disjoint_reducible
 #print axioms NspFormalization.SafeBandComparisonLists.visible_nonhard
 #print axioms NspFormalization.SafeBandComparisonLists.disjoint_nonhard
+#print axioms NspFormalization.PacketNativeActive.exists_uniform
+#print axioms NspFormalization.PacketNativeActive.native_left
+#print axioms NspFormalization.PacketNativeActive.native_right
+#print axioms NspFormalization.PacketNativeActive.native_active
