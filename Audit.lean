@@ -4646,3 +4646,14 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalDescendantAlignment.coherent_tied
 #print axioms NspFormalization.HierarchicalChartAlignment.LocalMatch
 #print axioms NspFormalization.HierarchicalChartAlignment.align_local
+
+#print axioms NspFormalization.HierarchicalBaseAlignment.ChartMatch
+#print axioms NspFormalization.HierarchicalBaseAlignment.align_type
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrictLabels
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict_layout
+#print axioms NspFormalization.HierarchicalBaseAlignment.restrict_project
+#print axioms NspFormalization.HierarchicalBaseAlignment.visible_inside
+#print axioms NspFormalization.HierarchicalBaseAlignment.normalized_edit
+#print axioms NspFormalization.HierarchicalBaseAlignment.native_align_step
+#print axioms NspFormalization.HierarchicalBaseAlignment.align_base
