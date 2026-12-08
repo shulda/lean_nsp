@@ -426,3 +426,5 @@ import NspFormalization.PacketRelativeEnhancement
 import NspFormalization.PacketActivePairs
 import NspFormalization.PacketUniformMinority
 import NspFormalization.SafeBandComparisonLists
+
+import NspFormalization.SafeBandComparisonReturns
