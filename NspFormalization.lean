@@ -513,3 +513,6 @@ import NspFormalization.FineRootedRefinementIndex
 
 import NspFormalization.HierarchicalCopiedAge
 import NspFormalization.HierarchicalAgeLimit
+
+import NspFormalization.StandardPairLiftCompiler
+import NspFormalization.HierarchicalListReduction
