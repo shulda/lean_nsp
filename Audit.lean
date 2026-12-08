@@ -4976,3 +4976,26 @@ import NspFormalization
 #print axioms NspFormalization.FineEdgeResidualIndex.native_powerTwoEdgeRelations
 #print axioms NspFormalization.FineEdgeResidualIndex.native_powerTwoWords
 #print axioms NspFormalization.FineEdgeResidualIndex.native_canonical_promotion
+
+#print axioms NspFormalization.HierarchicalSelfFineLift.exists_orders
+#print axioms NspFormalization.HierarchicalSelfFineLift.compatible_exists
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.visible
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.hidden
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.pair
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.pair_cut
+#print axioms NspFormalization.HierarchicalSelfFineLift.exists_refinement
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.pair_at
+#print axioms NspFormalization.HierarchicalSelfFineLift.order_eq_iff
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.converse
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.identity_iff
+#print axioms NspFormalization.HierarchicalSelfFineLift.below_total
+#print axioms NspFormalization.HierarchicalSelfFineLift.exists_maximal_hidden
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.triangle_max
+#print axioms NspFormalization.HierarchicalSelfFineLift.strict_swap
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.triangle
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.labels_slot
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.admissible
+#print axioms NspFormalization.HierarchicalSelfFineLift.Refinement.realize
+#print axioms NspFormalization.HierarchicalSelfFineLift.one_copy_normal
+#print axioms NspFormalization.HierarchicalSelfFineLift.projected_self_normal
+#print axioms NspFormalization.HierarchicalSelfFineLift.full_limit
