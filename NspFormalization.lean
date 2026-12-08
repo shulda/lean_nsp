@@ -536,3 +536,4 @@ import NspFormalization.FineEdgeHiddenSliceIndex
 
 import NspFormalization.HierarchicalSelfRankKit
 import NspFormalization.FineEdgeResidualIndex
+import NspFormalization.FineTableWNUBridge
