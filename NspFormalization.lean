@@ -417,4 +417,7 @@ import NspFormalization.SafeBandSelfComparison
 
 import NspFormalization.PacketStateTransport
 
+import NspFormalization.SafeBandDisjointAge
+import NspFormalization.PacketPinAlignment
+
 import NspFormalization.PacketRealClass
