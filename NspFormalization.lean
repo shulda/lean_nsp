@@ -416,3 +416,5 @@ import NspFormalization.PacketLocalMinority
 import NspFormalization.SafeBandSelfComparison
 
 import NspFormalization.PacketStateTransport
+
+import NspFormalization.SafeBandDisjointAge

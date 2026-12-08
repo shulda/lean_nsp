@@ -3595,3 +3595,24 @@ import NspFormalization
 #print axioms NspFormalization.PacketStateTransport.matched_read_nontrivial
 #print axioms NspFormalization.PacketStateTransport.native_transport
 #print axioms NspFormalization.PacketStateTransport.native_common_cut
+
+#print axioms NspFormalization.SafeBandDisjointAge.normalize_preserving
+#print axioms NspFormalization.SafeBandDisjointAge.DisjointParents
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_match
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_move
+#print axioms NspFormalization.SafeBandDisjointAge.align_copied
+#print axioms NspFormalization.SafeBandDisjointAge.separate_disjoint
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_pair_maximal
+#print axioms NspFormalization.SafeBandDisjointAge.amalgam_disjoint
+#print axioms NspFormalization.SafeBandDisjointAge.DisjointIndex
+#print axioms NspFormalization.SafeBandDisjointAge.disjointModel
+#print axioms NspFormalization.SafeBandDisjointAge.disjointEmpty
+#print axioms NspFormalization.SafeBandDisjointAge.disjointImage
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_amalgam
+#print axioms NspFormalization.SafeBandDisjointAge.disjointAge
+#print axioms NspFormalization.SafeBandDisjointAge.disjointHereditary
+#print axioms NspFormalization.SafeBandDisjointAge.ExactDisjointAge
+#print axioms NspFormalization.SafeBandDisjointAge.disjointLimit
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_lift
+#print axioms NspFormalization.SafeBandDisjointAge.disjoint_realize
+#print axioms NspFormalization.SafeBandDisjointAge.canonical_disjointLimit
