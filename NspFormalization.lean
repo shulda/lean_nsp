@@ -538,3 +538,8 @@ import NspFormalization.HierarchicalSelfRankKit
 import NspFormalization.FineEdgeResidualIndex
 
 import NspFormalization.HierarchicalSelfFineLift
+
+import NspFormalization.FineTableWNUBridge
+import NspFormalization.FineCertificateRestriction
+
+import NspFormalization.ProjectedOwnerReadout
