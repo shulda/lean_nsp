@@ -430,3 +430,5 @@ import NspFormalization.SafeBandComparisonLists
 import NspFormalization.SafeBandComparisonReturns
 import NspFormalization.PacketNativeActive
 import NspFormalization.SafeBandSelectedLists
+
+import NspFormalization.SafeBandRetainedTransfer
