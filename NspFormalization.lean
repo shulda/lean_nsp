@@ -455,3 +455,5 @@ import NspFormalization.HierarchicalCoordinateStatus
 import NspFormalization.RecurrentPairTables
 
 import NspFormalization.HierarchicalBracketAvoidance
+
+import NspFormalization.FineTableMinors
