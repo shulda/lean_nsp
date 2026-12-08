@@ -506,3 +506,5 @@ import NspFormalization.HierarchicalBaseAlignment
 import NspFormalization.FineOrbitFinitePartitions
 
 import NspFormalization.FinePacketCrossEdit
+
+import NspFormalization.HierarchicalCopiedAge
