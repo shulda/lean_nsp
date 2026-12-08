@@ -4169,3 +4169,23 @@ import NspFormalization
 #print axioms NspFormalization.FineTableDistinctMinor.substitute_preserves_word
 #print axioms NspFormalization.FineTableDistinctMinor.substitute_forces_repetition
 #print axioms NspFormalization.FineTableDistinctMinor.distinct_repair
+
+#print axioms NspFormalization.FineTableMajorityAggregation.KeepsUniform.refl
+#print axioms NspFormalization.FineTableMajorityAggregation.KeepsUniform.trans
+#print axioms NspFormalization.FineTableMajorityAggregation.compact_uniform
+#print axioms NspFormalization.FineTableMajorityAggregation.majority_repeated
+#print axioms NspFormalization.FineTableMajorityAggregation.agrees_majority
+#print axioms NspFormalization.FineTableMajorityAggregation.merge_preserves
+#print axioms NspFormalization.FineTableMajorityAggregation.edge_merge
+#print axioms NspFormalization.FineTableMajorityAggregation.merge_rule
+#print axioms NspFormalization.FineTableMajorityAggregation.merge_uniform
+#print axioms NspFormalization.FineTableMajorityAggregation.merge_hits
+#print axioms NspFormalization.FineTableMajorityAggregation.finite_majority
+#print axioms NspFormalization.FineTableMajorityAggregation.majority_word
+#print axioms NspFormalization.FineTableDistinctRepair.uniform_iff
+#print axioms NspFormalization.FineTableDistinctRepair.realized_wordPair
+#print axioms NspFormalization.FineTableDistinctRepair.reduce_or_agrees
+#print axioms NspFormalization.FineTableDistinctRepair.keepsUniform_pairs
+#print axioms NspFormalization.FineTableDistinctRepair.majority_step
+#print axioms NspFormalization.FineTableDistinctRepair.majority_family
+#print axioms NspFormalization.FineTableDistinctRepair.majority_global
