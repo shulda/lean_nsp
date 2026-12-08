@@ -526,3 +526,7 @@ import NspFormalization.HierarchicalSelfRecurrence
 import NspFormalization.FineEdgeAlgebraicSupport
 
 import NspFormalization.HierarchicalRankCoverage
+
+import NspFormalization.FineEdgeIntersectionAlgebraicity
+
+import NspFormalization.HierarchicalSelfCuts
