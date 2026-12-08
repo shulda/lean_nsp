@@ -478,3 +478,4 @@ import NspFormalization.HierarchicalCoherentAvoidance
 import NspFormalization.FineTableMinorityThreeOutput
 
 import NspFormalization.HierarchicalAncestorSchedule
+import NspFormalization.HierarchicalBottomAlgebraicity
