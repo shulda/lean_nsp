@@ -543,3 +543,6 @@ import NspFormalization.FineTableWNUBridge
 import NspFormalization.FineCertificateRestriction
 
 import NspFormalization.ProjectedOwnerReadout
+
+import NspFormalization.FiniteTermTheorem
+import NspFormalization.FineTableSiggers
