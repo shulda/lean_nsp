@@ -3548,3 +3548,22 @@ import NspFormalization
 #print axioms NspFormalization.PacketLocalMinority.backward_preserves
 #print axioms NspFormalization.PacketLocalMinority.nae_of_nand
 #print axioms NspFormalization.PacketLocalMinority.pinned_minority
+
+#print axioms NspFormalization.SafeBandSelfComparison.liftedCut
+#print axioms NspFormalization.SafeBandSelfComparison.lifted_invariant
+#print axioms NspFormalization.SafeBandSelfComparison.lifted_read
+#print axioms NspFormalization.SafeBandSelfComparison.lifted_adjacent
+#print axioms NspFormalization.SafeBandSelfComparison.lifted_floor
+#print axioms NspFormalization.SafeBandSelfComparison.parent_return
+#print axioms NspFormalization.SafeBandSelfComparison.selectedOfTop
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.tie
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.sameSide
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.menu
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.squares
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.triangles
+#print axioms NspFormalization.SafeBandSelfComparison.Agreement.safe
+#print axioms NspFormalization.SafeBandSelfComparison.native_agreement
+#print axioms NspFormalization.SafeBandSelfComparison.exists_reref
+#print axioms NspFormalization.SafeBandSelfComparison.canonical_selfInputs
+#print axioms NspFormalization.SafeBandSelfComparison.root_selfInputs
