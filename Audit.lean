@@ -3981,3 +3981,8 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalRankReadout.parent_kind_of_kernel
 #print axioms NspFormalization.HierarchicalRankReadout.parent_map_exists
 #print axioms NspFormalization.HierarchicalRankReadout.canonical_strict_same_kind
+
+#print axioms NspFormalization.HierarchicalCommonChild.matched_tie
+#print axioms NspFormalization.HierarchicalCommonChild.reference_child_map
+#print axioms NspFormalization.HierarchicalCommonChild.common_child
+#print axioms NspFormalization.HierarchicalCommonChild.canonical_child_parent
