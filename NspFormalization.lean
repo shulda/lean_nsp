@@ -449,3 +449,5 @@ import NspFormalization.HierarchicalCommonChild
 import NspFormalization.InactiveAlignment
 import NspFormalization.InactiveFamilyPins
 import NspFormalization.InactiveGlobalCyclic
+
+import NspFormalization.RecurrentPairTables
