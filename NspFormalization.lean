@@ -464,3 +464,5 @@ import NspFormalization.FineTableBinaryPromotion
 import NspFormalization.HierarchicalPlacementMotion
 
 import NspFormalization.FineTableDistinctMinor
+
+import NspFormalization.HierarchicalLevelPlacement
