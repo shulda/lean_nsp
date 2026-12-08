@@ -453,3 +453,5 @@ import NspFormalization.InactiveGlobalCyclic
 import NspFormalization.HierarchicalCoordinateStatus
 
 import NspFormalization.RecurrentPairTables
+
+import NspFormalization.FineTableMinors
