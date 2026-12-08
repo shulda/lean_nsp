@@ -543,3 +543,4 @@ import NspFormalization.FineTableWNUBridge
 import NspFormalization.FineCertificateRestriction
 
 import NspFormalization.ProjectedOwnerReadout
+import NspFormalization.FineWNUCertificate
