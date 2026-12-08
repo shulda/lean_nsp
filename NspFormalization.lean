@@ -493,4 +493,8 @@ import NspFormalization.FineTableMinorityGlobal
 import NspFormalization.HierarchicalLocalNormalization
 import NspFormalization.HierarchicalNormalization
 
+import NspFormalization.FineOrbitIndex
+
+import NspFormalization.FineTableMinorityPromotion
+
 import NspFormalization.HierarchicalProjectionMatch
