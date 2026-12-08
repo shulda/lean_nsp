@@ -517,3 +517,8 @@ import NspFormalization.HierarchicalAgeLimit
 import NspFormalization.FineEdgeFiniteEndpoint
 
 import NspFormalization.FineOrbitPairedPackets
+
+import NspFormalization.StandardPairLiftCompiler
+import NspFormalization.HierarchicalListReduction
+
+import NspFormalization.HierarchicalSelfRecurrence
