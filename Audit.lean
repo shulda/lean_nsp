@@ -4718,6 +4718,47 @@ import NspFormalization
 #print axioms NspFormalization.FinePacketCrossEdit.separated_right
 #print axioms NspFormalization.FinePacketCrossEdit.paired_trivial_of_fibres
 
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.Union
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.unionAssignment
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.unionLabels
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.union_eligible
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.move_edit
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.move_normalized
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.move_match
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.baseLabels
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.base_eligible
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.labels_compatible
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.rootLevel
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.properLevel
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.place_shared
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.includeSide
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.side
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.sideEdge
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.side_project
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.edit_preserves_eq
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.Amalgam
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.finite_union
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.normalize_union
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.amalgamate_shared
+#print axioms NspFormalization.HierarchicalProjectedAmalgamation.amalgamate_indexed
+
+#print axioms NspFormalization.FineRootedRefinementIndex.external_identified
+#print axioms NspFormalization.FineRootedRefinementIndex.card_le_two_of_cover
+#print axioms NspFormalization.FineRootedRefinementIndex.bottom_cover
+#print axioms NspFormalization.FineRootedRefinementIndex.refinement_le_two
+#print axioms NspFormalization.FineRootedRefinementIndex.frameSubgroup
+#print axioms NspFormalization.FineRootedRefinementIndex.rootAction
+#print axioms NspFormalization.FineRootedRefinementIndex.root_transitive
+#print axioms NspFormalization.FineRootedRefinementIndex.rootInvariant_of_action
+#print axioms NspFormalization.FineRootedRefinementIndex.rooted_index_le_two
+#print axioms NspFormalization.FineRootedRefinementIndex.rooted_twoIndex
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_le
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrameInclusion
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range
+#print axioms NspFormalization.FineRootedRefinementIndex.addFrame_range_index
+#print axioms NspFormalization.FineRootedRefinementIndex.finite_frame_image_power
+
 #print axioms NspFormalization.HierarchicalCopiedAge.pairProject_hidden
 #print axioms NspFormalization.HierarchicalCopiedAge.pairProject_visible
 #print axioms NspFormalization.HierarchicalCopiedAge.hidden_swap
@@ -4748,3 +4789,8 @@ import NspFormalization
 #print axioms NspFormalization.HierarchicalCopiedAge.model
 #print axioms NspFormalization.HierarchicalCopiedAge.imageIndex
 #print axioms NspFormalization.HierarchicalCopiedAge.fineNetwork
+#print axioms NspFormalization.HierarchicalAgeLimit.amalgam
+#print axioms NspFormalization.HierarchicalAgeLimit.age
+#print axioms NspFormalization.HierarchicalAgeLimit.hereditary
+#print axioms NspFormalization.HierarchicalAgeLimit.exists_limit
+#print axioms NspFormalization.HierarchicalAgeLimit.native_limit
