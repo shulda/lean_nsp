@@ -481,3 +481,5 @@ import NspFormalization.HierarchicalAncestorSchedule
 
 import NspFormalization.MinorityProjectionClassification
 import NspFormalization.MinorityTiePermutations
+
+import NspFormalization.HierarchicalBottomAlgebraicity
