@@ -487,3 +487,5 @@ import NspFormalization.HierarchicalBottomAlgebraicity
 import NspFormalization.HierarchicalProjectionReadout
 
 import NspFormalization.FineTableMinorityRealRows
+
+import NspFormalization.FineTableMinorityGlobal
