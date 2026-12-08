@@ -3955,3 +3955,11 @@ import NspFormalization
 #print axioms NspFormalization.InactiveOrbitCode.real_both
 #print axioms NspFormalization.InactiveOrbitCode.real_uniform
 #print axioms NspFormalization.InactiveOrbitCode.local_cyclic
+
+#print axioms NspFormalization.SafeBandRetainedOrbitals.roleKeep
+#print axioms NspFormalization.SafeBandRetainedOrbitals.role_mem
+#print axioms NspFormalization.SafeBandRetainedOrbitals.role_cases
+#print axioms NspFormalization.SafeBandRetainedOrbitals.within_visible
+#print axioms NspFormalization.SafeBandRetainedOrbitals.parent_cases
+#print axioms NspFormalization.SafeBandRetainedOrbitals.retained_recurrence
+#print axioms NspFormalization.SafeBandRetainedOrbitals.canonical_retained_recurrence
