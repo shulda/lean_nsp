@@ -3861,3 +3861,17 @@ import NspFormalization
 #print axioms NspFormalization.SafeBandSelectedLists.visible_point_recurrence
 #print axioms NspFormalization.SafeBandSelectedLists.disjoint_point_recurrence
 #print axioms NspFormalization.SafeBandSelectedLists.selected_point_recurrence
+#print axioms NspFormalization.InactiveSupportReadout.SlotRead.read_move
+#print axioms NspFormalization.InactiveSupportReadout.SlotRead.point_move
+#print axioms NspFormalization.InactiveSupportReadout.SlotRead.read_op
+#print axioms NspFormalization.InactiveSupportReadout.original_slots
+#print axioms NspFormalization.InactiveSupportReadout.extend_readout
+#print axioms NspFormalization.InactiveSupportReadout.single_ancestor
+#print axioms NspFormalization.InactiveSupportReadout.parent_ordered_at_root
+#print axioms NspFormalization.InactiveSupportReadout.reduced_of_ordered
+#print axioms NspFormalization.InactiveSupportReadout.agrees_iff_points
+#print axioms NspFormalization.InactiveSupportReadout.supportPoint_move
+#print axioms NspFormalization.InactiveSupportReadout.supportPoint_nonroot
+#print axioms NspFormalization.InactiveSupportReadout.nativeHom_toSite
+#print axioms NspFormalization.InactiveSupportReadout.pattern_of_reduced
+#print axioms NspFormalization.InactiveSupportReadout.selected_pattern
