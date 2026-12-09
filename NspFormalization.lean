@@ -549,3 +549,6 @@ import NspFormalization.ProjectedMixedAlgebraicity
 import NspFormalization.FineWNUCertificate
 
 import NspFormalization.ProjectedSelfCutExhaustion
+
+import NspFormalization.FiniteProductRamsey
+import NspFormalization.HierarchicalIndexTable
