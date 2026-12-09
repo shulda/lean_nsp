@@ -590,3 +590,5 @@ import NspFormalization.StandardParentStateSize
 import NspFormalization.ProjectedSupportProduct
 
 import NspFormalization.StandardRowState
+
+import NspFormalization.StandardRowStateSize
