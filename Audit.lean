@@ -6249,3 +6249,26 @@ import NspFormalization
 #print axioms NspFormalization.StandardWeakRowScan.request_time
 #print axioms NspFormalization.StandardWeakRowScan.minimize_request_time
 #print axioms NspFormalization.StandardWeakRowScan.allTargets_encoding_bound
+
+#print axioms NspFormalization.ProjectedSupportPinning.represents_owner_iff
+#print axioms NspFormalization.ProjectedSupportPinning.CommonFrame
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_nil
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_append
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_left_real
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_right_real
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_left_owner
+#print axioms NspFormalization.ProjectedSupportPinning.commonFrame_right_owner
+#print axioms NspFormalization.ProjectedSupportPinning.leftParent
+#print axioms NspFormalization.ProjectedSupportPinning.rightParent
+#print axioms NspFormalization.ProjectedSupportPinning.site_separated
+#print axioms NspFormalization.ProjectedSupportPinning.shared_frame_pinning
+#print axioms NspFormalization.ProjectedSupportPinning.repair_shared_comparison_pair
+#print axioms NspFormalization.ProjectedSupportPinning.RoleFrame
+#print axioms NspFormalization.ProjectedSupportPinning.RoleFrame.entries
+#print axioms NspFormalization.ProjectedSupportPinning.LeftShared
+#print axioms NspFormalization.ProjectedSupportPinning.RightShared
+#print axioms NspFormalization.ProjectedSupportPinning.Pinned
+#print axioms NspFormalization.ProjectedSupportPinning.pinned_left_role
+#print axioms NspFormalization.ProjectedSupportPinning.pinned_right_role
+#print axioms NspFormalization.ProjectedSupportPinning.opposite_pins_separated
+#print axioms NspFormalization.ProjectedSupportPinning.repair_two_frames
