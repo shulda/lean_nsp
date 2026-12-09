@@ -5305,3 +5305,25 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonNormality.selfOnly
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_normal
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_realizable_iff
+
+#print axioms NspFormalization.HierarchicalIndexReindex.exists_coordinates
+#print axioms NspFormalization.HierarchicalIndexReindex.lift_lower
+#print axioms NspFormalization.HierarchicalIndexReindex.lower_lift
+#print axioms NspFormalization.HierarchicalIndexReindex.lift_compare
+#print axioms NspFormalization.HierarchicalIndexReindex.lift_swap
+#print axioms NspFormalization.HierarchicalIndexReindex.compare_swap
+#print axioms NspFormalization.HierarchicalIndexReindex.mask_iff
+#print axioms NspFormalization.HierarchicalIndexReindex.mask_realized
+#print axioms NspFormalization.HierarchicalIndexReindex.op_conservative
+#print axioms NspFormalization.HierarchicalIndexReindex.op_wnu
+#print axioms NspFormalization.HierarchicalIndexReindex.op_reverse
+#print axioms NspFormalization.HierarchicalIndexReindex.op_triangle
+#print axioms NspFormalization.HierarchicalIndexReindex.withDummy_conservative
+#print axioms NspFormalization.HierarchicalIndexReindex.withDummy_wnu
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_tag
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_conservative
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_wnu
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_unary
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_reverse
+#print axioms NspFormalization.HierarchicalIndexReindex.taggedOp_triangle
+#print axioms NspFormalization.HierarchicalIndexReindex.native_indexLaws
