@@ -573,3 +573,5 @@ import NspFormalization.ProjectedComparisonLimit
 import NspFormalization.StandardHierarchicalIndex
 import NspFormalization.StandardFiniteDetachmentEndgame
 import NspFormalization.ProjectedComparisonCuts
+
+import NspFormalization.StandardParentQueries
