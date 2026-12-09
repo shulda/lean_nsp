@@ -552,3 +552,4 @@ import NspFormalization.ProjectedSelfCutExhaustion
 
 import NspFormalization.FiniteTermTheorem
 import NspFormalization.FineTableSiggers
+import NspFormalization.ProjectedComparisonMasks
