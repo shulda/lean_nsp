@@ -5305,3 +5305,15 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonNormality.selfOnly
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_normal
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_realizable_iff
+
+#print axioms NspFormalization.StandardParity.edge_bit
+#print axioms NspFormalization.StandardParity.edge_rep
+#print axioms NspFormalization.StandardParity.eval_iff
+#print axioms NspFormalization.StandardParity.satisfiable_iff
+#print axioms NspFormalization.StandardParity.problem_iff
+#print axioms NspFormalization.StandardParity.has_parity
+#print axioms NspFormalization.StandardParity.guard_eq
+#print axioms NspFormalization.StandardParity.guard_time
+#print axioms NspFormalization.StandardParity.mem_P
+#print axioms NspFormalization.StandardParity.native_mem_P
+#print axioms Cslib.Complexity.CSPSAT.mem_P_of_parity
