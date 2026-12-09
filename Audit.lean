@@ -5305,3 +5305,24 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonNormality.selfOnly
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_normal
 #print axioms NspFormalization.ProjectedComparisonNormality.comparison_realizable_iff
+
+#print axioms NspFormalization.StandardFiniteDetachment.localSat_iff
+#print axioms NspFormalization.StandardFiniteDetachment.projectC_atom
+#print axioms NspFormalization.StandardFiniteDetachment.project_eq
+#print axioms NspFormalization.StandardFiniteDetachment.atoms_map
+#print axioms NspFormalization.StandardFiniteDetachment.projected_tags
+#print axioms NspFormalization.StandardFiniteDetachment.projected_coherent
+#print axioms NspFormalization.StandardFiniteDetachment.projected_local
+#print axioms NspFormalization.StandardFiniteDetachment.local_split
+#print axioms NspFormalization.StandardFiniteDetachment.atoms_empty_side
+#print axioms NspFormalization.StandardFiniteDetachment.projected_sat_iff
+#print axioms NspFormalization.StandardFiniteDetachment.valid_eq
+#print axioms NspFormalization.StandardFiniteDetachment.split_correct
+#print axioms NspFormalization.StandardFiniteDetachment.project_time
+#print axioms NspFormalization.StandardFiniteDetachment.mixedOK_time
+#print axioms NspFormalization.StandardFiniteDetachment.valid_time
+#print axioms NspFormalization.StandardFiniteDetachment.guard_time
+#print axioms NspFormalization.StandardFiniteDetachment.side_decider
+#print axioms NspFormalization.StandardFiniteDetachment.mem_P
+#print axioms NspFormalization.StandardFiniteDetachment.native_mixedConstant
+#print axioms NspFormalization.StandardFiniteDetachment.native_mem_P
