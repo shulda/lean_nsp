@@ -545,3 +545,7 @@ import NspFormalization.FineCertificateRestriction
 import NspFormalization.ProjectedOwnerReadout
 
 import NspFormalization.ProjectedMixedAlgebraicity
+
+import NspFormalization.FineWNUCertificate
+
+import NspFormalization.ProjectedSelfCutExhaustion
