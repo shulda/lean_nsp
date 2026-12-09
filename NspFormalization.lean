@@ -581,4 +581,6 @@ import NspFormalization.ProjectedSiteReturnComparison
 import NspFormalization.StandardRowQueries
 import NspFormalization.ProjectedSiteReturnTied
 
+import NspFormalization.StandardParentPartitionState
+
 import NspFormalization.ProjectedSupportFirst
