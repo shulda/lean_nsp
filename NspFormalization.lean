@@ -566,3 +566,6 @@ import NspFormalization.ProjectedComparisonAmalgamation
 import NspFormalization.HierarchicalIndexReindex
 import NspFormalization.StandardFiniteDetachment
 import NspFormalization.StandardParity
+
+import NspFormalization.StandardSortRestriction
+import NspFormalization.ProjectedComparisonLimit
