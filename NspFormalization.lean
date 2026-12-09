@@ -553,3 +553,6 @@ import NspFormalization.ProjectedSelfCutExhaustion
 import NspFormalization.FiniteTermTheorem
 import NspFormalization.FineTableSiggers
 import NspFormalization.ProjectedComparisonMasks
+
+import NspFormalization.StandardIndexEncoding
+import NspFormalization.StandardIndexedCertificate
