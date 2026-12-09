@@ -562,3 +562,7 @@ import NspFormalization.ProjectedComparisonNormality
 import NspFormalization.StandardIndexEncoding
 import NspFormalization.StandardIndexedCertificate
 import NspFormalization.ProjectedComparisonAmalgamation
+
+import NspFormalization.HierarchicalIndexReindex
+import NspFormalization.StandardFiniteDetachment
+import NspFormalization.StandardParity
