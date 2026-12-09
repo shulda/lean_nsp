@@ -5463,3 +5463,12 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonLimit.comparison_self_returns
 #print axioms NspFormalization.ProjectedComparisonLimit.sort_support
 #print axioms NspFormalization.ProjectedComparisonLimit.native_comparison_limit
+
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.finiteSide_true
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.finiteSide_false
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.sidePalette_eq
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.finite_mem_P
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.infinite_hypotheses
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.native_mem_P
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.mem_P_iff
+#print axioms NspFormalization.StandardFiniteDetachmentEndgame.dichotomy_of_infinite
