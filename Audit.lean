@@ -5463,3 +5463,26 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonLimit.comparison_self_returns
 #print axioms NspFormalization.ProjectedComparisonLimit.sort_support
 #print axioms NspFormalization.ProjectedComparisonLimit.native_comparison_limit
+
+#print axioms NspFormalization.StandardHierarchicalIndex.tag_val
+#print axioms NspFormalization.StandardHierarchicalIndex.to_from
+#print axioms NspFormalization.StandardHierarchicalIndex.from_to
+#print axioms NspFormalization.StandardHierarchicalIndex.from_tag
+#print axioms NspFormalization.StandardHierarchicalIndex.tag_read
+#print axioms NspFormalization.StandardHierarchicalIndex.compareIndices_eq
+#print axioms NspFormalization.StandardHierarchicalIndex.compare_ofFn
+#print axioms NspFormalization.StandardHierarchicalIndex.coherent_iff
+#print axioms NspFormalization.StandardHierarchicalIndex.op_tag
+#print axioms NspFormalization.StandardHierarchicalIndex.op_conservative
+#print axioms NspFormalization.StandardHierarchicalIndex.op_wnu
+#print axioms NspFormalization.StandardHierarchicalIndex.relation_iff
+#print axioms NspFormalization.StandardHierarchicalIndex.unary_preserves
+#print axioms NspFormalization.StandardHierarchicalIndex.conv_iff
+#print axioms NspFormalization.StandardHierarchicalIndex.tri_iff
+#print axioms NspFormalization.StandardHierarchicalIndex.conv_preserves
+#print axioms NspFormalization.StandardHierarchicalIndex.tri_preserves
+#print axioms NspFormalization.StandardHierarchicalIndex.op_preserves
+#print axioms NspFormalization.StandardHierarchicalIndex.native_wnu
+#print axioms NspFormalization.StandardHierarchicalIndex.fineSat_iff
+#print axioms NspFormalization.StandardHierarchicalIndex.native_reduction
+#print axioms NspFormalization.StandardHierarchicalIndex.native_mem_P

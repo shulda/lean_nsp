@@ -569,3 +569,4 @@ import NspFormalization.StandardParity
 
 import NspFormalization.StandardSortRestriction
 import NspFormalization.ProjectedComparisonLimit
+import NspFormalization.StandardHierarchicalIndex
