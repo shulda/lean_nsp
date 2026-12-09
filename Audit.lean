@@ -5573,6 +5573,19 @@ import NspFormalization
 #print axioms NspFormalization.StandardParentQueries.relaxed_time
 #print axioms NspFormalization.StandardParentQueries.separated_time
 
+#print axioms NspFormalization.ProjectedSiteReturnComparison.finite_mono_identity
+#print axioms NspFormalization.ProjectedSiteReturnComparison.swap_of_mono_any
+#print axioms NspFormalization.ProjectedSiteReturnComparison.close_forward_any
+#print axioms NspFormalization.ProjectedSiteReturnComparison.returns_of_forward_any
+#print axioms NspFormalization.ProjectedSiteReturnComparison.point_recurrence_any
+#print axioms NspFormalization.ProjectedSiteReturnComparison.fine_display
+#print axioms NspFormalization.ProjectedSiteReturnComparison.within_allowed
+#print axioms NspFormalization.ProjectedSiteReturnComparison.separated_forward
+#print axioms NspFormalization.ProjectedSiteReturnComparison.separated_all
+#print axioms NspFormalization.ProjectedSiteReturnComparison.forward_allowed
+#print axioms NspFormalization.ProjectedSiteReturnComparison.comparison_recurrence
+#print axioms NspFormalization.ProjectedSiteReturnComparison.forward_return
+
 #print axioms NspFormalization.StandardRowQueries.Packet
 #print axioms NspFormalization.StandardRowQueries.Row
 #print axioms NspFormalization.StandardRowQueries.baseRow
