@@ -602,3 +602,5 @@ import NspFormalization.ProjectedSupportResidual
 import NspFormalization.StandardWeakRowScan
 
 import NspFormalization.ProjectedSupportPinning
+
+import NspFormalization.StandardRowTable
