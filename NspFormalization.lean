@@ -553,3 +553,8 @@ import NspFormalization.ProjectedSelfCutExhaustion
 import NspFormalization.FiniteTermTheorem
 import NspFormalization.FineTableSiggers
 import NspFormalization.ProjectedComparisonMasks
+
+import NspFormalization.FiniteProductRamsey
+import NspFormalization.HierarchicalIndexTable
+import NspFormalization.HierarchicalMixedFineTriangle
+import NspFormalization.ProjectedComparisonNormality
