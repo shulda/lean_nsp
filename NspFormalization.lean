@@ -597,3 +597,6 @@ import NspFormalization.StandardParentOracle
 import NspFormalization.StandardWeakRowQuery
 import NspFormalization.StandardRowOrder
 import NspFormalization.StandardRowStateSize
+
+import NspFormalization.ProjectedSupportResidual
+import NspFormalization.StandardWeakRowScan
