@@ -5769,3 +5769,23 @@ import NspFormalization
 #print axioms NspFormalization.StandardParentPartitionState.renameC_time
 #print axioms NspFormalization.StandardParentPartitionState.next_time
 #print axioms NspFormalization.StandardParentPartitionState.stable_time
+
+#print axioms NspFormalization.ProjectedSupportFirst.starLabel
+#print axioms NspFormalization.ProjectedSupportFirst.starLabel_conv
+#print axioms NspFormalization.ProjectedSupportFirst.starLabel_triangle
+#print axioms NspFormalization.ProjectedSupportFirst.starLabels
+#print axioms NspFormalization.ProjectedSupportFirst.star_realize
+#print axioms NspFormalization.ProjectedSupportFirst.atlas_star
+#print axioms NspFormalization.ProjectedSupportFirst.rank_star
+#print axioms NspFormalization.ProjectedSupportFirst.tied_star
+#print axioms NspFormalization.ProjectedSupportFirst.Conflict
+#print axioms NspFormalization.ProjectedSupportFirst.pairSites
+#print axioms NspFormalization.ProjectedSupportFirst.within_of_visible
+#print axioms NspFormalization.ProjectedSupportFirst.tied_of_visible
+#print axioms NspFormalization.ProjectedSupportFirst.common_witness
+#print axioms NspFormalization.ProjectedSupportFirst.descent_strict
+#print axioms NspFormalization.ProjectedSupportFirst.tied_strict_at
+#print axioms NspFormalization.ProjectedSupportFirst.tied_strict
+#print axioms NspFormalization.ProjectedSupportFirst.CommonParent
+#print axioms NspFormalization.ProjectedSupportFirst.conflict_record
+#print axioms NspFormalization.ProjectedSupportFirst.descent_parent
