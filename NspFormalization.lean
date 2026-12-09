@@ -558,3 +558,7 @@ import NspFormalization.FiniteProductRamsey
 import NspFormalization.HierarchicalIndexTable
 import NspFormalization.HierarchicalMixedFineTriangle
 import NspFormalization.ProjectedComparisonNormality
+
+import NspFormalization.StandardIndexEncoding
+import NspFormalization.StandardIndexedCertificate
+import NspFormalization.ProjectedComparisonAmalgamation
