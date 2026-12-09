@@ -600,3 +600,5 @@ import NspFormalization.StandardRowStateSize
 
 import NspFormalization.ProjectedSupportResidual
 import NspFormalization.StandardWeakRowScan
+
+import NspFormalization.ProjectedSupportPinning
