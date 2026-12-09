@@ -5378,3 +5378,20 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedComparisonAmalgamation.comparison_hereditary
 #print axioms NspFormalization.ProjectedComparisonAmalgamation.comparison_limit
 #print axioms NspFormalization.ProjectedComparisonAmalgamation.comparisonAge
+
+#print axioms NspFormalization.StandardSortRestriction.extend_finite
+#print axioms NspFormalization.StandardSortRestriction.extend_admissible
+#print axioms NspFormalization.StandardSortRestriction.extend_separates
+#print axioms NspFormalization.StandardSortRestriction.normal
+#print axioms NspFormalization.StandardSortRestriction.extend_injective
+#print axioms NspFormalization.StandardSortRestriction.homogeneous
+#print axioms NspFormalization.StandardSortRestriction.liftRel_arity
+#print axioms NspFormalization.StandardSortRestriction.translate_wellFormed
+#print axioms NspFormalization.StandardSortRestriction.project_tag
+#print axioms NspFormalization.StandardSortRestriction.project_embed
+#print axioms NspFormalization.StandardSortRestriction.sem_embed
+#print axioms NspFormalization.StandardSortRestriction.sem_project
+#print axioms NspFormalization.StandardSortRestriction.translate_correct
+#print axioms NspFormalization.StandardSortRestriction.translate_time
+#print axioms NspFormalization.StandardSortRestriction.reducible
+#print axioms NspFormalization.StandardSortRestriction.nonhard
