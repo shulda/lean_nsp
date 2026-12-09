@@ -5681,3 +5681,17 @@ import NspFormalization
 #print axioms NspFormalization.StandardRowQueries.problem
 #print axioms NspFormalization.StandardRowQueries.guard_time
 #print axioms NspFormalization.StandardRowQueries.mem_P_of_next
+
+#print axioms NspFormalization.ProjectedSiteReturnTied.blocks_of_conflict
+#print axioms NspFormalization.ProjectedSiteReturnTied.blocks_at_base
+#print axioms NspFormalization.ProjectedSiteReturnTied.atlas_cycle
+#print axioms NspFormalization.ProjectedSiteReturnTied.all_strict
+#print axioms NspFormalization.ProjectedSiteReturnTied.rank_cycle
+#print axioms NspFormalization.ProjectedSiteReturnTied.hidden_transfer
+#print axioms NspFormalization.ProjectedSiteReturnTied.tied_cycle
+#print axioms NspFormalization.ProjectedSiteReturnTied.fine_of_visible
+#print axioms NspFormalization.ProjectedSiteReturnTied.good_fine_display
+#print axioms NspFormalization.ProjectedSiteReturnTied.tied_forward_return
+#print axioms NspFormalization.ProjectedSiteReturnTied.returns_visible
+#print axioms NspFormalization.ProjectedSiteReturnTied.visible_point_recurrence
+#print axioms NspFormalization.ProjectedSiteReturnTied.native_visible_point_recurrence
