@@ -575,3 +575,5 @@ import NspFormalization.StandardFiniteDetachmentEndgame
 import NspFormalization.ProjectedComparisonCuts
 
 import NspFormalization.StandardParentQueries
+
+import NspFormalization.ProjectedSiteReturnComparison
