@@ -644,3 +644,5 @@ import NspFormalization.ProjectedComparisonPhaseSafeDescent
 import NspFormalization.ProjectedSupportOwnerTerminal
 
 import NspFormalization.StandardParentLeast
+
+import NspFormalization.StandardProtectedOracle
