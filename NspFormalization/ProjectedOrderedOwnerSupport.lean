@@ -109,4 +109,89 @@ theorem ownerInjective_of_all {f : Operation M.Point 2} (hf : ListPreserving M.p
     (hE y).symm.trans ((congrArg E h1).trans (hE v))⟩
 
 
+section ReadOperations
+variable (f : Operation M.Point 2)
+variable {d e : CutIndex A}
+
+/-- Cross-copy equality of actual owner values is preserved by the same
+    ambient list polymorphism. -/
+theorem copyOwner_preserved (hf : ListPreserving M.palette f)
+    (d : CutIndex A) (c e : Copy P)
+    (hc : Nonempty (SafeParentChart.ParentMap d.invariant c.1))
+    (he : Nonempty (SafeParentChart.ParentMap d.invariant e.1))
+    (x y : M.Point c) (u v : M.Point e)
+    (h0 : copyOwner H P M ha d c hc x = copyOwner H P M ha d e he u)
+    (h1 : copyOwner H P M ha d c hc y = copyOwner H P M ha d e he v) :
+    copyOwner H P M ha d c hc (f c (two x y)) = copyOwner H P M ha d e he (f e (two u v)) := by
+  apply (owner_eq H P M ha d _ _).mpr
+  have h0' := (owner_eq H P M ha d (⟨⟨c,x⟩,hc⟩ : Part H P M d) ⟨⟨e,u⟩,he⟩).mp h0
+  have h1' := (owner_eq H P M ha d (⟨⟨c,y⟩,hc⟩ : Part H P M d) ⟨⟨e,v⟩,he⟩).mp h1
+  obtain ⟨i,hi⟩ := hf (⟨c,two x y⟩,⟨e,two u v⟩)
+  change M.colour c e (f c (two x y)) (f e (two u v)) = M.colour c e (two x y i) (two u v i) at hi
+  unfold ProjectedOwnerReadout.Read at *
+  rw [hi]
+  rcases fin2_cases i with rfl | rfl
+  · simpa using h0'
+  · simpa using h1'
+
+/-- The descended binary operation is partial only in its domain: its two
+    arguments must admit representatives in a common copied sort. -/
+def Combines (d : CutIndex A) (a b z : Owner H P M ha d) : Prop :=
+  ∃ (c : Copy P) (hc : Nonempty (SafeParentChart.ParentMap d.invariant c.1))
+    (x y : M.Point c),
+    copyOwner H P M ha d c hc x = a ∧
+    copyOwner H P M ha d c hc y = b ∧
+    copyOwner H P M ha d c hc (f c (two x y)) = z
+
+theorem combines_unique (hf : ListPreserving M.palette f)
+    {a b z w : Owner H P M ha d}
+    (h : Combines H P M ha f d a b z) (h' : Combines H P M ha f d a b w) : z = w := by
+  obtain ⟨c,hc,x,y,hx,hy,hz⟩ := h
+  obtain ⟨e,he,u,v,hu,hv,hw⟩ := h'
+  exact hz.symm.trans ((copyOwner_preserved H P M ha f hf d c e hc he x y u v
+    (hx.trans hu.symm) (hy.trans hv.symm)).trans hw)
+
+include homM in
+theorem combines_cancel (hf : ListPreserving M.palette f) (hi : OwnerInjective H P M ha f)
+    {a b a' b' z : Owner H P M ha d}
+    (h : Combines H P M ha f d a b z) (h' : Combines H P M ha f d a' b' z) :
+    a = a' ∧ b = b' := by
+  obtain ⟨c,hc,x,y,hx,hy,hz⟩ := h
+  obtain ⟨e,he,u,v,hu,hv,hw⟩ := h'
+  have hr := copy_images H P M ha d c e hc he homM _ _ (hz.trans hw.symm)
+  obtain ⟨u',hu'⟩ : copyOwner H P M ha d e he u ∈ Set.range (copyOwner H P M ha d c hc) := by
+    rw [hr]; exact ⟨u,rfl⟩
+  obtain ⟨v',hv'⟩ : copyOwner H P M ha d e he v ∈ Set.range (copyOwner H P M ha d c hc) := by
+    rw [hr]; exact ⟨v,rfl⟩
+  have hout := copyOwner_preserved H P M ha f hf d c e hc he u' v' u v hu' hv'
+  have heq := hi d c hc x y u' v' (hz.trans (hw.symm.trans hout.symm))
+  exact ⟨hx.symm.trans (heq.1.trans (hu'.trans hu)),hy.symm.trans (heq.2.trans (hv'.trans hv))⟩
+
+/-- Descending to an ancestor and performing the operation commute on
+    every genuinely represented pair. -/
+theorem combines_ancestor (k : CutIndex.Map d e) {a b z : Owner H P M ha d}
+    (h : Combines H P M ha f d a b z) :
+    Combines H P M ha f e (ownerAncestor H P M ha k a)
+      (ownerAncestor H P M ha k b) (ownerAncestor H P M ha k z) := by
+  obtain ⟨c,hc,x,y,rfl,rfl,rfl⟩ := h
+  let he : Nonempty (SafeParentChart.ParentMap e.invariant c.1) := ⟨k.comp hc.some⟩
+  exact ⟨c,he,x,y,rfl,rfl,rfl⟩
+
+include homM in
+/-- Matching mutually determining outputs matches the inputs up to the
+    same actual ancestor maps. -/
+theorem combines_determines (hf : ListPreserving M.palette f) (hi : OwnerInjective H P M ha f)
+    {a b z : Owner H P M ha d} {a' b' z' : Owner H P M ha e}
+    (h : Combines H P M ha f d a b z) (h' : Combines H P M ha f e a' b' z')
+    (hd : Determines H P M ha (.inr ⟨d,z⟩) (.inr ⟨e,z'⟩)) :
+    Determines H P M ha (.inr ⟨d,a⟩) (.inr ⟨e,a'⟩) ∧
+    Determines H P M ha (.inr ⟨d,b⟩) (.inr ⟨e,b'⟩) := by
+  obtain ⟨k,hk⟩ := determines_ancestor H P M ha homM hd
+  have hh := combines_ancestor H P M ha f k h
+  rw [hk] at hh
+  have he := combines_cancel H P M ha homM f hf hi hh h'
+  exact ⟨he.1 ▸ ancestor_determines H P M ha k a,he.2 ▸ ancestor_determines H P M ha k b⟩
+
+end ReadOperations
+
 end NspFormalization.ProjectedOrderedOwnerSupport
