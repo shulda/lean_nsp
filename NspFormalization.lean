@@ -656,3 +656,4 @@ import NspFormalization.OwnerBundlePhase
 import NspFormalization.ProjectedCommonBottomLift
 import NspFormalization.StandardProtectedLevelMotion
 import NspFormalization.StandardNativeDisplayWindows
+import NspFormalization.ProjectedSupportClosure
