@@ -7220,3 +7220,10 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeWindowSemantics.separation_witness_iff
 #print axioms NspFormalization.StandardNativeWindowSemantics.base_witness_sound
 #print axioms NspFormalization.StandardNativeWindowSemantics.separation_witness_sound
+#print axioms NspFormalization.ProjectedCanonicalSupport.determined_unique
+#print axioms NspFormalization.ProjectedCanonicalSupport.determines_move
+#print axioms NspFormalization.ProjectedCanonicalSupport.entries_move
+#print axioms NspFormalization.ProjectedCanonicalSupport.generatorFrame_move
+#print axioms NspFormalization.ProjectedCanonicalSupport.CoveredOwner
+#print axioms NspFormalization.ProjectedCanonicalSupport.covered_bound
+#print axioms NspFormalization.ProjectedCanonicalSupport.covered_move
