@@ -631,3 +631,5 @@ import NspFormalization.ProjectedSupportInitialReads
 import NspFormalization.ProjectedParentInjection
 
 import NspFormalization.ProjectedComparisonRootedSlices
+
+import NspFormalization.ProjectedComparisonBottomRead
