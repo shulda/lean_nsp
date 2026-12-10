@@ -7271,3 +7271,5 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedCanonicalStabilizer.actual_support_finite
 #print axioms NspFormalization.ProjectedCanonicalStabilizer.actual_kernel_index_power
 #print axioms NspFormalization.ProjectedCanonicalStabilizer.actual_relative_factor
+#print axioms NspFormalization.ProjectedCanonicalStabilizer.full_owner_bounds
+#print axioms NspFormalization.ProjectedCanonicalStabilizer.full_kernel_index_power

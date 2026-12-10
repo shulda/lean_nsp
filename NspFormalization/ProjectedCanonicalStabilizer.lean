@@ -4,7 +4,7 @@ set_option maxHeartbeats 160000
 
 namespace NspFormalization.ProjectedCanonicalStabilizer
 open OrbitAvoidance FineEdgeAlgebraicSupport
-universe g u w
+universe g u w v z
 noncomputable section
 
 section Family
@@ -129,7 +129,6 @@ open SafeBandCorrespondence SiteCyclicDiagram NativeSiteRecurrence
 open CutGeometry TopCuts CoordinateForest OrbitalRecurrenceTransfer
 open FineOrbitIndex ProjectedCanonicalSupport ProjectedProductFixer
 open SafeBandProjectedAge (Scheme Copy copyLanguage copy_finite projected_finite)
-universe v z
 variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
 variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
 variable {hom : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J}
@@ -182,5 +181,57 @@ theorem actual_relative_factor (K : Subgroup (I → Relabelling M.palette)) :
 
 end Actual
 
+
+set_option maxHeartbeats 600000
+
+section Full
+open AgeExtensionSchedule TopSlice BinaryExtraction ActualCutForest Cslib.Complexity
+open HierarchicalProjectionReadout HierarchicalCopiedAge ProjectedOwnerReadout ProjectedMixedAlgebraicity
+open ProjectedSupportComparisonWitness ProjectedSupportDescent ProjectedSupportProduct
+open SafeBandCorrespondence SiteCyclicDiagram NativeSiteRecurrence
+open CutGeometry TopCuts CoordinateForest OrbitalRecurrenceTransfer
+open FineOrbitIndex ProjectedCanonicalSupport ProjectedProductFixer HierarchicalRankCoverage ProjectedSupportClosure
+open SafeBandProjectedAge (Scheme Copy copyLanguage copy_finite projected_finite)
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable {hom : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J}
+variable {normal : ∀ J : S → Type v, TriangleNormal A J}
+variable {nonhard : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)}
+variable {n : (allHierarchy hom normal nonhard).Rank → Nat} (P : Scheme S n)
+variable (M : Model.{0,v,0} (copyLanguage P A)) (ha : ExactAge (allHierarchy hom normal nonhard) P M)
+variable {I : Type z} {c e : I → Copy P}
+variable (ref : (i : I) → Site M.Point (roles (allHierarchy hom normal nonhard) P (c i) (e i)))
+local notation "H'" => allHierarchy hom normal nonhard
+variable [DecidableEq I]
+
+/-- No additional algebraicity bound is assumed for actual distinct-copy
+    sites of the full hierarchy: it follows from the saturated-read theorem. -/
+theorem full_owner_bounds (E : Setoid (ProductSites H' P M ref))
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act E)
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (p : (i : I) → ProjectedComparisonMasks.Site H' P (c i) (e i))
+    (hp : ∀ i, SiteCyclicDiagram.Read M.palette (ref i) (ref i) false true = (p i).label)
+    (hne : ∀ i, c i ≠ e i) (x : ProductSites H' P M ref) (j : I × CutIndex A) :
+    Finite (AlgebraicFibre H' P M ha ref E hE x j) ∧
+      Nat.card (AlgebraicFibre H' P M ha ref E hE x j) ≤ 2 := by
+  obtain ⟨r,hs,hc⟩ := full_generator_closure P M ha ref E homM hE j.1 (p j.1) (hp j.1) (hne j.1)
+  exact algebraic_bound H' P M ha ref E hE j.1 r hs
+    (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) homM x j.2
+
+variable [Finite I]
+
+/-- The actual pointwise owner stabilizer has 2-power index for visible
+    distinct-copy factors of the full hierarchy. -/
+theorem full_kernel_index_power (E : Setoid (ProductSites H' P M ref))
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act E)
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (p : (i : I) → ProjectedComparisonMasks.Site H' P (c i) (e i))
+    (hp : ∀ i, SiteCyclicDiagram.Read M.palette (ref i) (ref i) false true = (p i).label)
+    (hne : ∀ i, c i ≠ e i) (x : ProductSites H' P M ref) :
+    ∃ n : Nat, (actualHom H' P M ha ref E hE x).ker.index = 2 ^ n :=
+  actual_kernel_index_power H' P M ha ref E hE x (full_owner_bounds P M ha ref E hE homM p hp hne x)
+
+end Full
 end
 end NspFormalization.ProjectedCanonicalStabilizer
+
