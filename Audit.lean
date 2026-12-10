@@ -7343,3 +7343,8 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeRowSemantics.fits_order
 #print axioms NspFormalization.StandardNativeRowSemantics.fits_windows
 #print axioms NspFormalization.StandardNativeRowSemantics.oldMask_kept
+#print axioms NspFormalization.ProjectedFinitePartitions.class_index_ne_zero
+#print axioms NspFormalization.ProjectedFinitePartitions.no_algebraic_owner
+#print axioms NspFormalization.ProjectedFinitePartitions.generator_not_owner
+#print axioms NspFormalization.ProjectedFinitePartitions.infinite_slot_omitted
+#print axioms NspFormalization.ProjectedFinitePartitions.finite_read_agrees
