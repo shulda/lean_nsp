@@ -6823,3 +6823,8 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedParentInjection.parentReadout_value
 #print axioms NspFormalization.ProjectedParentInjection.common_injection
 #print axioms NspFormalization.ProjectedParentInjection.least_partition
+
+#print axioms NspFormalization.PrefixVisibleLeast.least_partition
+#print axioms NspFormalization.PrefixVisibleLeast.least_all_occurring
+#print axioms NspFormalization.PrefixVisibleLeast.actual_least_partition
+#print axioms NspFormalization.PrefixVisibleLeast.actual_least_all_occurring
