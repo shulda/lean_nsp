@@ -662,3 +662,5 @@ import NspFormalization.ProjectedCanonicalSupport
 import NspFormalization.StandardNativeWindowCompleteness
 import NspFormalization.ProjectedProductFixer
 import NspFormalization.StandardNativeRowPlacement
+
+import NspFormalization.ProjectedCanonicalStabilizer
