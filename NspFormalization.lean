@@ -676,3 +676,4 @@ import NspFormalization.ProjectedOwnerOnlySupport
 import NspFormalization.StandardNativeWeakRowSemantics
 import NspFormalization.ProjectedOrderedOwnerSupport
 import NspFormalization.StandardWeakStarCompiler
+import NspFormalization.StandardNativeStarRowCompleteness
