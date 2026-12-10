@@ -623,3 +623,5 @@ import NspFormalization.StandardSearchRecursion
 import NspFormalization.ProjectedSupportRoleCuts
 
 import NspFormalization.StandardHierarchyPrefix
+
+import NspFormalization.PrefixProjectedAge
