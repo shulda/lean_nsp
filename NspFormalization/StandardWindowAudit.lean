@@ -268,9 +268,9 @@ theorem protected_row (rs : List (RankConfig.{v,p} A)) (I : Packet A) (q : Stand
 
 omit [DecidableEq S] in
 theorem protected_weak (rs : List (RankConfig.{v,p} A)) (q : StandardWeakRowQuery.Request A) :
-    Protected rs (StandardWeakRowQuery.compiled q) ↔ Protected rs q.2 := by
+    Protected rs (StandardWeakStarCompiler.compiled q) ↔ Protected rs q.2 := by
   unfold Protected
-  rw [StandardWeakRowQuery.hard_relations]
+  rw [StandardWeakStarCompiler.hard_relations]
 
 omit [DecidableEq S] in
 theorem protected_final (rs : List (RankConfig.{v,p} A)) (q : StandardRowOrder.Request A) :

@@ -1,4 +1,4 @@
-import NspFormalization.StandardWeakRowQuery
+import NspFormalization.StandardWeakStarCompiler
 import NspFormalization.StandardRowOrder
 import NspFormalization.StandardRowStateSize
 import NspFormalization.WeakRowOracle
@@ -98,7 +98,7 @@ theorem pending_of_row {W : Type*} (R : RowSearch.Row Nat W) (q : RowInput A)
 variable [DecidableEq S]
 
 def test (n : Nat) (next : Packet A → Bool) (p : Request A) (ts : Targets) : Bool :=
-  StandardWeakRowQuery.solve n next (withTargets p ts)
+  StandardWeakStarCompiler.solve n next (withTargets p ts)
 
 /-- A fixed native request, the unscanned original targets, and the
     current failed strict set. Repeated target labels are removed together. -/
@@ -141,7 +141,7 @@ theorem minimize_subset (n : Nat) (next : Packet A → Bool) (p : Request A) :
     contract, not a claim that arbitrary Boolean oracle answers are sound. -/
 theorem minimize_spec (n : Nat) (next : Packet A → Bool) (p : Request A)
     (mono : ∀ {xs ys : Targets}, xs ⊆ ys → test n next p ys = true → test n next p xs = true)
-    (hfail : StandardWeakRowQuery.solve n next p = false) :
+    (hfail : StandardWeakStarCompiler.solve n next p = false) :
     minimize n next p ⊆ targetList p ∧ test n next p (minimize n next p) = false ∧
       ∀ x ∈ minimize n next p, test n next p (RowSearch.drop x (minimize n next p)) = true := by
   rw [minimize_eq]
@@ -157,7 +157,7 @@ theorem minimize_forced {W : Type*} (R : RowSearch.Row Nat W)
     (hc : p.1.2 ⊆ R.targets) (hf : R.Forced p.1.2)
     (ht : targetList p ⊆ R.pending p.1.2)
     (place : R.Placement) (combine : R.Combination)
-    (hfail : StandardWeakRowQuery.solve n next p = false) :
+    (hfail : StandardWeakStarCompiler.solve n next p = false) :
     R.Forced (minimize n next p) := by
   have mono : ∀ {xs ys : Targets}, xs ⊆ ys → test n next p ys = true → test n next p xs = true :=
     fun h hp => (exactTest _).mpr (R.sat_mono h ((exactTest _).mp hp))
@@ -195,7 +195,7 @@ theorem withTargets_time : ComputableInPolyTime (fun q : Request A × Targets =>
 theorem test_time (n : Nat) (next : Packet A → Bool) (hn : ComputableInPolyTime next encPacket encBool) :
     ComputableInPolyTime (fun q : Request A × Targets => test n next q.1 q.2)
       (encProd encRequest encTargets) encBool :=
-  (StandardWeakRowQuery.solve_time n next hn).comp withTargets_time
+  (StandardWeakStarCompiler.solve_time n next hn).comp withTargets_time
 
 theorem drop_time : ComputableInPolyTime (fun q : Nat × Targets => RowSearch.drop q.1 q.2)
     (encProd encNat encTargets) encTargets := by
