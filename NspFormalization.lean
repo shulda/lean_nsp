@@ -671,3 +671,4 @@ import NspFormalization.StandardNativeRowSemantics
 
 import NspFormalization.ProjectedFinitePartitions
 import NspFormalization.StandardNativeRowCompleteness
+import NspFormalization.StandardNativeWeakRowSemantics
