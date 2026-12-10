@@ -7234,3 +7234,17 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeWindowCompleteness.windowed_assignment
 #print axioms NspFormalization.StandardNativeWindowCompleteness.base_witness_exact
 #print axioms NspFormalization.StandardNativeWindowCompleteness.separation_witness_exact
+#print axioms NspFormalization.ProjectedProductFixer.ProductSites
+#print axioms NspFormalization.ProjectedProductFixer.productSiteAction
+#print axioms NspFormalization.ProjectedProductFixer.factorOwnerAction
+#print axioms NspFormalization.ProjectedProductFixer.single_move
+#print axioms NspFormalization.ProjectedProductFixer.single_fixer_related
+#print axioms NspFormalization.ProjectedProductFixer.single_fixer_mem
+#print axioms NspFormalization.ProjectedProductFixer.factor_finite
+#print axioms NspFormalization.ProjectedProductFixer.algebraic_covered
+#print axioms NspFormalization.ProjectedProductFixer.covered_algebraic
+#print axioms NspFormalization.ProjectedProductFixer.algebraic_iff_covered
+#print axioms NspFormalization.ProjectedProductFixer.AlgebraicFibre
+#print axioms NspFormalization.ProjectedProductFixer.algebraic_bound
+#print axioms NspFormalization.ProjectedProductFixer.covered_read_independent
+#print axioms NspFormalization.ProjectedProductFixer.full_algebraic_read
