@@ -636,3 +636,7 @@ import NspFormalization.StandardPrefixCopyScheme
 import NspFormalization.PrefixVisibleLeast
 
 import NspFormalization.ProjectedComparisonBottomRead
+
+import NspFormalization.StandardOccurrenceLists
+
+import NspFormalization.ProjectedComparisonPhaseSafeDescent
