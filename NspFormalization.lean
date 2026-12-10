@@ -632,3 +632,7 @@ import NspFormalization.ProjectedParentInjection
 
 import NspFormalization.ProjectedComparisonRootedSlices
 import NspFormalization.StandardPrefixCopyScheme
+
+import NspFormalization.PrefixVisibleLeast
+
+import NspFormalization.ProjectedComparisonBottomRead

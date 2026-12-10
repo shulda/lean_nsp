@@ -6869,3 +6869,21 @@ import NspFormalization
 #print axioms NspFormalization.StandardPrefixCopyScheme.fits_iff
 #print axioms NspFormalization.StandardPrefixCopyScheme.mask_iff_copy
 #print axioms NspFormalization.StandardPrefixCopyScheme.keepsAncestors_of_schedule
+
+#print axioms NspFormalization.PrefixVisibleLeast.least_partition
+#print axioms NspFormalization.PrefixVisibleLeast.least_all_occurring
+#print axioms NspFormalization.PrefixVisibleLeast.actual_least_partition
+#print axioms NspFormalization.PrefixVisibleLeast.actual_least_all_occurring
+
+#print axioms NspFormalization.ProjectedComparisonBottomRead.third_class
+#print axioms NspFormalization.ProjectedComparisonBottomRead.corresponds_eq
+#print axioms NspFormalization.ProjectedComparisonBottomRead.allowed_interval
+#print axioms NspFormalization.ProjectedComparisonBottomRead.external_three_fine
+#print axioms NspFormalization.ProjectedComparisonBottomRead.lift_pair
+#print axioms NspFormalization.ProjectedComparisonBottomRead.external_three
+#print axioms NspFormalization.ProjectedComparisonBottomRead.matching_allowed
+#print axioms NspFormalization.ProjectedComparisonBottomRead.matching_survives
+#print axioms NspFormalization.ProjectedComparisonBottomRead.finite_comparison
+#print axioms NspFormalization.ProjectedComparisonBottomRead.originalBottom
+#print axioms NspFormalization.ProjectedComparisonBottomRead.comparisonData
+#print axioms NspFormalization.ProjectedComparisonBottomRead.comparison_bottom_eq
