@@ -7124,3 +7124,21 @@ import NspFormalization
 #print axioms NspFormalization.OwnerBundlePhase.native_bottom_phase
 #print axioms NspFormalization.OwnerBundlePhase.alias_converse_iff
 #print axioms NspFormalization.OwnerBundlePhase.common_bottom_inactive
+
+#print axioms NspFormalization.ProjectedCommonBottomLift.bottom_ancestor_read
+#print axioms NspFormalization.ProjectedCommonBottomLift.bottom_read
+#print axioms NspFormalization.ProjectedCommonBottomLift.projected_phase_left
+#print axioms NspFormalization.ProjectedCommonBottomLift.projected_off_owner_left
+#print axioms NspFormalization.ProjectedCommonBottomLift.Bundle
+#print axioms NspFormalization.ProjectedCommonBottomLift.bundleOfKind
+#print axioms NspFormalization.ProjectedCommonBottomLift.sharedOwner
+#print axioms NspFormalization.ProjectedCommonBottomLift.ancestor_id
+#print axioms NspFormalization.ProjectedCommonBottomLift.shared_eq_iff
+#print axioms NspFormalization.ProjectedCommonBottomLift.shared_cross_iff
+#print axioms NspFormalization.ProjectedCommonBottomLift.shared_off_owner
+#print axioms NspFormalization.ProjectedCommonBottomLift.CommonSite
+#print axioms NspFormalization.ProjectedCommonBottomLift.commonSite_read
+#print axioms NspFormalization.ProjectedCommonBottomLift.commonSite_all
+#print axioms NspFormalization.ProjectedCommonBottomLift.move_over_other
+#print axioms NspFormalization.ProjectedCommonBottomLift.mutual_bundle
+#print axioms NspFormalization.ProjectedCommonBottomLift.bundle_saturation
