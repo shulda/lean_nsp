@@ -659,3 +659,4 @@ import NspFormalization.StandardNativeDisplayWindows
 import NspFormalization.ProjectedSupportClosure
 import NspFormalization.StandardNativeWindowSemantics
 import NspFormalization.ProjectedCanonicalSupport
+import NspFormalization.StandardNativeWindowCompleteness
