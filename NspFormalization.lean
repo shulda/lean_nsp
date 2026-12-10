@@ -650,3 +650,4 @@ import NspFormalization.StandardWindowAudit
 import NspFormalization.ProjectedSupportOwnerAncestry
 
 import NspFormalization.StandardProtectedOracle
+import NspFormalization.ProjectedSupportSingleRead

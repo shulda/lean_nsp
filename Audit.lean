@@ -7087,3 +7087,15 @@ import NspFormalization
 #print axioms NspFormalization.StandardProtectedOracle.solveRanks_correct_on
 #print axioms NspFormalization.StandardProtectedOracle.mem_P_on
 #print axioms NspFormalization.StandardProtectedOracle.native_mem_P_on
+
+#print axioms NspFormalization.ProjectedSupportSingleRead.literalInterval
+#print axioms NspFormalization.ProjectedSupportSingleRead.interval_cast_fine
+#print axioms NspFormalization.ProjectedSupportSingleRead.rep_cast_slot
+#print axioms NspFormalization.ProjectedSupportSingleRead.single_strict_descent
+#print axioms NspFormalization.ProjectedSupportSingleRead.single_comparison
+#print axioms NspFormalization.ProjectedSupportSingleRead.single_exact
+#print axioms NspFormalization.ProjectedSupportSingleRead.single_product_exact
+#print axioms NspFormalization.ProjectedSupportSingleRead.owner_alias_exact
+#print axioms NspFormalization.ProjectedSupportSingleRead.HasOwnerAlias
+#print axioms NspFormalization.ProjectedSupportSingleRead.alias_or_real
+#print axioms NspFormalization.ProjectedSupportSingleRead.full_reduced_generator_readouts
