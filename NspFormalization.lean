@@ -657,3 +657,6 @@ import NspFormalization.ProjectedCommonBottomLift
 import NspFormalization.StandardProtectedLevelMotion
 import NspFormalization.StandardNativeDisplayWindows
 import NspFormalization.ProjectedSupportClosure
+
+import NspFormalization.StandardNativeWindowSemantics
+import NspFormalization.StandardNativeWindowCompleteness
