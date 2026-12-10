@@ -7378,3 +7378,16 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeRowCompleteness.row_query_exact
 #print axioms NspFormalization.StandardNativeRowCompleteness.child_origins
 #print axioms NspFormalization.StandardNativeRowCompleteness.display_together
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.fine_of_visible
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.bottom_agrees_lift
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.projected_left_inactive
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.projected_inactive
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.bottomReads
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.site_of_bottom
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.ownerReads
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.ownerReads_no_real
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.generator_idempotent
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.patch
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.patch_bottom
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.patch_literal
+#print axioms NspFormalization.ProjectedOwnerOnlySupport.ownerReads_saturated
