@@ -614,3 +614,5 @@ import NspFormalization.ProjectedSupportDescent
 import NspFormalization.StandardChildRound
 
 import NspFormalization.ProjectedSupportCutRepresentatives
+
+import NspFormalization.StandardChildController
