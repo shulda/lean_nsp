@@ -7194,3 +7194,10 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeDisplayWindows.eqMask_level
 #print axioms NspFormalization.StandardNativeDisplayWindows.relaxed_pair_iff
 #print axioms NspFormalization.StandardNativeDisplayWindows.packet_windows
+#print axioms NspFormalization.ProjectedSupportClosure.real_generator_infinite
+#print axioms NspFormalization.ProjectedSupportClosure.real_generator_entry
+#print axioms NspFormalization.ProjectedSupportClosure.bundle_bottom_agrees
+#print axioms NspFormalization.ProjectedSupportClosure.uncovered_bundle
+#print axioms NspFormalization.ProjectedSupportClosure.mutual_real_exact
+#print axioms NspFormalization.ProjectedSupportClosure.exact_single_closure
+#print axioms NspFormalization.ProjectedSupportClosure.full_generator_closure
