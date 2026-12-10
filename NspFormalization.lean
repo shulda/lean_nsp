@@ -647,3 +647,5 @@ import NspFormalization.StandardParentLeast
 import NspFormalization.ProjectedSupportEffectiveOwners
 
 import NspFormalization.StandardWindowAudit
+
+import NspFormalization.StandardProtectedLevelMotion
