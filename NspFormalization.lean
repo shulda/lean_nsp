@@ -665,3 +665,6 @@ import NspFormalization.StandardNativeRowPlacement
 
 import NspFormalization.ProjectedCanonicalStabilizer
 import NspFormalization.StandardNativeRowAtlas
+
+import NspFormalization.ProjectedPacketRefinement
+import NspFormalization.StandardNativeRowSemantics
