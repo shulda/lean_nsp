@@ -6739,3 +6739,22 @@ import NspFormalization
 #print axioms NspFormalization.StandardHierarchyPrefix.before_ne
 #print axioms NspFormalization.StandardHierarchyPrefix.schedule_nodup
 #print axioms NspFormalization.StandardHierarchyPrefix.exists_schedule
+
+#print axioms NspFormalization.ProjectedParentInjection.Participating
+#print axioms NspFormalization.ProjectedParentInjection.value
+#print axioms NspFormalization.ProjectedParentInjection.kernel
+#print axioms NspFormalization.ProjectedParentInjection.kernel_read
+#print axioms NspFormalization.ProjectedParentInjection.kernel_invariant
+#print axioms NspFormalization.ProjectedParentInjection.correspondence_read
+#print axioms NspFormalization.ProjectedParentInjection.kernel_proper
+#print axioms NspFormalization.ProjectedParentInjection.kernel_floor
+#print axioms NspFormalization.ProjectedParentInjection.cut
+#print axioms NspFormalization.ProjectedParentInjection.recurrent
+#print axioms NspFormalization.ProjectedParentInjection.embed
+#print axioms NspFormalization.ProjectedParentInjection.embed_mk
+#print axioms NspFormalization.ProjectedParentInjection.embed_injective
+#print axioms NspFormalization.ProjectedParentInjection.family
+#print axioms NspFormalization.ProjectedParentInjection.parentReadout
+#print axioms NspFormalization.ProjectedParentInjection.parentReadout_value
+#print axioms NspFormalization.ProjectedParentInjection.common_injection
+#print axioms NspFormalization.ProjectedParentInjection.least_partition
