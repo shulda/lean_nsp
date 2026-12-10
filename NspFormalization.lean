@@ -674,3 +674,4 @@ import NspFormalization.StandardNativeRowCompleteness
 
 import NspFormalization.ProjectedOwnerOnlySupport
 import NspFormalization.StandardNativeWeakRowSemantics
+import NspFormalization.StandardWeakStarCompiler
