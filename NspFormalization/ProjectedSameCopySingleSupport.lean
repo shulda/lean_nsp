@@ -360,4 +360,172 @@ theorem common_bottom_support (hd : CommonBottom H P M ha (ref i))
 
 end Support
 
+section Full
+open HierarchicalRankCoverage ProjectedCanonicalStabilizer ProjectedFinitePartitions
+open NativeInactiveSites NativeBottomFamily FineOrbitIndex FineEdgeAlgebraicSupport
+variable {n' : (allHierarchy hom normal nonhard).Rank → Nat} (P' : Scheme S n')
+variable (M' : Model.{0,v,0} (copyLanguage P' A))
+variable (ha' : ExactAge (allHierarchy hom normal nonhard) P' M')
+variable {I : Type z} [DecidableEq I] {c' e' : I → Copy P'}
+variable (ref' : (i : I) → Site M'.Point (roles (allHierarchy hom normal nonhard) P' (c' i) (e' i)))
+local notation "H'" => allHierarchy hom normal nonhard
+variable (homM' : ∀ J : Copy P' → Type v, ExtendsFiniteIsomorphisms M'.palette J)
+
+/-- A factor handled by the support theorem is either a same-copy
+    common-bottom site or a genuine visible distinct-copy site. -/
+def RealFactor (i : I) : Prop := CommonBottom H' P' M' ha' (ref' i) ∨
+  ∃ p : ProjectedComparisonMasks.Site H' P' (c' i) (e' i),
+    SiteCyclicDiagram.Read M'.palette (ref' i) (ref' i) false true = p.label ∧ c' i ≠ e' i
+
+/-- The analogous factor condition for ordered owner kernels. -/
+def BottomFactor (i : I) : Prop := CommonBottom H' P' M' ha' (ref' i) ∨
+  ∃ p : ProjectedComparisonMasks.Site H' P' (c' i) (e' i),
+    SiteCyclicDiagram.Read M'.palette (ref' i) (ref' i) false true = p.label ∧ c' i ≠ e' i ∧
+      Inactive (fun s => chooseData s hom nonhard) (A.colour (c' i).1 (e' i).1 p.left p.right)
+
+include ha' homM' in
+/-- The same generator closure and saturation hold for mixed products of
+    the two classes of genuine sites. -/
+theorem full_real_factor_support (E : Setoid (ProductSites H' P' M' ref'))
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act E)
+    (i : I) (hc : RealFactor P' M' ha' ref' i) :
+    ∃ r : Reads H' P' (roles H' P' (c' i) (e' i)),
+      (∀ b u w, same H' P' M' ha' r u.val w.val → (slice E i b).r u w) ∧
+      (∀ x y, E.r x y → ∀ t, Covered H' P' M' ha' (generatorFrame H' P' M' ha' ref' i r (y i)) t →
+        Covered H' P' M' ha' (generatorFrame H' P' M' ha' ref' i r (x i)) t) := by
+  rcases hc with h | ⟨p,hp,hne⟩
+  · obtain ⟨r,_,he,hc⟩ := common_bottom_real_support H' P' M' ha' ref' E homM' hE i
+      (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) h
+    exact ⟨r,fun b u w => (he b u w).mpr,hc⟩
+  · exact full_generator_closure P' M' ha' ref' E homM' hE i p hp hne
+
+include ha' homM' in
+/-- The owner-only support theorem also applies to the mixed factor family;
+    at common-bottom sites it uses just one literal slot. -/
+theorem full_bottom_factor_support (E : Setoid (ProductSites H' P' M' ref'))
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act E)
+    (i : I) (hc : BottomFactor P' M' ha' ref' i)
+    (hbottom : ∀ b u w, same H' P' M' ha' (bottomReads H' P' (roles H' P' (c' i) (e' i))) u.val w.val → (slice E i b).r u w) :
+    ∃ r : Reads H' P' (roles H' P' (c' i) (e' i)),
+      (∀ j, r j ≠ .real) ∧
+      (∀ x : Sites H' P' M' ref' i, Irredundant H' P' M' ha' ref' i r x) ∧
+      (∀ b u w, same H' P' M' ha' r u.val w.val → (slice E i b).r u w) ∧
+      (∀ x y, E.r x y → ∀ t, Covered H' P' M' ha' (generatorFrame H' P' M' ha' ref' i r (y i)) t →
+        Covered H' P' M' ha' (generatorFrame H' P' M' ha' ref' i r (x i)) t) := by
+  rcases hc with h | ⟨p,hp,hne,hinactive⟩
+  · obtain ⟨r,hr,ht,he,hc⟩ := common_bottom_support H' P' M' ha' ref' E homM' hE i
+      (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) h hbottom
+    refine ⟨r,hr,?_,fun b u w => (he b u w).mpr,hc⟩
+    intro x
+    have hu : Function.update r true .omitted = r := by
+      funext j
+      cases j
+      · simp
+      · simpa only [Function.update_self] using ht.symm
+    exact hu ▸ omitted_irredundant H' P' M' ha' ref' i r x true
+  · exact full_owner_only_reads P' M' ha' ref' E homM' hE i p hp hne hinactive hbottom
+
+variable [Finite I]
+
+include ha' homM' in
+/-- In a mixed product every finite invariant partition depends only on
+    literal representatives of the finite original endpoint sorts. -/
+theorem mixed_finite_partition_readouts (hc : ∀ i, RealFactor P' M' ha' ref' i)
+    (D : Setoid (ProductSites H' P' M' ref'))
+    (hD : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act D)
+    (hf : Finite (Quotient D)) (x y : ProductSites H' P' M' ref')
+    (he : ∀ i j, Finite (X (roles H' P' (c' i) (e' i) j).1) → (x i).val j = (y i).val j) : D.r x y := by
+  let K (i : I) : Setoid (Sites H' P' M' ref' i) :=
+    ⟨fun a b => ∀ j, Finite (X (roles H' P' (c' i) (e' i) j).1) → a.val j = b.val j,
+      ⟨fun _ _ _ => rfl,fun h j hj => (h j hj).symm,fun h k j hj => (h j hj).trans (k j hj)⟩⟩
+  apply kernel_product D K _ x y he
+  intro i b u w h
+  obtain ⟨r,hs,hcov⟩ := full_real_factor_support P' M' ha' ref' homM' D hD i (hc i)
+  exact hs b u w (finite_read_agrees H' P' M' ha' ref' D hD hf
+    (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) homM' i r hcov x u w h)
+
+include ha' homM' in
+/-- No finite invariant partition on mixed sites with infinite original
+    endpoint sorts. -/
+theorem mixed_no_finite_partition (hc : ∀ i, RealFactor P' M' ha' ref' i)
+    (hi : ∀ i j, Infinite (X (roles H' P' (c' i) (e' i) j).1)) :
+    FineTableAffineFibres.NoFinitePartition (productSiteAction H' P' M' ref').act := by
+  intro D hD hf x y
+  apply mixed_finite_partition_readouts P' M' ha' ref' homM' hc D hD hf x y
+  intro i j h
+  exact ((not_finite_iff_infinite.mpr (hi i j)) h).elim
+
+include ha' homM' in
+/-- Actual finite refinements in mixed products still have two-power
+    index, with the packet and owner actions handled together. -/
+theorem mixed_finite_refinement (hc : ∀ i, RealFactor P' M' ha' ref' i)
+    (D E : Setoid (ProductSites H' P' M' ref'))
+    (hD : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act D)
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act E)
+    (href : ∀ a b, D.r a b → E.r a b) (x : ProductSites H' P' M' ref')
+    (hf : Finite (Quotient (refinement D E x))) :
+    ∃ n : Nat, Nat.card (Quotient (refinement D E x)) = 2 ^ n := by
+  classical
+  let _ := hf
+  let : Nonempty (Quotient (refinement D E x)) := ⟨Quotient.mk _ ⟨x,E.refl x⟩⟩
+  have he := refinement_index (productSiteAction H' P' M' ref')
+    (product_transitive P' M' ref' homM') D E hD hE x
+  have hn : (imaginarySubgroup H' P' M' ref' D hD x).relIndex
+      (imaginarySubgroup H' P' M' ref' E hE x) ≠ 0 := by
+    change (classSubgroup (productSiteAction H' P' M' ref') D hD x).relIndex
+      (classSubgroup (productSiteAction H' P' M' ref') E hE x) ≠ 0
+    rw [he]
+    exact Nat.ne_of_gt Nat.card_pos
+  have data (i : I) := full_real_factor_support P' M' ha' ref' homM' D hD i (hc i)
+  let r (i : I) := Classical.choose (data i)
+  have hs (i : I) := (Classical.choose_spec (data i)).1
+  have hcov (i : I) := (Classical.choose_spec (data i)).2
+  have hb (q : I × CutIndex A) : Finite (AlgebraicFibre H' P' M' ha' ref' E hE x q) ∧
+      Nat.card (AlgebraicFibre H' P' M' ha' ref' E hE x q) ≤ 2 := by
+    obtain ⟨s,hss,_⟩ := full_real_factor_support P' M' ha' ref' homM' E hE q.1 (hc q.1)
+    exact algebraic_bound H' P' M' ha' ref' E hE q.1 s hss
+      (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) homM' x q.2
+  obtain ⟨n,h⟩ := refinement_index_power H' P' M' ha' ref' D E hD hE r x hcov hs
+    (classSubgroup_mono (productSiteAction H' P' M' ref') href x) hn hb
+  exact ⟨n,he.symm.trans h⟩
+
+include ha' homM' in
+/-- Ordered ancestor kernels directly on mixed actual bottom-site products. -/
+theorem mixed_ordered_bottom_kernel (hc : ∀ i, BottomFactor P' M' ha' ref' i)
+    (E' : Setoid (BottomProduct H' P' M' ha' ref'))
+    (hE' : FineTableAffineFibres.Invariant (bottomProductAction H' P' M' ha' ref').act E')
+    (f : Operation M'.Point 2) (hf : ListPreserving M'.palette f) (hi : OwnerInjective H' P' M' ha' f)
+    (hpres : ∀ a b x y, E'.r a b → E'.r x y →
+      E'.r (bottomProductCombine H' P' M' ha' f hf ref' a x) (bottomProductCombine H' P' M' ha' f hf ref' b y)) :
+    ∃ r : ∀ i, Reads H' P' (roles H' P' (c' i) (e' i)),
+      (∀ i j, r i j ≠ .real) ∧
+      (∀ i x, Irredundant H' P' M' ha' ref' i (r i) x) ∧
+      (∀ x y : BottomProduct H' P' M' ha' ref', E'.r x y ↔
+        ∀ i, ancestorRead H' P' M' ha' ref' i (r i) (x i) =
+          ancestorRead H' P' M' ha' ref' i (r i) (y i)) := by
+  let E := Setoid.comap (toProduct H' P' M' ha' ref') E'
+  have hE := pullback_invariant H' P' M' ha' ref' E' hE'
+  have data (i : I) := full_bottom_factor_support P' M' ha' ref' homM' E hE i (hc i)
+    (pullback_bottom H' P' M' ha' ref' E' i)
+  let r (i : I) := Classical.choose (data i)
+  have hr (i : I) := (Classical.choose_spec (data i)).1
+  have hir (i : I) := (Classical.choose_spec (data i)).2.1
+  have hs (i : I) := (Classical.choose_spec (data i)).2.2.1
+  have hcov (i : I) := (Classical.choose_spec (data i)).2.2.2
+  have hker := ordered_kernel H' P' M' ha' homM' ref' E f hf r hi hr hir hs hcov
+    (pullback_preserves H' P' M' ha' f hf ref' E' hpres)
+  refine ⟨r,hr,hir,?_⟩
+  intro x y
+  obtain ⟨u,rfl⟩ := toProduct_surjective H' P' M' ha' ref' x
+  obtain ⟨w,rfl⟩ := toProduct_surjective H' P' M' ha' ref' y
+  change E.r u w ↔ _
+  rw [hker u w]
+  constructor
+  · intro h i
+    exact (ancestorRead_eq H' P' M' ha' ref' i (r i) (hr i) (u i) (w i)).mpr (h i)
+  · intro h i
+    exact (ancestorRead_eq H' P' M' ha' ref' i (r i) (hr i) (u i) (w i)).mp (h i)
+
+end Full
+
 end NspFormalization.ProjectedSameCopySingleSupport
