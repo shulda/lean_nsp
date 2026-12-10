@@ -7142,3 +7142,11 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedCommonBottomLift.move_over_other
 #print axioms NspFormalization.ProjectedCommonBottomLift.mutual_bundle
 #print axioms NspFormalization.ProjectedCommonBottomLift.bundle_saturation
+
+#print axioms NspFormalization.ProjectedSupportClosure.real_generator_infinite
+#print axioms NspFormalization.ProjectedSupportClosure.real_generator_entry
+#print axioms NspFormalization.ProjectedSupportClosure.bundle_bottom_agrees
+#print axioms NspFormalization.ProjectedSupportClosure.uncovered_bundle
+#print axioms NspFormalization.ProjectedSupportClosure.mutual_real_exact
+#print axioms NspFormalization.ProjectedSupportClosure.exact_single_closure
+#print axioms NspFormalization.ProjectedSupportClosure.full_generator_closure
