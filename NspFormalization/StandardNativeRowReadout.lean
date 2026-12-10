@@ -181,5 +181,33 @@ theorem read_lt_iff (a b : Tag S) (ha : a ∈ occurrences I) (hb : b ∈ occurre
   · rintro ⟨k,hk⟩
     exact ((chart_oriented_iff H p (R.domain a ha had) (R.domain b hb hbd)).mp hk).2
 
+/-- The order on literal labels is the order of the actual child values. -/
+noncomputable def sign (x y : Nat) : Ordering := by
+  classical
+  exact if R.read x < R.read y then .lt else if R.read y < R.read x then .gt else .eq
+
+omit [Finite H.RootType] [∀ k, Finite (H.ProperType k)] in
+theorem sign_lt (x y : Nat) : sign H p R x y = .lt ↔ R.read x < R.read y := by
+  classical
+  by_cases h : R.read x < R.read y
+  · simp [sign,h]
+  · by_cases h' : R.read y < R.read x <;> simp [sign,h,h']
+
+omit [Finite H.RootType] [∀ k, Finite (H.ProperType k)] in
+theorem sign_eq (x y : Nat) : sign H p R x y = .eq ↔ R.read x = R.read y := by
+  classical
+  rcases lt_trichotomy (R.read x) (R.read y) with h | h | h
+  · rw [sign,ite_eq_left h]; simp [ne_of_lt h]
+  · rw [sign,h]; simp
+  · rw [sign,ite_eq_right (not_lt_of_ge h.le),ite_eq_left h]; simp [ne_of_gt h]
+
+omit [Finite H.RootType] [∀ k, Finite (H.ProperType k)] in
+theorem sign_weak (x y : Nat) : sign H p R x y ≠ .gt ↔ R.read x ≤ R.read y := by
+  classical
+  rcases lt_trichotomy (R.read x) (R.read y) with h | h | h
+  · rw [sign,ite_eq_left h]; simp [h.le]
+  · rw [sign,h]; simp
+  · rw [sign,ite_eq_right (not_lt_of_ge h.le),ite_eq_left h]; simp [not_le_of_gt h]
+
 end DisplayRead
 end NspFormalization.StandardNativeRowReadout
