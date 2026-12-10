@@ -7310,3 +7310,6 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedPacketRefinement.literalReadSetoid
 #print axioms NspFormalization.ProjectedPacketRefinement.phase_fixer_subset
 #print axioms NspFormalization.ProjectedPacketRefinement.refinement_index_power
+#print axioms NspFormalization.ProjectedPacketRefinement.full_refinement_index_power
+#print axioms NspFormalization.ProjectedPacketRefinement.product_transitive
+#print axioms NspFormalization.ProjectedPacketRefinement.full_finite_refinement

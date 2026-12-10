@@ -322,5 +322,80 @@ theorem refinement_index_power
   rw [hm,Nat.pow_add]
 
 end Product
+set_option maxHeartbeats 600000
+
+section Full
+open HierarchicalRankCoverage ProjectedSupportClosure
+variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable {hom : ∀ J : S → Type v, ExtendsFiniteIsomorphisms A J}
+variable {normal : ∀ J : S → Type v, TriangleNormal A J}
+variable {nonhard : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)}
+variable {n : (allHierarchy hom normal nonhard).Rank → Nat} (P : Scheme S n)
+variable (M : Model.{0,v,0} (copyLanguage P A)) (ha : ExactAge (allHierarchy hom normal nonhard) P M)
+variable {I : Type z} {c e : I → Copy P}
+variable (ref : (i : I) → Site M.Point (roles (allHierarchy hom normal nonhard) P (c i) (e i)))
+local notation "H'" => allHierarchy hom normal nonhard
+variable [Finite I] [DecidableEq I]
+
+include ha in
+/-- Actual finite refinements of visible distinct-copy sites have 2-power
+    index, including both the owner action and the residual real phases. -/
+theorem full_refinement_index_power (D E : Setoid (ProductSites H' P M ref))
+    (hD : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act D)
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act E)
+    (href : ∀ a b, D.r a b → E.r a b)
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (p : (i : I) → ProjectedComparisonMasks.Site H' P (c i) (e i))
+    (hp : ∀ i, SiteCyclicDiagram.Read M.palette (ref i) (ref i) false true = (p i).label)
+    (hne : ∀ i, c i ≠ e i) (x : ProductSites H' P M ref)
+    (hf : (imaginarySubgroup H' P M ref D hD x).relIndex (imaginarySubgroup H' P M ref E hE x) ≠ 0) :
+    ∃ n : Nat, (imaginarySubgroup H' P M ref D hD x).relIndex (imaginarySubgroup H' P M ref E hE x) = 2 ^ n := by
+  classical
+  have data (i : I) := full_generator_closure P M ha ref D homM hD i (p i) (hp i) (hne i)
+  let r (i : I) := Classical.choose (data i)
+  have hs (i : I) := (Classical.choose_spec (data i)).1
+  have hc (i : I) := (Classical.choose_spec (data i)).2
+  exact refinement_index_power H' P M ha ref D E hD hE r x hc hs
+    (classSubgroup_mono (productSiteAction H' P M ref) href x) hf
+    (full_owner_bounds P M ha ref E hE homM p hp hne x)
+
+omit [Finite I] [DecidableEq I] in
+/-- The independent product of genuine site orbits is transitive. -/
+theorem product_transitive (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (x y : ProductSites H' P M ref) : ∃ g, (productSiteAction H' P M ref).act g x = y := by
+  classical
+  have move (i : I) := (pair_data homM (ref i)).transitive (x i) (y i)
+  let g (i : I) := Classical.choose (move i)
+  exact ⟨g,funext (fun i => Classical.choose_spec (move i))⟩
+
+include ha in
+/-- The actual number of refined classes in each class is a power of two.
+    Finiteness is the only index hypothesis on the refinement. -/
+theorem full_finite_refinement (D E : Setoid (ProductSites H' P M ref))
+    (hD : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act D)
+    (hE : FineTableAffineFibres.Invariant (productSiteAction H' P M ref).act E)
+    (href : ∀ a b, D.r a b → E.r a b)
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (p : (i : I) → ProjectedComparisonMasks.Site H' P (c i) (e i))
+    (hp : ∀ i, SiteCyclicDiagram.Read M.palette (ref i) (ref i) false true = (p i).label)
+    (hne : ∀ i, c i ≠ e i) (x : ProductSites H' P M ref)
+    (hf : Finite (Quotient (refinement D E x))) :
+    ∃ n : Nat, Nat.card (Quotient (refinement D E x)) = 2 ^ n := by
+  let _ := hf
+  let : Nonempty (Quotient (refinement D E x)) := ⟨Quotient.mk _ ⟨x,E.refl x⟩⟩
+  have he := refinement_index (productSiteAction H' P M ref)
+    (product_transitive P M ref homM) D E hD hE x
+  have hn : (imaginarySubgroup H' P M ref D hD x).relIndex
+      (imaginarySubgroup H' P M ref E hE x) ≠ 0 := by
+    change (classSubgroup (productSiteAction H' P M ref) D hD x).relIndex
+      (classSubgroup (productSiteAction H' P M ref) E hE x) ≠ 0
+    rw [he]
+    exact Nat.ne_of_gt Nat.card_pos
+  obtain ⟨n,hn'⟩ := full_refinement_index_power P M ha ref D E hD hE href homM p hp hne x hn
+  exact ⟨n,he.symm.trans hn'⟩
+
+end Full
+
 end
 end NspFormalization.ProjectedPacketRefinement
