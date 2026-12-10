@@ -114,4 +114,104 @@ theorem covered_move (g : Relabelling M.palette) (x : D) (a : Entry H P M ha)
 
 end Product
 
+section Algebraic
+set_option maxHeartbeats 400000
+variable {I : Type z} [DecidableEq I] {c e : I → Copy P}
+variable (ref : (i : I) → Site M.Point (roles H P (c i) (e i)))
+local notation "G" => (I → Relabelling M.palette)
+abbrev ProductSites := (i : I) → Sites H P M ref i
+local notation "Y" => ProductSites H P M ref
+
+/-- Independent factors act by the actual relabellings on their sites. -/
+def productSiteAction : Action G Y where
+  act := piAct (siteAct H P M ref)
+  one_act _ := funext (fun _ => Subtype.ext rfl)
+  mul_act _ _ _ := funext (fun _ => Subtype.ext rfl)
+
+/-- Read the owner action in just the selected independent factor. -/
+noncomputable def factorOwnerAction (i : I) (d : CutIndex A) : Action G (Owner H P M ha d) where
+  act g := (ownerAction H P M ha d).act (g i)
+  one_act x := (ownerAction H P M ha d).one_act x
+  mul_act g h x := (ownerAction H P M ha d).mul_act (g i) (h i) x
+
+variable (E : Setoid Y)
+variable (hE : ∀ g x y, E.r x y → E.r (piAct (siteAct H P M ref) g x) (piAct (siteAct H P M ref) g y))
+variable (i : I) (r : Reads H P (roles H P (c i) (e i)))
+variable (x : Y)
+local notation "T" => productSiteAction H P M ref
+local notation "F" => siteFrame H P M ha ref i r (x i)
+local notation "L" => generatorFrame H P M ha ref i r (x i)
+
+variable (hsat : ∀ b u v, same H P M ha r u.val v.val → (slice E i b).r u v)
+variable (hclosure : ∀ a b : Y, E.r a b → ∀ t, Covered H P M ha (generatorFrame H P M ha ref i r (b i)) t →
+  Covered H P M ha (generatorFrame H P M ha ref i r (a i)) t)
+
+include hsat in
+/-- The fixer of the literal factor reads, acting only in that factor,
+    belongs to the stabilizer of the actual product imaginary. -/
+theorem single_fixer_mem (g : Relabelling M.palette) (hg : (fixMixed H P M ha F).mem g) :
+    Function.update (fun _ : I => 1) i g ∈ (classSubgroup T E hE x) := by
+  have he : same H P M ha r (x i).val (siteAct H P M ref i g (x i)).val := by
+    intro j
+    apply agrees_symm H P M ha (r j)
+    exact agrees_fixed H P M ha (r j) ((x i).val j) F g hg
+      (fun a h => mem_siteFrame H P M ha ref i r (x i) j a h)
+  have hs := hsat x (x i) (siteAct H P M ref i g (x i)) he
+  change E.r (Function.update x i (x i)) (Function.update x i (siteAct H P M ref i g (x i))) at hs
+  rw [Function.update_eq_self] at hs
+  change E.r x ((T).act (Function.update (fun _ : I => 1) i g) x)
+  have eq : (T).act (Function.update (fun _ : I => 1) i g) x =
+      Function.update x i (siteAct H P M ref i g (x i)) := by
+    funext j
+    by_cases hj : j = i
+    · subst j; simp only [productSiteAction,piAct,Function.update_self]
+    · simp only [productSiteAction,piAct,Function.update_of_ne hj]
+      exact siteAct_id H P M ref j (x j)
+  rwa [eq]
+
+variable (hroot : Finite H.RootType) (hproper : ∀ b, Finite (H.ProperType b))
+variable (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+
+include hsat hclosure hroot hproper homM in
+/-- The full algebraic owner support of a product imaginary is exactly
+    the closure of the checked saturated generator reads in each factor.
+    In particular this description does not depend on the choice of reads. -/
+theorem algebraic_iff_covered (d : CutIndex A) (y : Owner H P M ha d) :
+    Finite ((factorOwnerAction H P M ha (I := I) i d).Orbit (FineEdgeAlgebraicSupport.asData (classSubgroup T E hE x)) y) ↔
+    Covered H P M ha L (.inr ⟨d,y⟩) := by
+  let V := factorOwnerAction H P M ha (I := I) i d
+  let W := ownerAction H P M ha d
+  constructor
+  · intro hf
+    let _ := hf
+    let lift (u : W.Orbit (fixMixed H P M ha F) y) : V.Orbit (FineEdgeAlgebraicSupport.asData (classSubgroup T E hE x)) y :=
+      ⟨u.val,by
+        obtain ⟨g,hg,hgu⟩ := u.property
+        refine ⟨Function.update (fun _ : I => 1) i g,
+          single_fixer_mem H P M ha ref E hE i r x hsat g hg,?_⟩
+        change W.act (Function.update (fun _ : I => 1) i g i) y = u.val
+        rw [Function.update_self]
+        exact hgu⟩
+    have hfin : Finite (W.Orbit (fixMixed H P M ha F) y) :=
+      Finite.of_injective lift (fun u w he => Subtype.ext (congrArg Subtype.val he))
+    obtain ⟨a,ha',hdet⟩ := (mixed_frame_iff H P M ha hroot hproper homM d
+      (ProjectedComparisonAmalgamation.cut_infinite (hom := hom) (nonhard := nonhard) d) F y).mp hfin
+    rcases List.mem_append.mp ha' with hf' | ht'
+    · obtain ⟨b,hb,hb'⟩ := determining_entry_generator H P M ha (r false) ((x i).val false) a hf' d y hdet
+      exact ⟨b,generator_mem_frame H P M ha ref i r (x i) false b hb,hb'⟩
+    · obtain ⟨b,hb,hb'⟩ := determining_entry_generator H P M ha (r true) ((x i).val true) a ht' d y hdet
+      exact ⟨b,generator_mem_frame H P M ha ref i r (x i) true b hb,hb'⟩
+  · intro hy
+    let _ := (covered_bound H P M ha ref i r (x i) d).1
+    let read (u : V.Orbit (FineEdgeAlgebraicSupport.asData (classSubgroup T E hE x)) y) : CoveredOwner H P M ha ref i r (x i) d :=
+      ⟨u.val,by
+        obtain ⟨g,hg,hgu⟩ := u.property
+        have hg' : E.r x ((T).act g x) := hg
+        have h := covered_move H P M ha ref i r (g i) (x i) (.inr ⟨d,y⟩) hy
+        have h' := hclosure x ((T).act g x) hg' _ h
+        change Covered H P M ha L (.inr ⟨d,V.act g y⟩) at h'
+        rwa [hgu] at h'⟩
+    exact Finite.of_injective read (fun u w he => Subtype.ext (congrArg Subtype.val he))
+
+end Algebraic
 end NspFormalization.ProjectedCanonicalSupport
