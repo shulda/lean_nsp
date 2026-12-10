@@ -668,3 +668,6 @@ import NspFormalization.StandardNativeRowAtlas
 
 import NspFormalization.ProjectedPacketRefinement
 import NspFormalization.StandardNativeRowSemantics
+
+import NspFormalization.ProjectedFinitePartitions
+import NspFormalization.StandardNativeRowCompleteness
