@@ -608,3 +608,5 @@ import NspFormalization.StandardRowTable
 import NspFormalization.ProjectedSupportComparisonWitness
 
 import NspFormalization.StandardWeakRowRestart
+
+import NspFormalization.ProjectedSupportDescent
