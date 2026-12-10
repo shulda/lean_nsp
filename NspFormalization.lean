@@ -606,3 +606,5 @@ import NspFormalization.ProjectedSupportPinning
 import NspFormalization.StandardRowTable
 
 import NspFormalization.ProjectedSupportComparisonWitness
+
+import NspFormalization.StandardWeakRowRestart
