@@ -7220,3 +7220,8 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeWindowSemantics.separation_witness_iff
 #print axioms NspFormalization.StandardNativeWindowSemantics.base_witness_sound
 #print axioms NspFormalization.StandardNativeWindowSemantics.separation_witness_sound
+#print axioms NspFormalization.StandardNativeRowPlacement.Tied
+#print axioms NspFormalization.StandardNativeRowPlacement.StrictTests
+#print axioms NspFormalization.StandardNativeRowPlacement.Kept
+#print axioms NspFormalization.StandardNativeRowPlacement.ChartMove
+#print axioms NspFormalization.StandardNativeRowPlacement.place_chart
