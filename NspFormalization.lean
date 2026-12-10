@@ -629,3 +629,5 @@ import NspFormalization.PrefixProjectedAge
 import NspFormalization.ProjectedSupportInitialReads
 
 import NspFormalization.ProjectedParentInjection
+
+import NspFormalization.ProjectedComparisonRootedSlices
