@@ -194,4 +194,180 @@ theorem combines_determines (hf : ListPreserving M.palette f) (hi : OwnerInjecti
 
 end ReadOperations
 
+section SiteOperations
+open ProjectedSupportComparisonWitness
+variable {I : Type z} {c e : I → Copy P}
+variable (ref : (i : I) → Site M.Point (roles H P (c i) (e i)))
+variable (f : Operation M.Point 2) (hf : ListPreserving M.palette f)
+variable (i : I)
+local notation "σ" => roles H P (c i) (e i)
+local notation "D" => Sites H P M ref i
+
+/-- Coordinatewise application stays on the actual two-role orbit. -/
+def siteCombine (x y : D) : D :=
+  ⟨fun j => f (σ j) (two (x.val j) (y.val j)),by
+    intro j k
+    obtain ⟨t,ht⟩ := hf (⟨σ j,two (x.val j) (y.val j)⟩,⟨σ k,two (x.val k) (y.val k)⟩)
+    change M.colour (σ j) (σ k) (f (σ j) (two (x.val j) (y.val j))) (f (σ k) (two (x.val k) (y.val k))) =
+      M.colour (σ j) (σ k) (two (x.val j) (y.val j) t) (two (x.val k) (y.val k) t) at ht
+    rcases fin2_cases t with rfl | rfl
+    · simp only [two_zero] at ht
+      exact ht.trans (x.property j k)
+    · simp only [two_one] at ht
+      exact ht.trans (y.property j k)⟩
+
+variable (r : Reads H P (roles H P (c i) (e i)))
+
+theorem generator_mem_owner (x : D) (j : Bool) (d : CutIndex A)
+    (hd : Nonempty (SafeParentChart.ParentMap d.invariant (σ j).1))
+    (hj : generatorSlot H P (r j) = .owner d hd) :
+    (Sum.inr ⟨d,copyOwner H P M ha d (σ j) hd (x.val j)⟩ : Entry H P M ha) ∈
+      generatorEntries H P M ha ref i r x j := by
+  simp [generatorEntries,hj,entries]
+
+theorem generator_combines (x y : D) (j : Bool) (d : CutIndex A)
+    (hd : Nonempty (SafeParentChart.ParentMap d.invariant (σ j).1)) :
+    Combines H P M ha f d (copyOwner H P M ha d (σ j) hd (x.val j))
+      (copyOwner H P M ha d (σ j) hd (y.val j))
+      (copyOwner H P M ha d (σ j) hd ((siteCombine H P M ref f hf i x y).val j)) :=
+  ⟨σ j,hd,x.val j,y.val j,rfl,rfl,rfl⟩
+
+include homM in
+/-- A fixed first site distinguishes the irredundant generator positions,
+    even if two different original cuts have mutually determining values. -/
+theorem ordered_same (hi : OwnerInjective H P M ha f)
+    (hr : ∀ j, r j ≠ .real)
+    (hir : ∀ x : D, Irredundant H P M ha ref i r x)
+    (s x y : D)
+    (hc : ∀ t, Covered H P M ha (generatorFrame H P M ha ref i r (siteCombine H P M ref f hf i s x)) t ↔
+      Covered H P M ha (generatorFrame H P M ha ref i r (siteCombine H P M ref f hf i s y)) t) :
+    same H P M ha r x.val y.val := by
+  intro j
+  cases hj : r j with
+  | omitted => simp [agrees]
+  | real => exact (hr j hj).elim
+  | owner d hd =>
+    let sx := siteCombine H P M ref f hf i s x
+    let sy := siteCombine H P M ref f hf i s y
+    have hg : generatorSlot H P (r j) = .owner d hd := by rw [hj]; rfl
+    let a : Entry H P M ha := .inr ⟨d,copyOwner H P M ha d (σ j) hd (sx.val j)⟩
+    have ha' : a ∈ generatorEntries H P M ha ref i r sx j :=
+      generator_mem_owner H P M ha ref i r sx j d hd hg
+    obtain ⟨b,⟨hb,hba,hab⟩,_⟩ := generator_match H P M ha ref i r sy sx (hir sy) (hir sx)
+      (fun t => (hc t).symm) a (generator_mem_frame H P M ha ref i r sx j a ha')
+    obtain ⟨k,hk⟩ := (mem_generatorFrame H P M ha ref i r sy b).mp hb
+    obtain ⟨d',hd',hg',hb'⟩ := generator_entry_owner H P M ha (r k) (sy.val k) b hk
+    have haCombine := generator_combines H P M ha ref f hf i s x j d hd
+    have hbCombine := generator_combines H P M ha ref f hf i s y k d' hd'
+    change Determines H P M ha (.inr ⟨d,copyOwner H P M ha d (σ j) hd (sx.val j)⟩) b at hab
+    rw [hb'] at hab
+    have hin := combines_determines H P M ha homM f hf hi haCombine hbCombine hab
+    have hs0 := generator_mem_owner H P M ha ref i r s j d hd hg
+    have hs1 := generator_mem_owner H P M ha ref i r s k d' hd' hg'
+    have hkj : k = j := by
+      by_contra hn
+      exact hir s k j hn _ hs0 _ hs1 hin.1
+    have hy1 := generator_mem_owner H P M ha ref i r y k d' hd' hg'
+    subst k
+    have hy0 := generator_mem_owner H P M ha ref i r y j d hd hg
+    have he := generator_unique H P M ha ref i r y j _ _ hy1 hy0
+    have hdet : Determines H P M ha
+        (.inr ⟨d,copyOwner H P M ha d (σ j) hd (x.val j)⟩)
+        (.inr ⟨d,copyOwner H P M ha d (σ j) hd (y.val j)⟩) := he ▸ hin.2
+    simp only [agrees]
+    exact determined_unique H P M ha _ d _ _ (fun _ h => h) hdet
+
+end SiteOperations
+
+section Product
+open ProjectedSupportComparisonWitness
+variable {I : Type z} [Finite I] [DecidableEq I] {c e : I → Copy P}
+variable (ref : (i : I) → Site M.Point (roles H P (c i) (e i)))
+variable (E : Setoid (ProductSites H P M ref))
+variable (f : Operation M.Point 2) (hf : ListPreserving M.palette f)
+variable (r : ∀ i, Reads H P (roles H P (c i) (e i)))
+
+def productCombine (x y : ProductSites H P M ref) : ProductSites H P M ref :=
+  fun i => siteCombine H P M ref f hf i (x i) (y i)
+
+include homM in
+/-- Exact ordered kernel from saturated irredundant owner readouts and
+    preservation by the common actual injection. -/
+theorem ordered_kernel (hi : OwnerInjective H P M ha f)
+    (hr : ∀ i j, r i j ≠ .real)
+    (hir : ∀ i x, Irredundant H P M ha ref i (r i) x)
+    (hs : ∀ i b u w, same H P M ha (r i) u.val w.val → (slice E i b).r u w)
+    (hc : ∀ i a b, E.r a b → ∀ t,
+      Covered H P M ha (generatorFrame H P M ha ref i (r i) (b i)) t →
+      Covered H P M ha (generatorFrame H P M ha ref i (r i) (a i)) t)
+    (hp : ∀ a b x y, E.r a b → E.r x y →
+      E.r (productCombine H P M ref f hf a x) (productCombine H P M ref f hf b y))
+    (x y : ProductSites H P M ref) :
+    E.r x y ↔ ∀ i, same H P M ha (r i) (x i).val (y i).val := by
+  constructor
+  · intro h i
+    have hxy := hp x x x y (E.refl x) h
+    exact ordered_same H P M ha homM ref f hf i (r i) hi (hr i) (hir i) (x i) (x i) (y i)
+      (fun t => equivalent_coverage H P M ha ref E r hc _ _ hxy i t)
+  · exact owner_kernel_subset H P M ha ref E r hs x y
+
+end Product
+
+section Full
+open HierarchicalRankCoverage ProjectedSupportComparisonWitness NativeInactiveSites NativeBottomFamily
+variable {n' : (allHierarchy hom normal nonhard).Rank → Nat} (P' : Scheme S n')
+variable (M' : Model.{0,v,0} (copyLanguage P' A))
+variable (ha' : ExactAge (allHierarchy hom normal nonhard) P' M')
+local notation "H'" => allHierarchy hom normal nonhard
+local instance copiedSortFinite' : Finite (Copy P') := copy_finite P'
+local instance copiedColourFinite' (c e : Copy P') : Finite (M'.palette.Colour c e) :=
+  projected_finite c.1 e.1
+
+/-- On the full selected hierarchy the actual recurrence premise for
+    common owner injection is a theorem. -/
+theorem full_common_owner_injection [∀ e, Countable (M'.Point e)]
+    (homM' : ∀ J : Copy P' → Type v, ExtendsFiniteIsomorphisms M'.palette J)
+    (hnoM' : ¬ NPHard (StandardNetwork.encoding M'.palette) (StandardNetwork.problem M'.palette)) :
+    ∃ f : Operation M'.Point 2, ListPreserving M'.palette f ∧ Canonical M'.palette f ∧
+      OwnerInjective H' P' M' ha' f := by
+  obtain ⟨f,hf,hcan,hi⟩ := all_common_injection H' P' M' ha' homM'
+    (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) hnoM'
+    (all_recurrent hom normal nonhard P' M' ha')
+  exact ⟨f,hf,hcan,ownerInjective_of_all H' P' M' ha' homM'
+    (all_root_finite hom normal nonhard) (all_proper_finite hom normal nonhard) hf hi⟩
+
+variable {I : Type z} [Finite I] [DecidableEq I] {c' e' : I → Copy P'}
+variable (ref' : (i : I) → Site M'.Point (roles (allHierarchy hom normal nonhard) P' (c' i) (e' i)))
+
+/-- The actual ordered ancestor kernel on products of inactive visible
+    distinct-copy sites, for an equivalence pulled back from bottom sites
+    and preserved by the common owner-injective operation. -/
+theorem full_ordered_owner_kernel
+    (E' : Setoid (ProductSites H' P' M' ref'))
+    (homM' : ∀ J : Copy P' → Type v, ExtendsFiniteIsomorphisms M'.palette J)
+    (hE' : FineTableAffineFibres.Invariant (productSiteAction H' P' M' ref').act E')
+    (p : ∀ i, ProjectedComparisonMasks.Site H' P' (c' i) (e' i))
+    (hp : ∀ i, SiteCyclicDiagram.Read M'.palette (ref' i) (ref' i) false true = (p i).label)
+    (hne : ∀ i, c' i ≠ e' i)
+    (hinactive : ∀ i, Inactive (fun s => chooseData s hom nonhard) (A.colour (c' i).1 (e' i).1 (p i).left (p i).right))
+    (hbottom : ∀ i b u w, same H' P' M' ha' (bottomReads H' P' (roles H' P' (c' i) (e' i))) u.val w.val → (slice E' i b).r u w)
+    (f : Operation M'.Point 2) (hf : ListPreserving M'.palette f) (hi : OwnerInjective H' P' M' ha' f)
+    (hpres : ∀ a b x y, E'.r a b → E'.r x y →
+      E'.r (productCombine H' P' M' ref' f hf a x) (productCombine H' P' M' ref' f hf b y)) :
+    ∃ r : ∀ i, Reads H' P' (roles H' P' (c' i) (e' i)),
+      (∀ i j, r i j ≠ .real) ∧
+      (∀ i x, Irredundant H' P' M' ha' ref' i (r i) x) ∧
+      (∀ x y : ProductSites H' P' M' ref', E'.r x y ↔
+        ∀ i, same H' P' M' ha' (r i) (x i).val (y i).val) := by
+  have hex (i : I) := full_owner_only_reads P' M' ha' ref' E' homM' hE' i (p i) (hp i) (hne i)
+    (hinactive i) (hbottom i)
+  let r (i : I) := Classical.choose (hex i)
+  have hr (i : I) := (Classical.choose_spec (hex i)).1
+  have hir (i : I) := (Classical.choose_spec (hex i)).2.1
+  have hs (i : I) := (Classical.choose_spec (hex i)).2.2.1
+  have hc (i : I) := (Classical.choose_spec (hex i)).2.2.2
+  exact ⟨r,hr,hir,ordered_kernel H' P' M' ha' homM' ref' E' f hf r hi hr hir hs hc hpres⟩
+
+end Full
+
 end NspFormalization.ProjectedOrderedOwnerSupport
