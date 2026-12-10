@@ -632,3 +632,5 @@ import NspFormalization.ProjectedParentInjection
 
 import NspFormalization.ProjectedComparisonRootedSlices
 import NspFormalization.StandardPrefixCopyScheme
+
+import NspFormalization.ProjectedComparisonPhaseSafeDescent
