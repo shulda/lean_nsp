@@ -1,5 +1,5 @@
 import NspFormalization.ProjectedVisibleArbitraryCopies
-import NspFormalization.FineTableMinorityPromotion
+import NspFormalization.FineTableWNUBridge
 import NspFormalization.FineOrbitFinitePartitions
 
 set_option maxHeartbeats 1600000
@@ -149,6 +149,33 @@ theorem minority_global (q : Word M.palette) {f : Operation M.Point 3}
     (Finset.mem_filter.mp (Finset.mem_toList.mp hW)).2
   obtain ⟨g,hg,hqg,_,_,hw⟩ := minority_family P M ha homM q Ws.toList hWs hf hu hq
   exact ⟨g,hg,hqg,fun W h => hw W (Finset.mem_toList.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩))⟩
+
+include ha homM in
+/-- Starting with a cyclic table on a realized pair, obtain a ternary
+    ambient polymorphism canonical on all visible words and retaining a
+    cyclic Boolean rule on the target. No global projected normality is used. -/
+theorem visible_ternary_of_cyclic (q : Word M.palette) (hq : Nonempty (Test q))
+    (hc : RelativeNativeTransport.CyclicTable (unrestrictedClone M.palette) q) :
+    ∃ g : Operation M.Point 3, ListPreserving M.palette g ∧
+      (∀ W : FineWord M.palette 3, VisibleWord P M W → Uniform W g) ∧
+      ∃ b : Op (Fin 3), Cyclic b ∧ Reads q g b := by
+  rcases promote_cyclic homM q hq hc with ⟨f,hf,hcan,hr⟩ | ⟨f,hf,hr,hu,_⟩
+  · let g := FineTableWNUBridge.ternarize f
+    have hcan' := FineTableWNUBridge.ternarize_canonical (FineTableWNUBridge.canonical_binary hf hcan)
+    refine ⟨g,FineTableWNUBridge.ternarize_preserves hf,fun W _ r s => ?_,?_⟩
+    · exact hcan' W.s W.t r.val s.val (fun i => (r.property i).trans (s.property i).symm)
+    · rcases hr with hm | hm
+      · have h := FineTableWNUBridge.ternarize_reads hf hm
+        rw [FineTableWNUBridge.fold_and] at h
+        exact ⟨meet3,meet3_cyclic,h⟩
+      · have h := FineTableWNUBridge.ternarize_reads hf hm
+        rw [FineTableWNUBridge.fold_or] at h
+        exact ⟨join3,join3_cyclic,h⟩
+  · rcases hr with hm | hm
+    · obtain ⟨g,hg,hread,hW⟩ := FineTableDistinctRepair.majority_global homM q hf hu hm
+      exact ⟨g,hg,fun W _ => hW W,majority,majority_cyclic,hread⟩
+    · obtain ⟨g,hg,hread,hW⟩ := minority_global P M ha homM q hf hu hm
+      exact ⟨g,hg,hW,minority,minority_cyclic,hread⟩
 
 end
 end NspFormalization.ProjectedVisibleMinorityPromotion
