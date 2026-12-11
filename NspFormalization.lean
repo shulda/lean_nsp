@@ -680,3 +680,4 @@ import NspFormalization.ProjectedBottomSites
 import NspFormalization.StandardNativeStarRowCompleteness
 
 import NspFormalization.StandardNativeRowReadout
+import NspFormalization.ProjectedSameCopySingleSupport
