@@ -689,3 +689,5 @@ import NspFormalization.ProjectedVisibleArbitraryCopies
 import NspFormalization.StandardNativeRowOrderPlacement
 import NspFormalization.StandardNativeWeakPlacement
 import NspFormalization.StandardNativeRowLexGrid
+
+import NspFormalization.StandardNativeRowInjectionRepair
