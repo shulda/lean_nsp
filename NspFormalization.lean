@@ -698,3 +698,6 @@ import NspFormalization.ProjectedVisibleAncestorPair
 import NspFormalization.ProjectedPacketUniformMinority
 
 import NspFormalization.ProjectedVisibleBottomActivity
+
+import NspFormalization.StandardNativeRowEssentialSeed
+import NspFormalization.StandardNativeRowMultiWitness
