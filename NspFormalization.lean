@@ -712,3 +712,7 @@ import NspFormalization.StandardNativeRowSignTriangles
 
 import NspFormalization.ProjectedRigidActualOrdered
 import NspFormalization.StandardNativeRowSignWindow
+import NspFormalization.ProjectedRigidActualTransport
+import NspFormalization.StandardNativeDisplayUniformOrientation
+
+import NspFormalization.ProjectedRigidSupportAlign
