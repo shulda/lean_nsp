@@ -7813,3 +7813,12 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedPacketUniformMinority.cyclic_of_left_active
 #print axioms NspFormalization.ProjectedPacketUniformMinority.cyclic_of_right_active
 #print axioms NspFormalization.ProjectedPacketUniformMinority.cyclic_of_active
+
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.corresponds_eq
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.finite_iff
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.push_read
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.twoPoint_iff
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.push_identity
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.push_universal
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.selected_eq
+#print axioms NspFormalization.ProjectedVisibleBottomActivity.selected_read
