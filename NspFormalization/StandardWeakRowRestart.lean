@@ -37,7 +37,7 @@ variable [DecidableEq S]
 def step (n : Nat) (next : Packet A → Bool) (s : State A) : State A :=
   if s.2.1 ≠ 0 then s else
     let p := request (current s)
-    if StandardWeakRowQuery.solve n next p then (s.1,1,s.2.2) else
+    if StandardWeakStarCompiler.solve n next p then (s.1,1,s.2.2) else
       let bad := minimize n next p
       if bad.isEmpty then (s.1,2,s.2.2) else
         (s.1,0,unite s.1.2 s.2.2 bad)
@@ -87,13 +87,13 @@ theorem iterate_finished (n : Nat) (next : Packet A → Bool) (p : Input A)
   | succ fuel ih =>
     rw [Function.iterate_succ_apply]
     let q := request (rowInput p C)
-    by_cases h : StandardWeakRowQuery.solve n next q = true
-    · have h' : StandardWeakRowQuery.solve n next (request (rowInput p C)) = true := h
+    by_cases h : StandardWeakStarCompiler.solve n next q = true
+    · have h' : StandardWeakStarCompiler.solve n next (request (rowInput p C)) = true := h
       have hs : step n next (seed p,0,C) = (seed p,1,C) := by simp [step,current,h']
       rw [hs,iterate_terminal n next _ (by change 1 ≠ 0; decide)]
       change 1 ≠ 0
       decide
-    · have h' : StandardWeakRowQuery.solve n next (request (rowInput p C)) = false := Bool.eq_false_iff.mpr h
+    · have h' : StandardWeakStarCompiler.solve n next (request (rowInput p C)) = false := Bool.eq_false_iff.mpr h
       let B := minimize n next q
       by_cases hemp : B = []
       · have hb' : minimize n next (request (rowInput p C)) = [] := hemp
@@ -148,7 +148,7 @@ theorem unite_forced (C B : Targets) (hC : R.Forced C) (hB : R.Forced B) :
 theorem minimize_spec_local (n : Nat) (next : Packet A → Bool) (p : Request A)
     (mono : ∀ {xs ys : Targets}, ys ⊆ targetList p → xs ⊆ ys →
       test n next p ys = true → test n next p xs = true)
-    (hfail : StandardWeakRowQuery.solve n next p = false) :
+    (hfail : StandardWeakStarCompiler.solve n next p = false) :
     minimize n next p ⊆ targetList p ∧ test n next p (minimize n next p) = false ∧
       ∀ x ∈ minimize n next p, test n next p (RowSearch.drop x (minimize n next p)) = true := by
   classical
@@ -199,10 +199,10 @@ theorem iterate_correct (n : Nat) (next : Packet A → Bool) (p : Input A)
     have hp : targetList q = R.pending C := pending_eq R p C ht
     have ex (T : Targets) (hT : T ⊆ R.pending C) : test n next q T = true ↔ R.Sat C T := he C T hC hT
     rw [Function.iterate_succ_apply]
-    by_cases h : StandardWeakRowQuery.solve n next q = true
+    by_cases h : StandardWeakStarCompiler.solve n next q = true
     · have hpass : R.Sat C (R.pending C) := (ex _ (fun _ hx => hx)).mp (by simpa [test,← hp] using h)
       have hs : step n next (seed p,0,C) = (seed p,1,C) := by
-        have h' : StandardWeakRowQuery.solve n next (request (rowInput p C)) = true := h
+        have h' : StandardWeakStarCompiler.solve n next (request (rowInput p C)) = true := h
         simp [step,current,h']
       rw [hs,iterate_terminal n next _ (by change 1 ≠ 0; decide)]
       simpa [CertifiedAnswer,answer] using R.certified_of_pending C hf hpass
@@ -221,7 +221,7 @@ theorem iterate_correct (n : Nat) (next : Packet A → Bool) (p : Input A)
         contradiction
       by_cases hemp : B = []
       · have hs : step n next (seed p,0,C) = (seed p,2,C) := by
-          have h' : StandardWeakRowQuery.solve n next (request (rowInput p C)) = false := hfalse
+          have h' : StandardWeakStarCompiler.solve n next (request (rowInput p C)) = false := hfalse
           have hb' : minimize n next (request (rowInput p C)) = [] := hemp
           simp [step,current,h',hb']
         rw [hs,iterate_terminal n next _ (by change 2 ≠ 0; decide)]
@@ -233,7 +233,7 @@ theorem iterate_correct (n : Nat) (next : Packet A → Bool) (p : Input A)
         have hforced : R.Forced B := R.minimal_forces_ties place combine C B hlegal hf hfail
           (fun y hy => (ex _ (fun x hx => hsub (RowSearch.drop_subset _ _ hx))).mp (hmin y hy))
         have hs : step n next (seed p,0,C) = (seed p,0,unite R.targets C B) := by
-          have h' : StandardWeakRowQuery.solve n next (request (rowInput p C)) = false := hfalse
+          have h' : StandardWeakStarCompiler.solve n next (request (rowInput p C)) = false := hfalse
           have hb' : minimize n next (request (rowInput p C)) ≠ [] := hemp
           simp [step,current,h',hb',← ht,B,q]
         rw [hs]
@@ -309,7 +309,7 @@ theorem step_time (n : Nat) (next : Packet A → Bool) (hn : ComputableInPolyTim
   have hs := snd (encSeed (A := A)) (encProd encNat encTargets)
   have hq : ComputableInPolyTime (fun s : State A => request (current s)) encState (StandardWeakRowScan.encRequest (A := A)) :=
     request_time.comp current_time
-  have hb := (StandardWeakRowQuery.solve_time n next hn).comp hq
+  have hb := (StandardWeakStarCompiler.solve_time n next hn).comp hq
   have hbad := (minimize_time n next hn).comp hq
   have hem := decide_eq' hbad (const [])
   have hu := unite_time.comp (hp.snd'.prod (hs.snd'.prod hbad))
@@ -346,7 +346,7 @@ theorem step_bounded (n : Nat) (next : Packet A → Bool) (p : Seed A) (s : Stat
     (h : Bounded p s) : Bounded p (step n next s) := by
   by_cases hz : s.2.1 ≠ 0
   · simpa [step,hz] using h
-  · by_cases hp : StandardWeakRowQuery.solve n next (request (current s)) = true
+  · by_cases hp : StandardWeakStarCompiler.solve n next (request (current s)) = true
     · have he : step n next s = (s.1,1,s.2.2) := by simp [step,hz,hp]
       rw [he]
       exact ⟨h.1,by change 1 ≤ 2; decide,h.2.2⟩

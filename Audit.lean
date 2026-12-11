@@ -7524,3 +7524,20 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeStarRowCompleteness.place_star
 #print axioms NspFormalization.StandardNativeStarRowCompleteness.StarWitness
 #print axioms NspFormalization.StandardNativeStarRowCompleteness.star_query_exact
+
+#print axioms NspFormalization.StandardNativeRowReadout.orderedAtlas
+#print axioms NspFormalization.StandardNativeRowReadout.together_iff
+#print axioms NspFormalization.StandardNativeRowReadout.strict_iff
+#print axioms NspFormalization.StandardNativeRowReadout.oriented_iff
+#print axioms NspFormalization.StandardNativeRowReadout.chart_strict_iff
+#print axioms NspFormalization.StandardNativeRowReadout.chart_oriented_iff
+#print axioms NspFormalization.StandardNativeRowReadout.common_display
+#print axioms NspFormalization.StandardNativeRowReadout.ChildTies
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead
+#print axioms NspFormalization.StandardNativeRowReadout.display_read
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.read_eq_iff
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.read_lt_iff
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.sign
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.sign_lt
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.sign_eq
+#print axioms NspFormalization.StandardNativeRowReadout.DisplayRead.sign_weak

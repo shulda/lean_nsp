@@ -44,9 +44,9 @@ theorem hard_row (q : StandardRowQueries.Row) (I : Packet A) :
   simp [HardOK,StandardRowQueries.compiled,StandardRowQueries.keepC,Constraint.relabel,List.map_map,Function.comp_def]
 
 theorem hard_weak (q : StandardWeakRowQuery.Request A) :
-    HardOK P (StandardWeakRowQuery.compiled q) ↔ HardOK P q.2 := by
+    HardOK P (StandardWeakStarCompiler.compiled q) ↔ HardOK P q.2 := by
   unfold HardOK
-  rw [StandardWeakRowQuery.hard_relations]
+  rw [StandardWeakStarCompiler.hard_relations]
 
 theorem hard_final (q : StandardRowOrder.Request A) :
     HardOK P (StandardRowOrder.compiled q) ↔ HardOK P q.2 := by
@@ -68,8 +68,8 @@ variable [DecidableEq S] {f g : Packet A → Bool} (h : Agrees P f g)
 include h
 
 theorem weak_query_agree (n : Nat) (q : StandardWeakRowQuery.Request A) (hq : HardOK P q.2) :
-    StandardWeakRowQuery.solve n f q = StandardWeakRowQuery.solve n g q := by
-  unfold StandardWeakRowQuery.solve
+    StandardWeakStarCompiler.solve n f q = StandardWeakStarCompiler.solve n g q := by
+  unfold StandardWeakStarCompiler.solve
   rw [h _ ((hard_weak q).mpr hq)]
 
 theorem minimize_agree (n : Nat) (q : StandardWeakRowQuery.Request A) (hq : HardOK P q.2) :
@@ -88,8 +88,8 @@ theorem restart_step_agree (n : Nat) (s : StandardWeakRowRestart.State A)
   · rfl
   · dsimp only
     let q := StandardWeakRowScan.request (StandardWeakRowRestart.current s)
-    change (if StandardWeakRowQuery.solve n f q then _ else _) =
-      (if StandardWeakRowQuery.solve n g q then _ else _)
+    change (if StandardWeakStarCompiler.solve n f q then _ else _) =
+      (if StandardWeakStarCompiler.solve n g q then _ else _)
     rw [weak_query_agree h n q hs,minimize_agree h n q hs]
 
 omit h in
