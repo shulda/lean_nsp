@@ -7669,3 +7669,10 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeRowOrderPlacement.base_placement
 #print axioms NspFormalization.StandardNativeRowOrderPlacement.rowLists_spokes
 #print axioms NspFormalization.StandardNativeRowOrderPlacement.row_placement
+
+#print axioms NspFormalization.StandardNativeWeakPlacement.weakRank
+#print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_eq
+#print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_group
+#print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_first
+#print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_later
+#print axioms NspFormalization.StandardNativeWeakPlacement.weak_placement
