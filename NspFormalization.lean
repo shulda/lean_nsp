@@ -696,3 +696,5 @@ import NspFormalization.StandardNativeRowInjectionRepair
 import NspFormalization.StandardNativeRowSectionDichotomy
 import NspFormalization.ProjectedVisibleAncestorPair
 import NspFormalization.ProjectedPacketUniformMinority
+
+import NspFormalization.ProjectedVisibleBottomActivity
