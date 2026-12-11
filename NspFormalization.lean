@@ -690,3 +690,7 @@ import NspFormalization.StandardNativeRowOrderPlacement
 import NspFormalization.StandardNativeWeakPlacement
 import NspFormalization.ProjectedVisibleMinorityPromotion
 import NspFormalization.ProjectedVisibleCopyLaws
+import NspFormalization.StandardNativeRowLexGrid
+
+import NspFormalization.StandardNativeRowInjectionRepair
+import NspFormalization.StandardNativeRowSectionDichotomy
