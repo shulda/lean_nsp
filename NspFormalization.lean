@@ -690,3 +690,4 @@ import NspFormalization.StandardNativeRowOrderPlacement
 import NspFormalization.StandardNativeWeakPlacement
 import NspFormalization.ProjectedVisibleMinorityPromotion
 import NspFormalization.ProjectedVisibleCopyLaws
+import NspFormalization.StandardNativeRowLexGrid
