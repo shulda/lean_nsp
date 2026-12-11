@@ -681,3 +681,5 @@ import NspFormalization.StandardNativeStarRowCompleteness
 
 import NspFormalization.StandardNativeRowReadout
 import NspFormalization.ProjectedSameCopySingleSupport
+
+import NspFormalization.StandardNativeRowFamily
