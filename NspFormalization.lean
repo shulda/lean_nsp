@@ -712,3 +712,5 @@ import NspFormalization.StandardNativeRowSignTriangles
 
 import NspFormalization.ProjectedRigidActualOrdered
 import NspFormalization.StandardNativeRowSignWindow
+
+import NspFormalization.StandardNativeOrientedQueries
