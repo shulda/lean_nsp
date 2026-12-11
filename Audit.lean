@@ -7822,3 +7822,17 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedVisibleBottomActivity.push_universal
 #print axioms NspFormalization.ProjectedVisibleBottomActivity.selected_eq
 #print axioms NspFormalization.ProjectedVisibleBottomActivity.selected_read
+
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.bottom_refines
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.native_tie
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.coherent_tie
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.together_left
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.strict_left
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.oriented_left
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.oriented_right
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.visible_good_left
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.visible_good_right
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.bottom_pair_good
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.left_inactive_of_visible
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.right_inactive_of_visible
+#print axioms NspFormalization.ProjectedFinePhaseTransfer.rigid_fine_inactive

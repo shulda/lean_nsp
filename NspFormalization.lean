@@ -698,3 +698,5 @@ import NspFormalization.ProjectedVisibleAncestorPair
 import NspFormalization.ProjectedPacketUniformMinority
 
 import NspFormalization.ProjectedVisibleBottomActivity
+
+import NspFormalization.ProjectedFinePhaseTransfer
