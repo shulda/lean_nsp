@@ -7709,3 +7709,9 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedVisibleCopyLaws.raw_eq
 #print axioms NspFormalization.ProjectedVisibleCopyLaws.copy_laws
 #print axioms NspFormalization.ProjectedVisibleCopyLaws.of_cyclic_seeds
+
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.EqualRead
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.equalRead_congr
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.equalRead_apply
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.common_injection
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.cyclic_of_read_difference
