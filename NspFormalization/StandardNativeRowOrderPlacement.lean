@@ -270,6 +270,94 @@ theorem base_placement : (assembly H p ls I).BasePlacement := by
     (fun _ _ _ _ h => by contradiction)
   exact ⟨z,hz,realizes_of_order H p ls I P hv extra hc he hs o ho z hz hw⟩
 
+omit [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)] in
+/-- The selected source lists of a literal strict row are exactly its spokes. -/
+theorem rowLists_spokes (d x : Nat) (T : List Nat) (g : Values X) :
+    RowLists I (d,x,true,T) g ↔ RowLists I baseRow g ∧ ∀ y ∈ T, SpokeLists I d x y g := by
+  have sel (a b : Name) : selected (d,x,true,T) a b = true ↔
+      ∃ y ∈ T, selected (d,x,true,[y]) a b = true := by
+    simp only [selected_iff,List.mem_singleton]
+    constructor
+    · rintro ⟨hp,ha,hb,hc⟩
+      rcases hc with ⟨hc,hm⟩ | ⟨hc,hm⟩
+      · exact ⟨child b,hm,hp,ha,hb,Or.inl ⟨hc,rfl⟩⟩
+      · exact ⟨child a,hm,hp,ha,hb,Or.inr ⟨hc,rfl⟩⟩
+    · rintro ⟨y,hm,hp,ha,hb,hc⟩
+      rcases hc with ⟨hc,hy⟩ | ⟨hc,hy⟩
+      · exact ⟨hp,ha,hb,Or.inl ⟨hc,hy.symm ▸ hm⟩⟩
+      · exact ⟨hp,ha,hb,Or.inr ⟨hc,hy.symm ▸ hm⟩⟩
+  constructor
+  · intro h
+    refine ⟨rowLists_base I _ g h,?_⟩
+    intro y hy b hb hsel
+    exact (h.1 b hb).resolve_left (fun hop => by
+      have hs := ((opened_iff _ _ _).mp hop).2
+      rw [(sel _ _).mpr ⟨y,hy,hsel⟩] at hs
+      contradiction)
+  · rintro ⟨hbase,hsp⟩
+    refine ⟨?_,hbase.2⟩
+    intro b hb
+    rcases hbase.1 b hb with hopen | hholds
+    · rw [base_opened] at hopen
+      by_cases hsel : selected (d,x,true,T) (b.scope.headD (0,[])) (b.scope.tail.headD (0,[])) = true
+      · obtain ⟨y,hy,hy'⟩ := (sel _ _).mp hsel
+        exact Or.inr (hsp y hy b hb hy')
+      · exact Or.inl ((opened_iff _ _ _).mpr ⟨hopen,Bool.eq_false_of_not_eq_true hsel⟩)
+    · exact Or.inr hholds
+
+include hv hc he hs hb hprefix hP hpE in
+/-- A tested strict row can be placed in any valid total order in which
+    its tested targets are later than its centre. -/
+theorem row_placement : (assembly H p ls I).RowPlacement := by
+  classical
+  intro o ho d hd x hx T hT hn
+  obtain ⟨g,hg,hsp⟩ := hn
+  change Base H p ls I g at hg
+  change ∀ y ∈ T, SpokeLists I d x y g ∧ signAt H p I g d x y = .lt at hsp
+  obtain ⟨hd0,a,ha,had,hax⟩ := (active_iff I d x).mp hx
+  let q : Row := (d,x,true,T)
+  let l := rankLabel I (orderRank o)
+  let i₀ : Sigma (RowVar I) := ⟨a.1,varOf (I.1 ++ I.2) a.1 a.2 ha⟩
+  let c : Option (Fin ((rankTags I (orderRank o)).length+1)) := some (l i₀)
+  let t (j : Fin ((rankTags I (orderRank o)).length+1)) : Prop :=
+    ∃ i : Sigma (RowVar I), l i = j ∧ target q (tag I i).2 = true
+  have hci₀ : centre q (tag I i₀).2 = true := by
+    change centre q a.2 = true
+    simp [q,centre,inDisplay,hd0,had,hax]
+  have heq := orderLabel_eq H p ls I o ho q
+  have hcent (i : Sigma (RowVar I)) (hi : centreLabel I q = some (label I q i)) : c = some (l i) :=
+    congrArg some ((heq i₀ i).mpr (Option.some.inj (((centre_label_iff I q i₀).mpr hci₀).symm.trans hi)))
+  have htarg (i : Sigma (RowVar I)) (hi : testedLabel I q (label I q i)) : t (l i) :=
+    ⟨i,rfl,(tested_label_iff I q i).mp hi⟩
+  have hl : RowLists I q g := (rowLists_spokes I d x T g).mpr ⟨hg.2.2,fun y hy => (hsp y hy).1⟩
+  obtain ⟨R,hR⟩ := base_read H p ls I P hv extra hc he hs g hg d x hx
+  obtain ⟨z,_,hz,hzlists,hw⟩ := place_with_labels H p ls I P hv done hb hprefix extra hs hP hpE
+    q l c t heq hcent htarg g hg hl (by
+      intro k i j ht hcen htar _
+      have hce := (centre_agree I q i₀ i ((heq i₀ i).mp (Option.some.inj hcen))) ▸ hci₀
+      obtain ⟨j',hj',hjtest⟩ := htar
+      have htj := (target_agree I q j' j ((heq j' j).mp hj')) ▸ hjtest
+      have hi' : display (tag I i).2 = d ∧ child (tag I i).2 = x := by
+        simpa [q,centre,inDisplay,hd0] using hce
+      have hj' : display (tag I j).2 = d ∧ child (tag I j).2 ∈ T := by
+        simpa [q,target,inDisplay,hd0,List.any_eq_true] using htj
+      have hbefore := hT _ hj'.2
+      have hlt : l i < l j := by
+        apply rankLabel_lt I (orderRank o) i j (hi'.1.trans hj'.1.symm)
+        rw [hi'.1,hj'.1,hi'.2]
+        simpa only [orderRank,ite_eq_right hd0] using position_before (ho d hd).1 hbefore
+      have hsign : signAt H p I g d (child (tag I i).2) (child (tag I j).2) = .lt := by
+        rw [hi'.2]
+        exact (hsp _ hj'.2).2
+      have hor := (signAt_lt H p I g d R hR (tag I i) (tag I j) (tag_mem I i) (tag_mem I j) hi'.1 hj'.1).mp hsign
+      obtain ⟨r,hri,_⟩ := (together_iff H p k _ _).mpr ht
+      have hk := ((orderedAtlas H p).same_chart hri (R.domain (tag I i) (tag_mem I i) hi'.1)).1
+      change k = R.k at hk
+      subst k
+      exact ⟨fun _ => hor,fun h => (lt_asymm hlt h).elim⟩)
+  exact ⟨z,hz,realizes_of_order H p ls I P hv extra hc he hs o ho z hz hw,
+    ((rowLists_spokes I d x T z).mp hzlists).2⟩
+
 end Orders
 
 end NspFormalization.StandardNativeRowOrderPlacement
