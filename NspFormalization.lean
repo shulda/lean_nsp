@@ -711,3 +711,4 @@ import NspFormalization.ProjectedRigidBottomKernel
 import NspFormalization.StandardNativeRowSignTriangles
 
 import NspFormalization.ProjectedRigidActualOrdered
+import NspFormalization.StandardNativeRowSignWindow
