@@ -20,6 +20,7 @@ variable {normal : ∀ J : S → Type v, TriangleNormal A J}
 variable {nonhard : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)}
 variable {n : (allHierarchy hom normal nonhard).Rank → Nat} (P : Scheme S n)
 variable (M : Model.{0,v,0} (copyLanguage P A))
+section Products
 variable {I : Type z} {c e : I → Copy P}
 variable (ref : (i : I) → Site M.Point (roles (allHierarchy hom normal nonhard) P (c i) (e i)))
 
@@ -168,6 +169,85 @@ theorem finite_refinement
     (fun i => newSite P i (p i)) (fun i => newRef_label P M ref i (p i) (hp i))
     (fun i => separated P (c i) (e i)) (F x) hfin
   exact ⟨k,(Nat.card_congr q).symm.trans hk⟩
+
+end Products
+
+section Word
+open FineTableRowAggregation FineTableMinorityGlobal
+variable {m : Nat} (W : FineWord M.palette m)
+variable (ha : ExactAge (allHierarchy hom normal nonhard) P M)
+
+include ha in
+private theorem word_sites (seed : Row W)
+    (hv : ∀ i, ∃ a : A.Colour W.s.1 W.t.1, W.letters i = Sum.inl a) :
+    ∃ p : Fin m → ProjectedComparisonMasks.Site (allHierarchy hom normal nonhard) P W.s W.t,
+      ∀ i, W.letters i = (p i).label := by
+  have h (i : Fin m) : ∃ q : ProjectedComparisonMasks.Site (allHierarchy hom normal nonhard) P W.s W.t,
+      W.letters i = q.label := by
+    obtain ⟨a,ha'⟩ := hv i
+    obtain ⟨q,hq⟩ := ProjectedComparisonMasks.site_of_label (allHierarchy hom normal nonhard) P M ha
+      (seed.val i).1 (seed.val i).2 ((seed.property i).trans ha')
+    exact ⟨q,ha'.trans hq.symm⟩
+  exact ⟨fun i => Classical.choose (h i),fun i => Classical.choose_spec (h i)⟩
+
+include ha in
+/-- The no-finite-partition conclusion directly on the actual fine-word
+    move space used by the row-space proof. -/
+theorem visible_word_no_finite_partition
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (hv : ∀ i, ∃ a : A.Colour W.s.1 W.t.1, W.letters i = Sum.inl a)
+    (hs : Infinite (X W.s.1)) (ht : Infinite (X W.t.1)) :
+    FineTableAffineFibres.NoFinitePartition (move W) := by
+  intro D hD hf x y
+  let seed := x
+  obtain ⟨p,hp⟩ := word_sites P M W ha seed hv
+  let e := rowSiteEquiv (allHierarchy hom normal nonhard) P M W seed
+  let D' := Setoid.comap e.symm D
+  let := hf
+  let q := quotientComapEquiv e.symm D
+  have hfin : Finite (Quotient D') := Finite.of_injective q q.injective
+  have hp' (i : Fin m) : SiteCyclicDiagram.Read M.palette (wordRef (allHierarchy hom normal nonhard) P M W seed i)
+      (wordRef (allHierarchy hom normal nonhard) P M W seed i) false true = (p i).label :=
+    (wordRef_label P M W seed i).trans (hp i)
+  have hi (i : Fin m) (j : Bool) : Infinite (X (roles (allHierarchy hom normal nonhard) P W.s W.t j).1) := by
+    cases j
+    · exact hs
+    · exact ht
+  have h := no_finite_partition P M (wordRef (allHierarchy hom normal nonhard) P M W seed) ha homM p hp' hi D' (rowSite_invariant (allHierarchy hom normal nonhard) P M W seed D hD) hfin (e x) (e y)
+  change D.r (e.symm (e x)) (e.symm (e y)) at h
+  simpa only [e.symm_apply_apply] using h
+
+include ha in
+/-- The other finite-geometry premise directly on actual fine-word rows:
+    the number of finer classes in a specified class is a power of two. -/
+theorem visible_word_finite_refinement
+    (homM : ∀ J : Copy P → Type v, ExtendsFiniteIsomorphisms M.palette J)
+    (hv : ∀ i, ∃ a : A.Colour W.s.1 W.t.1, W.letters i = Sum.inl a)
+    (E D : Setoid (Row W)) (hE : FineTableAffineFibres.Invariant (move W) E)
+    (hD : FineTableAffineFibres.Invariant (move W) D)
+    (href : ∀ a b, D.r a b → E.r a b) (x : Row W)
+    (hf : Finite (Quotient (refinementClass E D x))) :
+    ∃ k : Nat, Nat.card (Quotient (refinementClass E D x)) = 2 ^ k := by
+  let seed := x
+  obtain ⟨p,hp⟩ := word_sites P M W ha seed hv
+  let e := rowSiteEquiv (allHierarchy hom normal nonhard) P M W seed
+  let D' := Setoid.comap e.symm D
+  let E' := Setoid.comap e.symm E
+  let x' := e x
+  let q : Quotient (refinement D' E' x') ≃ Quotient (refinementClass E D x) :=
+    (refinementComapEquiv e.symm D E x').trans
+      (Equiv.cast (congrArg (fun y : Row W => Quotient (refinementClass E D y)) (e.symm_apply_apply x)))
+  let := hf
+  have hfin : Finite (Quotient (refinement D' E' x')) := Finite.of_injective q q.injective
+  have hp' (i : Fin m) : SiteCyclicDiagram.Read M.palette (wordRef (allHierarchy hom normal nonhard) P M W seed i)
+      (wordRef (allHierarchy hom normal nonhard) P M W seed i) false true = (p i).label :=
+    (wordRef_label P M W seed i).trans (hp i)
+  obtain ⟨k,hk⟩ := finite_refinement P M (wordRef (allHierarchy hom normal nonhard) P M W seed) ha homM p hp'
+    D' E' (rowSite_invariant (allHierarchy hom normal nonhard) P M W seed D hD)
+    (rowSite_invariant (allHierarchy hom normal nonhard) P M W seed E hE) (fun _ _ h => href _ _ h) x' hfin
+  exact ⟨k,(Nat.card_congr q).symm.trans hk⟩
+
+end Word
 
 end
 end NspFormalization.ProjectedVisibleArbitraryCopies
