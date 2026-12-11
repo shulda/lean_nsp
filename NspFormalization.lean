@@ -694,3 +694,5 @@ import NspFormalization.StandardNativeRowLexGrid
 
 import NspFormalization.StandardNativeRowInjectionRepair
 import NspFormalization.StandardNativeRowSectionDichotomy
+
+import NspFormalization.StandardNativeRowEssentialSeed
