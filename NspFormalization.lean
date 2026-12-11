@@ -684,3 +684,4 @@ import NspFormalization.ProjectedSameCopySingleSupport
 import NspFormalization.ProjectedDuplicatedCopies
 
 import NspFormalization.StandardNativeRowFamily
+import NspFormalization.ProjectedDuplicatedOwners
