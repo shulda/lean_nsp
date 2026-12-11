@@ -686,3 +686,5 @@ import NspFormalization.ProjectedDuplicatedCopies
 import NspFormalization.StandardNativeRowFamily
 import NspFormalization.ProjectedDuplicatedOwners
 import NspFormalization.ProjectedVisibleArbitraryCopies
+import NspFormalization.StandardNativeRowOrderPlacement
+import NspFormalization.StandardNativeWeakPlacement
