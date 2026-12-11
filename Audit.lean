@@ -7681,3 +7681,31 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_first
 #print axioms NspFormalization.StandardNativeWeakPlacement.weakRank_later
 #print axioms NspFormalization.StandardNativeWeakPlacement.weak_placement
+
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.VisibleWord
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.original_infinite
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.three_constant
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.minority_step
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.minority_family
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.minority_global
+#print axioms NspFormalization.ProjectedVisibleMinorityPromotion.visible_ternary_of_cyclic
+
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.Colour
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.embed
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.embed_injective
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.table
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.induced
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.embed_induced
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.op3
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.conservative
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.embed_op
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.induced_eq
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.preserves
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.poly
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.wordOf
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.wordOf_realized
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.cyclic_on
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.raw
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.raw_eq
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.copy_laws
+#print axioms NspFormalization.ProjectedVisibleCopyLaws.of_cyclic_seeds
