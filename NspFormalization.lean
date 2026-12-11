@@ -691,3 +691,4 @@ import NspFormalization.StandardNativeWeakPlacement
 import NspFormalization.StandardNativeRowLexGrid
 
 import NspFormalization.StandardNativeRowInjectionRepair
+import NspFormalization.StandardNativeRowSectionDichotomy
