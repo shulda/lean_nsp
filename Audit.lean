@@ -7957,3 +7957,13 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeRowSignTriangles.realize_edit
 #print axioms NspFormalization.StandardNativeRowSignTriangles.realize_edit_of_nonhard
 #print axioms NspFormalization.StandardNativeRowSignTriangles.selected_of_windows
+
+#print axioms NspFormalization.ProjectedRigidActualOrdered.copied_inactive
+#print axioms NspFormalization.ProjectedRigidActualOrdered.rigidProjection
+#print axioms NspFormalization.ProjectedRigidActualOrdered.bottom_agrees_selected
+#print axioms NspFormalization.ProjectedRigidActualOrdered.bottom_le_kernel
+#print axioms NspFormalization.ProjectedRigidActualOrdered.rigid_ordered_kernel
+#print axioms NspFormalization.ProjectedRigidActualOrdered.toDomain
+#print axioms NspFormalization.ProjectedRigidActualOrdered.toDomain_act
+#print axioms NspFormalization.ProjectedRigidActualOrdered.actualKernel
+#print axioms NspFormalization.ProjectedRigidActualOrdered.actual_ordered_kernel
