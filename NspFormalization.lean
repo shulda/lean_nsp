@@ -709,3 +709,5 @@ import NspFormalization.StandardNativeRowDisplayAlign
 import NspFormalization.ProjectedRigidBottomKernel
 
 import NspFormalization.StandardNativeRowSignTriangles
+
+import NspFormalization.ProjectedRigidActualOrdered
