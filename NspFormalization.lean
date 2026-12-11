@@ -705,3 +705,5 @@ import NspFormalization.StandardNativeRowMultiWitness
 import NspFormalization.ProjectedFinePhaseTransfer
 
 import NspFormalization.StandardNativeRowDisplayAlign
+
+import NspFormalization.ProjectedRigidBottomKernel

@@ -7916,3 +7916,15 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeRowDisplayAlign.multicolour_display
 #print axioms NspFormalization.StandardNativeRowDisplayAlign.combine_row_pair
 #print axioms NspFormalization.StandardNativeRowDisplayAlign.row_combination_of_multicolour
+
+#print axioms NspFormalization.ProjectedRigidBottomKernel.synchronized_op
+#print axioms NspFormalization.ProjectedRigidBottomKernel.restrictOp
+#print axioms NspFormalization.ProjectedRigidBottomKernel.restrictOp_preserves
+#print axioms NspFormalization.ProjectedRigidBottomKernel.restrictOp_apply
+#print axioms NspFormalization.ProjectedRigidBottomKernel.wordDown
+#print axioms NspFormalization.ProjectedRigidBottomKernel.cyclic_down
+#print axioms NspFormalization.ProjectedRigidBottomKernel.doubleWord
+#print axioms NspFormalization.ProjectedRigidBottomKernel.doubleWord_down
+#print axioms NspFormalization.ProjectedRigidBottomKernel.doubleWord_distinct
+#print axioms NspFormalization.ProjectedRigidBottomKernel.cyclic_of_double
+#print axioms NspFormalization.ProjectedRigidBottomKernel.doubleWord_realized
