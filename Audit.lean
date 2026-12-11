@@ -7715,3 +7715,5 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedVisibleAncestorPair.equalRead_apply
 #print axioms NspFormalization.ProjectedVisibleAncestorPair.common_injection
 #print axioms NspFormalization.ProjectedVisibleAncestorPair.cyclic_of_read_difference
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.same_classification
+#print axioms NspFormalization.ProjectedVisibleAncestorPair.same_masks

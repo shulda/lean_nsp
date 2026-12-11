@@ -119,5 +119,69 @@ theorem cyclic_of_read_difference (p : Word M.palette) (t : Test p) (d : CutInde
     · rfl
     · exact (hnot x y hne ((hsecond _ hz).mpr h')).elim
 
+open HierarchicalProjectionReadout ProjectedComparisonMasks
+open SafeBandProjectedAge (copyLabels)
+
+include ha homM in
+/-- In the absence of an ambient cyclic seed, both visible states select
+    exactly the same comparison restrictions, independently of their fine lifts. -/
+theorem same_classification (p : Word M.palette) (t : Test p)
+    (u w : Site (allHierarchy hom normal nonhard) P p.s p.t)
+    (hu : u.label = p.first) (hw : w.label = p.second)
+    (hn : ¬ CyclicTable (unrestrictedClone M.palette) p)
+    (k : (allHierarchy hom normal nonhard).Rank) :
+    (Tied (allHierarchy hom normal nonhard) P u k ↔ Tied (allHierarchy hom normal nonhard) P w k) ∧
+    (Separated (allHierarchy hom normal nonhard) P u k ↔ Separated (allHierarchy hom normal nonhard) P w k) := by
+  let H := allHierarchy hom normal nonhard
+  classical
+  by_cases hk : Relevant H P p.s p.t k
+  · have eq : H.Together k u.left u.right ↔ H.Together k w.left w.right := by
+      cases k with
+      | inl r =>
+        exact ⟨fun _ => relevant_root_together H P hk w.left w.right,
+          fun _ => relevant_root_together H P hk u.left u.right⟩
+      | inr r =>
+        obtain ⟨d,r⟩ := r
+        have maps := relevant_maps H P hk
+        have hr := relevant_parent H P hk (i := p.s) (j := p.t) (Or.inl rfl) (Or.inr rfl)
+        have readu : EqualRead P M (H.rep d) t.first ↔
+            H.Together (.inr ⟨d,r⟩) u.left u.right := by
+          have hcol : pairProject H (copyLabels P p.s) (copyLabels P p.t) u.left u.right =
+              M.colour p.s p.t t.first.1 t.first.2 :=
+            (pairProject_visible H u.visible).trans (hu.trans t.first_colour.symm)
+          exact (read_iff H P M (H.rep d) (p := ⟨p.s,t.first.1⟩) (q := ⟨p.t,t.first.2⟩) hcol).trans
+            (hr u.left u.right).symm
+        have readw : EqualRead P M (H.rep d) t.second ↔
+            H.Together (.inr ⟨d,r⟩) w.left w.right := by
+          have hcol : pairProject H (copyLabels P p.s) (copyLabels P p.t) w.left w.right =
+              M.colour p.s p.t t.second.1 t.second.2 :=
+            (pairProject_visible H w.visible).trans (hw.trans t.second_colour.symm)
+          exact (read_iff H P M (H.rep d) (p := ⟨p.s,t.second.1⟩) (q := ⟨p.t,t.second.2⟩) hcol).trans
+            (hr w.left w.right).symm
+        have hread : EqualRead P M (H.rep d) t.first ↔ EqualRead P M (H.rep d) t.second := by
+          by_contra hd
+          exact hn (cyclic_of_read_difference P M ha homM p t (H.rep d) maps.1 maps.2 hd)
+        exact readu.symm.trans (hread.trans readw)
+    exact ⟨and_congr_right (fun _ => eq),and_congr_right (fun _ => not_congr eq)⟩
+  · exact ⟨⟨fun h => (hk h.1).elim,fun h => (hk h.1).elim⟩,
+      ⟨fun h => (hk h.1).elim,fun h => (hk h.1).elim⟩⟩
+
+include ha homM in
+/-- The actual comparison masks coincide, not just the parent tests on
+    the two chosen witnesses. -/
+theorem same_masks (p : Word M.palette) (t : Test p)
+    (u w : Site (allHierarchy hom normal nonhard) P p.s p.t)
+    (hu : u.label = p.first) (hw : w.label = p.second)
+    (hn : ¬ CyclicTable (unrestrictedClone M.palette) p)
+    (i j : Copy P) (a : M.palette.Colour i j) :
+    Mask (allHierarchy hom normal nonhard) P u i j a ↔
+    Mask (allHierarchy hom normal nonhard) P w i j a := by
+  have h (k : (allHierarchy hom normal nonhard).Rank) := same_classification P M ha homM p t u w hu hw hn k
+  constructor <;> rintro ⟨x,y,hcol,hallowed⟩
+  · exact ⟨x,y,hcol,⟨fun k hk => hallowed.1 k ((h k).1.mpr hk),
+      fun hne k hk => hallowed.2 hne k ((h k).2.mpr hk)⟩⟩
+  · exact ⟨x,y,hcol,⟨fun k hk => hallowed.1 k ((h k).1.mp hk),
+      fun hne k hk => hallowed.2 hne k ((h k).2.mp hk)⟩⟩
+
 end
 end NspFormalization.ProjectedVisibleAncestorPair
