@@ -707,3 +707,7 @@ import NspFormalization.ProjectedFinePhaseTransfer
 import NspFormalization.StandardNativeRowDisplayAlign
 
 import NspFormalization.ProjectedRigidBottomKernel
+
+import NspFormalization.StandardNativeRowSignTriangles
+
+import NspFormalization.StandardNativeRowSignWindow
