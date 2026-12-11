@@ -170,4 +170,106 @@ theorem place_with_labels (q : Row) {m : Nat} (l : Sigma (RowVar I) → Fin m)
     exact hw k i j
 
 end Native
+section Orders
+variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
+variable {hom : ∀ F : S → Type v, ExtendsFiniteIsomorphisms A F}
+variable {normal : ∀ F : S → Type v, TriangleNormal A F}
+variable {nonhard : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)}
+variable (H : Hierarchy hom normal nonhard) (p : Level (A := A))
+variable {n : Nat} (ls : Fin n → Level (A := A)) (I : Packet A)
+
+/-- Keep the zero display's old child labels; use the prescribed positions elsewhere. -/
+def orderRank (o : Nat → List Nat) (d x : Nat) : Nat :=
+  if d = 0 then x else position (o d) x
+
+omit [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)] in
+theorem active_tag (a : Tag S) (ha : a ∈ occurrences I) (hd : display a.2 ≠ 0) :
+    child a.2 ∈ active I (display a.2) := (active_iff I _ _).mpr ⟨hd,a,ha,rfl,rfl⟩
+
+/-- Valid per-display orders induce exactly the original equivalence of labels. -/
+theorem orderLabel_eq (o : Nat → List Nat) (ho : (assembly H p ls I).Valid o) (q : Row)
+    (i j : Sigma (RowVar I)) :
+    rankLabel I (orderRank o) i = rankLabel I (orderRank o) j ↔ label I q i = label I q j := by
+  rw [rankLabel_eq,label_eq]
+  constructor
+  · rintro ⟨hd,he⟩
+    refine ⟨hd,?_⟩
+    let d := display (tag I i).2
+    rw [← hd] at he
+    by_cases hz : d = 0
+    · simpa [orderRank,show display (tag I i).2 = 0 from hz] using he
+    · have hia := active_tag I (tag I i) (tag_mem I i) hz
+      have hja := active_tag I (tag I j) (tag_mem I j) (fun h => hz (hd.trans h))
+      rw [← hd] at hja
+      have hv := ho d (display_of_active I d _ hia)
+      exact position_inj hv.1 ((hv.2 _).mpr hia) ((hv.2 _).mpr hja)
+        (by simpa [orderRank,show display (tag I i).2 ≠ 0 from hz] using he)
+  · rintro ⟨hd,hc⟩
+    exact ⟨hd,by rw [hd,hc]⟩
+
+variable [Finite H.RootType] [∀ k, Finite (H.ProperType k)]
+variable (P : Packet A) (hv : valid (n+1) (P.1 ++ P.2) = true) (extra : Input A)
+variable (hc : valid n (StandardParentQueries.relaxed (levelScope H p) P ++ extra) = true)
+variable (he : ∀ a ∈ tags extra, a ∈ tags (StandardParentQueries.original P))
+variable (hs : ChildState (StandardDisplayPacket.compile (levelScope H p) (levelComponent H p) P extra) I)
+
+include hv hc he hs in
+/-- Reading a native placed order gives exactly the abstract assembly's
+    strict comparisons at all its represented displays. -/
+theorem realizes_of_order (o : Nat → List Nat) (ho : (assembly H p ls I).Valid o)
+    (g : Values X) (hbase : Base H p ls I g)
+    (hw : ∀ k : Component H p, ∀ i j : Sigma (RowVar I),
+      H.Together (atRank H p k) (values I g i.1 i.2) (values I g j.1 j.2) →
+      rankLabel I (orderRank o) i < rankLabel I (orderRank o) j →
+      H.Oriented (atRank H p k) (values I g i.1 i.2) (values I g j.1 j.2)) :
+    (assembly H p ls I).Realizes g o := by
+  intro d hd x y hxy
+  have hvalid := ho d hd
+  have hx : x ∈ active I d := (hvalid.2 x).mp hxy.members.1
+  have hy : y ∈ active I d := (hvalid.2 y).mp hxy.members.2
+  obtain ⟨hd0,a,ha,had,hax⟩ := (active_iff I d x).mp hx
+  obtain ⟨_,b,hbm,hbd,hby⟩ := (active_iff I d y).mp hy
+  obtain ⟨R,hR⟩ := base_read H p ls I P hv extra hc he hs g hbase d x hx
+  let i := varOf (I.1 ++ I.2) a.1 a.2 ha
+  let j := varOf (I.1 ++ I.2) b.1 b.2 hbm
+  have hlt : rankLabel I (orderRank o) ⟨a.1,i⟩ < rankLabel I (orderRank o) ⟨b.1,j⟩ := by
+    apply rankLabel_lt I (orderRank o)
+    · exact had.trans hbd.symm
+    · change orderRank o (display a.2) (child a.2) < orderRank o (display b.2) (child b.2)
+      rw [had,hbd,hax,hby]
+      simpa only [orderRank,ite_eq_right hd0] using position_before hvalid.1 hxy
+  have hTogether := (together_iff H p R.k (g a.1 a.2) (g b.1 b.2)).mp
+    ⟨R.q,R.domain a ha had,R.domain b hbm hbd⟩
+  have hor := hw R.k ⟨a.1,i⟩ ⟨b.1,j⟩ hTogether hlt
+  change signAt H p I g d x y = .lt
+  simpa only [hax,hby] using (signAt_lt H p I g d R hR a b ha hbm had hbd).mpr hor
+
+variable (done : List (Level (A := A))) (hb : ∀ r ∈ done, Before r p) (hprefix : ∀ i, ls i ∈ done)
+variable (hP : Protected (done.map (config H)) P)
+variable (hpE : ∀ b ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) b)
+
+include hv hc he hs hb hprefix hP hpE in
+/-- Any base witness can be placed in any valid strict order of the
+    represented child labels. -/
+theorem base_placement : (assembly H p ls I).BasePlacement := by
+  intro o ho hn
+  obtain ⟨g,hg⟩ := hn
+  change Base H p ls I g at hg
+  let l := rankLabel I (orderRank o)
+  have hc' (i : Sigma (RowVar I)) : centreLabel I baseRow = some (label I baseRow i) →
+      (none : Option (Fin ((rankTags I (orderRank o)).length+1))) = some (l i) := by
+    intro hi
+    have h := (centre_label_iff I baseRow i).mp hi
+    simp [centre,inDisplay,baseRow] at h
+  have ht' (i : Sigma (RowVar I)) : testedLabel I baseRow (label I baseRow i) → False := by
+    intro hi
+    have h := (tested_label_iff I baseRow i).mp hi
+    simp [target,inDisplay,baseRow] at h
+  obtain ⟨z,_,hz,_,hw⟩ := place_with_labels H p ls I P hv done hb hprefix extra hs hP hpE
+    baseRow l none (fun _ => False) (orderLabel_eq H p ls I o ho baseRow) hc' ht' g hg hg.2.2
+    (fun _ _ _ _ h => by contradiction)
+  exact ⟨z,hz,realizes_of_order H p ls I P hv extra hc he hs o ho z hz hw⟩
+
+end Orders
+
 end NspFormalization.StandardNativeRowOrderPlacement
