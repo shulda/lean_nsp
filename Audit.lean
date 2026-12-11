@@ -7967,3 +7967,9 @@ import NspFormalization
 #print axioms NspFormalization.ProjectedRigidActualOrdered.toDomain_act
 #print axioms NspFormalization.ProjectedRigidActualOrdered.actualKernel
 #print axioms NspFormalization.ProjectedRigidActualOrdered.actual_ordered_kernel
+
+#print axioms NspFormalization.ProjectedRigidActualTransport.asSite
+#print axioms NspFormalization.ProjectedRigidActualTransport.same_record
+#print axioms NspFormalization.ProjectedRigidActualTransport.visible_recurrent
+#print axioms NspFormalization.ProjectedRigidActualTransport.actual_transport
+#print axioms NspFormalization.ProjectedRigidActualTransport.actual_matched
