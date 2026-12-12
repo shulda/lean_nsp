@@ -49,7 +49,6 @@ private theorem iterate_run (probeFuel n : Nat) (I : Packet A) :
     · by_cases hf : oracle I (tests R I) = true
       · simp [step, h, hf, iterate_inactive, run]
       · simp only [step, run, ite_true, ite_eq_left h, ite_eq_right hf, failureIndex]
-        dsimp only
         split
         · rename_i hq
           rw [hq,iterate_inactive]
@@ -90,7 +89,8 @@ private theorem step_time : ComputableInPolyTime
   have hf := fst encUnary ec
   have hs := snd encUnary ec
   have hI := hs.snd'.snd'
-  have he := (tests_time R).comp hI
+  have he : ComputableInPolyTime (fun x : Nat × State A => tests R x.2.2.2) es (encList et) :=
+    (tests_time R).comp hI
   have h0 := hOracle.comp (hI.prod (const []))
   have hall := hOracle.comp (hI.prod he)
   have hi := (unary_sub' (StandardBatchPrefixTime.bisect_prefix_time oracle hOracle) (const 1)).comp
@@ -144,10 +144,14 @@ theorem solve_time [DecidableEq S] (n : Nat) : ComputableInPolyTime
     (fun x _ s _ h => step_header R oracle x.1 x.2 s h)
     hbound (fun x _ s _ h => by
       have hsbound := state_bound x.2 s h
-      have hn : (ep x.2).length ≤ (ei x).length := by dsimp [ei]; rw [prod_length]; omega
+      have hn : (ep x.2).length ≤ (ei x).length := by
+        change (ep x.2).length ≤ (encProd encUnary ep x).length
+        rw [prod_length]
+        omega
       have hh := Nat.mul_le_mul (Nat.add_le_add_right (Nat.mul_le_mul_left 2 hn) 2) hn
-      dsimp only [bound]
-      omega)).1
+      change (es s).length ≤ 6+(2*(ep x.2).length+2)*(ep x.2).length at hsbound
+      change (es s).length ≤ 6+(2*(ei x).length+2)*(ei x).length
+      exact hsbound.trans (Nat.add_le_add_left hh 6))).1
   have hr : ComputableInPolyTime
       (fun J => (run R oracle (p J) (m J+1) (initial J)).1) ep encBool := by
     apply (hit.snd'.fst'.comp (hp.prod id')).of_enc_eq
@@ -158,7 +162,7 @@ theorem solve_time [DecidableEq S] (n : Nat) : ComputableInPolyTime
   have hv := (valid_time n).comp (listAppend' hI hJ)
   apply (ite hv hr (const false)).of_enc_eq
   intro J
-  by_cases h : valid n (J.1 ++ J.2) = true <;> simp [solve,h,m,p,Function.comp_def]
+  by_cases h : valid n (J.1 ++ J.2) = true <;> simp [solve,h,m,p]
 
 end Time
 

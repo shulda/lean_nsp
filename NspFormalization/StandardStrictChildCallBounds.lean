@@ -84,6 +84,7 @@ private theorem mem_blockKeys (I : Packet A) (ds : List Nat) (k : Nat × Nat) :
   · rintro ⟨hd,ha⟩
     exact ⟨k.1,hd,k.2,List.mem_dedup.mpr ((StandardChildRound.centres_initial I _ _).mpr ha),rfl⟩
 
+omit [DecidableEq S] in
 private theorem blockKeys_nodup (I : Packet A) (ds : List Nat) (hn : ds.Nodup) :
     (blockKeys I ds).Nodup := by
   induction ds with

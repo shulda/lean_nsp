@@ -33,6 +33,26 @@ theorem aligns (c : CutIndex A) [Infinite c.Point] : HiddenSpokeRepresentatives.
       (fun x y => ⟨fun hxy => (eq x y).mp (h x y hxy),fun hxy => hxy ▸ c.cut.iseqv.refl _⟩) hh
   · exact SuccessiveHiddenAlignment.native_alignment hn hh hno hre c.cut c.invariant he h
 
+include hn hh hno hre noPackets in
+/-- The selected common injection supplies the cut classification over
+    any finite frame of actual proper cuts in the packet-free case. -/
+theorem frame_orbit {I : Type v} [Finite I] (c : CutIndex A) [Infinite c.Point]
+    (d : I → CutIndex A) (inf : ∀ j, Infinite (d j).Point)
+    (o : ∀ j, X (d j).sort) (q : c.Point) :
+    OrbitCuts c (HiddenFrameRealization.stabilizer (fun j => (d j).sort)
+      (fun j => (d j).cut) (fun j => (d j).invariant) o) q := by
+  obtain ⟨b,rfl⟩ := Quotient.mk_surjective q
+  let D (s : S) := NativeBottomFamily.chooseData s hh hno
+  let : Infinite (X c.sort) := Infinite.of_surjective (Quotient.mk c.cut) Quotient.mk_surjective
+  obtain ⟨f,hf',hc,_,hi⟩ := NativeBottomFamily.common_of_recurrentRanks hh hno hre
+  intro L hL
+  exact NativeHiddenRootedClassification.quotient_classification (fun j => (d j).sort)
+    (fun j => (d j).cut) (fun j => (d j).invariant) o (fun s => (D s).coord)
+    hn hh hf' hc hno (D c.sort).invariant (D c.sort).kernel ((D c.sort).bottom inferInstance) hi
+    (fun j => by
+      let : Infinite (d j).Point := inf j
+      exact aligns hn hh hno hre noPackets (d j)) c.cut c.invariant L hL
+
 variable {Z : Type u} (T : Action (Relabelling A) Z)
 variable (htrans : Hom.Transitive T) (K : Setoid Z) (hK : SiteCoarseningWitness.Invariant T K)
 variable {k : Nat}
@@ -47,7 +67,7 @@ theorem slice_cuts (B : Readouts) (ker : OwnerTupleCoarsening.RefinesKernel ht h
   intro t
   cases hval : B i t with
   | root =>
-    refine ⟨B i,le_rfl,?_⟩
+    refine ⟨B i,by simpa only [hval] using (le_rfl : B i t ≤ B i t),?_⟩
     intro x y hx hy
     have root (z : Z) : B i z = Point.root := by
       obtain ⟨g,rfl⟩ := htrans t z
@@ -96,10 +116,11 @@ theorem slice_cuts (B : Readouts) (ker : OwnerTupleCoarsening.RefinesKernel ht h
         | root => rfl
         | value z =>
           let b : I := ⟨⟨j,hj,z,hB⟩⟩
-          apply (eq b).mp
           have h : ((index (vals b)).action).act a (Quotient.mk (E b) (o b)) =
               Quotient.mk (E b) (o b) := ha b
-          rwa [ho] at h
+          rw [ho] at h
+          have he : (W).act a (B j t) = B j t := (eq b).mp h
+          simpa only [hB] using he
       · intro ha j
         have h := (eq j).mpr (ha j.down.val j.down.property.1)
         change ((index (vals j)).action).act a (Quotient.mk (E j) (o j)) = Quotient.mk (E j) (o j)
@@ -140,19 +161,9 @@ theorem slice_cuts (B : Readouts) (ker : OwnerTupleCoarsening.RefinesKernel ht h
       rw [← hb,← hd]
       apply (SiteCoarseningWitness.descend_iff L p onto pker _ _).mpr
       exact hK a b.val d.val ((SiteCoarseningWitness.descend_iff L p onto pker _ _).mp hr)
-    have cuts : OrbitCuts c H (ρ t) := by
-      obtain ⟨b,hb⟩ := Quotient.mk_surjective (ρ t)
-      let D (s : S) := NativeBottomFamily.chooseData s hh hno
-      let : Infinite (X c.sort) := Infinite.of_surjective (Quotient.mk c.cut) Quotient.mk_surjective
-      obtain ⟨f,hf',hc,_,hi⟩ := NativeBottomFamily.common_of_recurrentRanks hh hno hre
-      rw [← hb]
-      intro L hL
-      exact NativeHiddenRootedClassification.quotient_classification σ E hE o (fun s => (D s).coord)
-        hn hh hf' hc hno (D c.sort).invariant (D c.sort).kernel ((D c.sort).bottom inferInstance) hi
-        (fun j => by
-          let cj := index (vals j)
-          let : Infinite cj.Point := (vals j).1.property
-          exact aligns hn hh hno hre noPackets cj) c.cut c.invariant L hL
+    have cuts : OrbitCuts c H (ρ t) :=
+      frame_orbit hn hh hno hre noPackets c (fun j => index (vals j))
+        (fun j => (vals j).1.property) o (ρ t)
     obtain ⟨F,hF,hEF,hcut⟩ := cuts R hR
     have readout : ∃ r : Hom c.action (W), (∀ q, e q ≤ r q) ∧
         ∀ x y, r x = r y ↔ TopCuts.project c.invariant hF hEF x = TopCuts.project c.invariant hF hEF y := by
@@ -175,7 +186,9 @@ theorem slice_cuts (B : Readouts) (ker : OwnerTupleCoarsening.RefinesKernel ht h
         exact ⟨fun _ => Quotient.sound (hall a b),fun _ => rfl⟩
     obtain ⟨r,hr,hker⟩ := readout
     refine ⟨r.comp ρ,?_ ,?_⟩
-    · rw [← rh,Hom.comp_apply,Hom.comp_apply]
+    · have he : e (ρ t) = Point.value v :=
+        (congrArg (fun m : Hom T (W) => m t) rh).trans hval
+      rw [← he,Hom.comp_apply]
       exact hr (ρ t)
     · intro x y hx hy
       let a : U := ⟨x,hx⟩

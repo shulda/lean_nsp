@@ -26,21 +26,24 @@ private def encodeScan : ScanResult → ScanOutput
 
 private def label (r : Report) : Order := r.2.2.map fun x => (r.1,x)
 
-private def firstIncomplete (rs : List Report) : Option Report := rs.find? fun r => decide (r.2.1 ≠ 2)
+private def firstIncomplete (rs : List Report) : Option Report := rs.find? fun r => !decide (r.2.1 = 2)
 
 private def readReports (rs : List Report) : ScanOutput :=
   match firstIncomplete rs with
   | none => (rs.flatMap label,2,[])
   | some r => if r.2.1 = 3 then ([],3,label r) else ([],1,[])
 
+private theorem firstIncomplete_cons (r : Report) (rs : List Report) :
+    firstIncomplete (r::rs) = if r.2.1 = 2 then firstIncomplete rs else some r := by
+  by_cases h : r.2.1 = 2 <;> simp [firstIncomplete,h]
+
 private theorem report_pass (r : Report) (rs : List Report) (h : r.2.1 = 2) :
     readReports (r::rs) =
       if (readReports rs).2.1 = 2 then (label r ++ (readReports rs).1,2,[]) else readReports rs := by
-  cases hr : firstIncomplete rs with
-  | none => simp [readReports,firstIncomplete,h,show rs.find? (fun r => decide (r.2.1 ≠ 2)) = none from hr]
-  | some q =>
-    by_cases hq : q.2.1 = 3 <;> simp [readReports,firstIncomplete,h,hq,
-      show rs.find? (fun r => decide (r.2.1 ≠ 2)) = some q from hr]
+  simp only [readReports,firstIncomplete_cons,h,ite_true]
+  cases firstIncomplete rs with
+  | none => simp
+  | some q => by_cases hq : q.2.1 = 3 <;> simp [hq]
 
 variable [DecidableEq S]
 
@@ -74,19 +77,23 @@ private theorem readReports_time : ComputableInPolyTime readReports (encList enc
   have horder : ComputableInPolyTime (fun rs : List Report => rs.flatMap label) e encOrder :=
     flatMapWithInput id' (label_time.comp (snd e encReport))
   apply (ite (optionIsSome hfind)
-    (ite hmerge ((const []).prod ((const 3).prod (label_time.comp harr))) (const ([],1,[])))
-    (horder.prod (const (2,[])))).of_enc_eq
+    (ite hmerge ((const (encOut := encOrder) []).prod ((const (encOut := encNat) 3).prod (label_time.comp harr)))
+      (const (encOut := encOutput) ([],1,[])))
+    (horder.prod (const (encOut := encProd encNat encOrder) (2,[])))).of_enc_eq
   intro rs
-  cases h : firstIncomplete rs <;> simp [Function.comp_def,readReports,h]
+  apply congrArg encOutput
+  cases h : firstIncomplete rs <;> simp [readReports,h]
 
 variable [Finite S] [∀ s t, Finite (A.Colour s t)]
 
+omit [DecidableEq S] in
 private theorem displays_time : ComputableInPolyTime (displays (A := A)) encPacket encIds :=
   NspFormalization.StandardParentBatchCompilerTime.dedup_time.comp
     (mapWithInput StandardRowOrder.active_time (snd encPacket StandardRowState.encBlockKey).fst')
 
 private noncomputable def encDisplayInput : (Packet A × Nat) ↪ List Bool := encProd encPacket encNat
 
+omit [DecidableEq S] in
 private theorem blocks_time : ComputableInPolyTime (fun p : Packet A × Nat => blocks p.1 p.2)
     encDisplayInput encIds :=
   NspFormalization.StandardParentBatchCompilerTime.dedup_time.comp
@@ -120,14 +127,23 @@ private theorem report_time (n : Nat) : ComputableInPolyTime
   have hq := snd e encRequest
   have hd := hp.snd'.snd'
   have hI := hp.snd'.fst'
-  have hreq : ComputableInPolyTime (fun x : (J × (Packet A × Nat)) × Request =>
-      (((x.1.2.2,x.2.1,true,x.2.2),[]),x.1.2.1)) (encProd e encRequest)
-      StandardWeakRowQuery.encRequest :=
-    ((hd.prod (hq.fst'.prod ((const true).prod hq.snd'))).prod (const [])).prod hI
-  have ht := (weakSolve_time oracle hOracle n).comp (hp.fst'.prod hreq)
-  have htrial := trial_time (ej := e) (fun p => test n (oracle p.1) p.2.1 p.2.2) ht
-  exact (snd ej (encDisplayInput (A := A))).snd'.prod
-    (htrial.comp (id'.prod (blocks_time.comp (snd ej (encDisplayInput (A := A))))))
+  let In := (J × (Packet A × Nat)) × Request
+  have hrow : ComputableInPolyTime (fun x : In => (x.1.2.2,x.2.1,true,x.2.2))
+      (encProd e encRequest) encRow :=
+    hd.prod (hq.fst'.prod ((const (encOut := encBool) true).prod hq.snd'))
+  have hparam : ComputableInPolyTime (fun x : In => ((x.1.2.2,x.2.1,true,x.2.2),[]))
+      (encProd e encRequest) StandardWeakRowQuery.encTest :=
+    hrow.prod (const (encOut := encIds) [])
+  have hx : ComputableInPolyTime (fun x : In =>
+      (x.1.1,(((x.1.2.2,x.2.1,true,x.2.2),[]),x.1.2.1))) (encProd e encRequest)
+      (encProd ej StandardWeakRowQuery.encRequest) :=
+    hp.fst'.prod (hparam.prod hI)
+  let ask (p : J × (Packet A × Nat)) := test n (oracle p.1) p.2.1 p.2.2
+  have ht : ComputableInPolyTime (fun p : In => ask p.1 p.2.1 p.2.2) (encProd e encRequest) encBool :=
+    (weakSolve_time oracle hOracle n).comp hx
+  have htrial := trial_time (ej := e) ask ht
+  have hblocks := blocks_time.comp (snd ej (encDisplayInput (A := A)))
+  exact (snd ej (encDisplayInput (A := A))).snd'.prod (htrial.comp (id'.prod hblocks))
 
 include hOracle in
 private theorem round_time (n : Nat) : ComputableInPolyTime

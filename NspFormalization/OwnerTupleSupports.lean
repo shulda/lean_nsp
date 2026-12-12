@@ -41,10 +41,10 @@ theorem generator_move {H : SubgroupData (Relabelling A)} {a : Relabelling A} (h
 
 variable {Z : Type u} (T : Action (Relabelling A) Z)
 variable (htrans : Hom.Transitive T) (K : Setoid Z) (hK : SiteCoarseningWitness.Invariant T K) (s : Z)
-variable {k : Nat} (slot : Fin k → Hom T (W))
-local notation "H" => classStab T K hK s
-local notation "Al" => Alg (W) H
-local notation "Gen" => Generators ht hf H
+variable {k : Nat} (slot : Fin k → Hom T (OwnerSiteCoarsening.action ht hf))
+local notation "ClassStabilizer" => classStab T K hK s
+local notation "Al" => Alg (W) ClassStabilizer
+local notation "Gen" => Generators ht hf ClassStabilizer
 local notation "Readouts" => Fin k → Hom T (W)
 
 theorem alg_finite (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y) → x = y) :
@@ -63,7 +63,7 @@ theorem alg_finite (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot 
   · have ra := (alg_from_slots ht hf T K hK s slot hu joint a.val a.property).resolve_left ha
     have rb := (alg_from_slots ht hf T K hK s slot hu joint b.val b.property).resolve_left hb
     have eq := Option.some.inj (show some (⟨a.val,ra⟩ : {x : P // ∃ i, slot i s ≤ x}) =
-        some ⟨b.val,rb⟩ from by simpa only [f,dif_neg ha,dif_neg hb] using he)
+        some ⟨b.val,rb⟩ from by simpa only [f,dite_eq_right ha,dite_eq_right hb] using he)
     exact Subtype.ext (congrArg (fun z : {x : P // ∃ i, slot i s ≤ x} => z.val) eq)
 
 /-- Every nonconstant algebraic value is above a minimal nonconstant generator. -/
@@ -90,6 +90,7 @@ theorem generated (hfin : Finite {x : P // Al x}) (x : P) (hx : Al x) (hn : x �
   have hyF : (⟨y,hy⟩ : Y) ∈ F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hyb.trans hbx⟩
   exact (not_lt_of_ge (hmax _ hyF)) (height_lt ht hf hlt)
 
+omit [Finite S] in
 /-- Each support generator has an original slot, and these slots are distinct. -/
 theorem card_generators (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y) → x = y) :
     Finite Gen ∧ Nat.card Gen ≤ k := by
@@ -102,8 +103,8 @@ theorem card_generators (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = 
     intro x y heq
     have e : slot (f y) s ≤ x.val := heq ▸ he x
     rcases upper_chain ht hf e (he y) with h | h
-    · exact Subtype.ext (antichain ht hf H x.property y.property h)
-    · exact Subtype.ext ((antichain ht hf H y.property x.property h).symm)
+    · exact Subtype.ext (antichain ht hf ClassStabilizer x.property y.property h)
+    · exact Subtype.ext ((antichain ht hf ClassStabilizer y.property x.property h).symm)
   exact ⟨Finite.of_injective f hi,by simpa only [Nat.card_fin] using Nat.card_le_card_of_injective f hi⟩
 
 include htrans in
@@ -112,8 +113,8 @@ include htrans in
 theorem supports (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y) → x = y)
     (classify : ∀ B : Readouts, (∀ i, slot i s ≤ B i s) →
       RefinesKernel ht hf T K B → ∀ i, SliceCuts ht hf T K B i) :
-    (∀ a, ((W).fixing (IsGenerator ht hf H)).mem a → (H).mem a) ∧
-    (∀ a, (H).mem a → ((W).preserving (IsGenerator ht hf H)).mem a) := by
+    (∀ a, ((W).fixing (IsGenerator ht hf ClassStabilizer)).mem a → (ClassStabilizer).mem a) ∧
+    (∀ a, (ClassStabilizer).mem a → ((W).preserving (IsGenerator ht hf ClassStabilizer)).mem a) := by
   obtain ⟨B,hB,ker⟩ := algebraic_readouts ht hf T htrans K hK s slot hu joint classify
   refine ⟨?_,fun a ha x => generator_move ht hf ha x⟩
   intro a ha
@@ -160,21 +161,21 @@ theorem refinement_index_dvd (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i
     (classify : ∀ (L : Setoid Z), SiteCoarseningWitness.Invariant T L → ∀ B,
       (∀ i, slot i s ≤ B i s) → RefinesKernel ht hf T L B → ∀ i, SliceCuts ht hf T L B i)
     (L : Setoid Z) (hL : SiteCoarseningWitness.Invariant T L) (href : ∀ x y, L.r x y → K.r x y)
-    (hfin : (stabilizerSubgroup (classStab T L hL s)).relIndex (stabilizerSubgroup H) ≠ 0) :
-    (stabilizerSubgroup (classStab T L hL s)).relIndex (stabilizerSubgroup H) ∣ k.factorial := by
+    (hfin : (stabilizerSubgroup (classStab T L hL s)).relIndex (stabilizerSubgroup ClassStabilizer) ≠ 0) :
+    (stabilizerSubgroup (classStab T L hL s)).relIndex (stabilizerSubgroup ClassStabilizer) ∣ k.factorial := by
   let K' := stabilizerSubgroup (classStab T L hL s)
-  let H' := stabilizerSubgroup H
+  let H' := stabilizerSubgroup ClassStabilizer
   have hsub : K' ≤ H' := fun _ h => href _ _ h
   have same (x : P) : Alg (W) (classStab T L hL s) x ↔ Al x :=
     FineEdgeAlgebraicSupport.alg_iff_finite_index (W) hsub hfin x
-  have sameGen (x : P) : IsGenerator ht hf (classStab T L hL s) x ↔ IsGenerator ht hf H x := by
+  have sameGen (x : P) : IsGenerator ht hf (classStab T L hL s) x ↔ IsGenerator ht hf ClassStabilizer x := by
     simp only [IsGenerator,same]
-  let f := generatorHom ht hf H
+  let f := generatorHom ht hf ClassStabilizer
   have sub : f.ker ≤ K'.subgroupOf H' := by
     intro a ha
     apply (supports ht hf T htrans L hL s slot hu joint (classify L hL)).1
     intro x hx
-    exact (fixes_generators ht hf H a).mp ha x ((sameGen x).mp hx)
+    exact (fixes_generators ht hf ClassStabilizer a).mp ha x ((sameGen x).mp hx)
   obtain ⟨hfinite,hcard⟩ := card_generators ht hf T K hK s slot hu joint
   let : Finite Gen := hfinite
   have first := Subgroup.relIndex_dvd_of_le_left (⊤ : Subgroup H') sub
@@ -202,6 +203,7 @@ local notation "hf'" => StandardNonhard.obstructionFree hno hh
 local notation "P'" => Point A ht' hf'
 local notation "W'" => OwnerSiteCoarsening.action ht' hf'
 
+omit [∀ t, Countable (X t)] in
 include hh hno noPackets in
 /-- Packet-free finite real sorts contribute no nonconstant values. -/
 theorem finite_sort_subsingleton (s : S) [Finite (X s)] : Subsingleton (X s) := by
@@ -217,7 +219,7 @@ theorem finite_sort_subsingleton (s : S) [Finite (X s)] : Subsingleton (X s) := 
   have two : PacketSwaps.TwoPointClasses E := by
     intro x
     rcases cover x with rfl | rfl
-    · exact ⟨b,trivial,h.symm,fun y _ => cover y⟩
+    · exact ⟨b,trivial,(fun e => h e.symm),fun y _ => cover y⟩
     · exact ⟨a,trivial,h,fun y _ => (cover y).symm⟩
   exact noPackets s E inv two
 
@@ -233,13 +235,14 @@ def realRead (s : S) : Hom (sortAction A s) (W') := by
     else Point.root,?_⟩
   intro a x
   by_cases h : Infinite (X s)
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     let B := NativeBottomFamily.chooseData s hh hno
     let c := B.index h
     let : Infinite c.Point := B.index_infinite h
     exact (encode ht' hf' c).equivariant a (Quotient.mk c.cut x)
-  · simp only [dif_neg h,act_root]
+  · simp only [dite_eq_right h,act_root]
 
+omit [∀ t, Countable (X t)] in
 include hh hno noPackets in
 theorem realRead_injective (s : S) : Function.Injective (realRead hh hno s) := by
   classical
@@ -269,7 +272,7 @@ def siteAction (p : Fin k → P') : Action (Relabelling A) (Site hh hno p) where
 def siteSlot (p : Fin k → P') (i : Fin k) : Hom (siteAction hh hno p) (W') :=
   ⟨fun x => x.val i,fun _ _ => rfl⟩
 
-omit [Finite S] [DecidableEq S] [∀ t, Countable (X t)] in
+omit [∀ t, Countable (X t)] in
 theorem site_transitive (p : Fin k → P') : Hom.Transitive (siteAction hh hno p) := by
   intro x y
   obtain ⟨a,_,ha⟩ := x.property
@@ -278,7 +281,8 @@ theorem site_transitive (p : Fin k → P') : Hom.Transitive (siteAction hh hno p
   change (tupleAction (W') (Fin k)).act (b*a⁻¹) x.val = y.val
   rw [(tupleAction (W') (Fin k)).mul_act,← ha,(tupleAction (W') (Fin k)).inv_act,hb]
 
-variable (p : Fin k → P') (E : Setoid (Site hh hno p))
+variable (p : Fin k → Point A (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh))
+variable (E : Setoid (Site hh hno p))
 variable (hE : SiteCoarseningWitness.Invariant (siteAction hh hno p) E) (x : Site hh hno p)
 local notation "T'" => siteAction hh hno p
 local notation "H'" => classStab (T') E hE x
@@ -300,7 +304,7 @@ theorem native_support :
   intro B _ ker i
   exact slice_cuts hn hh hno hre noPackets (T') (site_transitive hh hno p) E hE B ker i
 
-include hn hh hno hre noPackets in
+include hn hh hno hre noPackets hE in
 theorem native_refinement_index_dvd (D : Setoid (Site hh hno p))
     (hD : SiteCoarseningWitness.Invariant (T') D)
     (href : ∀ a b, D.r a b → E.r a b)
@@ -320,12 +324,12 @@ theorem native_refinement_index_dvd (D : Setoid (Site hh hno p))
   let : Finite (Quotient (FineOrbitIndex.refinement D E x)) := hfin
   let : Nonempty (Quotient (FineOrbitIndex.refinement D E x)) := ⟨Quotient.mk _ ⟨x,E.iseqv.refl _⟩⟩
   rw [← idx]
-  apply refinement_index_dvd ht' hf' (T') (site_transitive hh hno p) E hE x (siteSlot hh hno p)
-    (unary_native ht' hf' hn hh hno) joint _ D hD href
-  · intro L hL B _ ker i
-    exact slice_cuts hn hh hno hre noPackets (T') (site_transitive hh hno p) L hL B ker i
-  · rw [idx]
-    exact Nat.ne_of_gt Nat.card_pos
+  have classify (L : Setoid (Site hh hno p)) (hL : SiteCoarseningWitness.Invariant (T') L)
+      (B : Fin k → Hom (T') (W')) (_ : ∀ i, siteSlot hh hno p i x ≤ B i x)
+      (ker : RefinesKernel ht' hf' (T') L B) (i : Fin k) : SliceCuts ht' hf' (T') L B i :=
+    slice_cuts hn hh hno hre noPackets (T') (site_transitive hh hno p) L hL B ker i
+  exact refinement_index_dvd ht' hf' (T') (site_transitive hh hno p) E hE x (siteSlot hh hno p)
+    (unary_native ht' hf' hn hh hno) joint classify D hD href (by rw [idx]; exact Nat.ne_of_gt Nat.card_pos)
 
 end Native
 
@@ -337,7 +341,7 @@ variable (combine : Z → Z → Z)
 variable (hslots : ∀ i x y, Combines f (slot i x) (slot i y) (slot i (combine x y)))
 variable (hpres : ∀ a b x y, K.r a b → K.r x y → K.r (combine a x) (combine b y))
 
-include htrans hslots hpres in
+include htrans hK hslots hpres in
 /-- A common owner injection distinguishes the roles of the support
     generators. The resulting ordered support is read from the original slots. -/
 theorem ordered (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y) → x = y)
@@ -360,7 +364,7 @@ theorem ordered (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y
   have support_eq {x y : Z} (hxy : K.r x y) (b : Gen) : ∃ j : Gen, B b x = B j y := by
     obtain ⟨a,ha⟩ := htrans s x
     obtain ⟨g,hg⟩ := htrans s y
-    have hh : (H).mem (g⁻¹*a) := by
+    have hh : (ClassStabilizer).mem (g⁻¹*a) := by
       change K.r (T.act (g⁻¹*a) s) s
       rw [T.mul_act,ha]
       simpa only [← hg,T.inv_act] using hK g⁻¹ x y hxy
@@ -385,7 +389,7 @@ theorem ordered (hu : Unary ht hf) (joint : ∀ x y, (∀ i, slot i x = slot i y
   have back (x y : Z) (he : ∀ b : Gen, B b x = B b y) : K.r x y := by
     obtain ⟨a,ha⟩ := htrans s x
     obtain ⟨g,hg⟩ := htrans s y
-    have fix : ((W).fixing (IsGenerator ht hf H)).mem (g⁻¹*a) := by
+    have fix : ((W).fixing (IsGenerator ht hf ClassStabilizer)).mem (g⁻¹*a) := by
       intro b hb
       let z : Gen := ⟨b,hb⟩
       have hh := he z
@@ -418,11 +422,12 @@ local notation "ht'" => full_edge_transitive hh
 local notation "hf'" => StandardNonhard.obstructionFree hno hh
 local notation "P'" => Point A ht' hf'
 local notation "W'" => OwnerSiteCoarsening.action ht' hf'
-variable (p : Fin k → P') (E : Setoid (Site hh hno p))
+variable (p : Fin k → Point A (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh))
+variable (E : Setoid (Site hh hno p))
 variable (hE : SiteCoarseningWitness.Invariant (siteAction hh hno p) E) (x : Site hh hno p)
 local notation "T'" => siteAction hh hno p
 
-include hn hh hno hre noPackets in
+include hn hh hno hre noPackets hE in
 /-- If the invariant equivalence is preserved by the common owner
     injection, its support can be read in a fixed order on the whole orbit. -/
 theorem native_ordered {f : Operation X 2} (hlists : ListPreserving A f)

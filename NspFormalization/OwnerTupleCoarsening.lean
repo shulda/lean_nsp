@@ -40,7 +40,7 @@ theorem height_lt {x y : P} (h : x < y) : height ht hf y < height ht hf x := by
 
 variable {Z : Type u} (T : Action (Relabelling A) Z)
 variable (htrans : Hom.Transitive T) (K : Setoid Z) (hK : SiteCoarseningWitness.Invariant T K) (s : Z)
-variable {k : Nat} (slot : Fin k → Hom T (W))
+variable {k : Nat} (slot : Fin k → Hom T (OwnerSiteCoarsening.action ht hf))
 local notation "H" => classStab T K hK s
 local notation "Al" => Alg (W) H
 local notation "Readouts" => Fin k → Hom T (W)
@@ -64,7 +64,7 @@ theorem unary_native [DecidableEq S] [∀ t, Countable (X t)]
     Unary ht hf :=
   unary ht hf hn hh hno
 
-omit [Finite S] in
+omit [Finite S] [∀ s t, Finite (A.Colour s t)] in
 theorem root_alg : Al Point.root := by
   let O := (W).Orbit H (Point.root : P)
   have : Subsingleton O := ⟨fun x y => Subtype.ext (by
@@ -73,7 +73,7 @@ theorem root_alg : Al Point.root := by
     exact hg.symm.trans ha)⟩
   exact (show Finite O from Finite.of_subsingleton)
 
-omit [Finite S] in
+omit [Finite S] [∀ s t, Finite (A.Colour s t)] in
 theorem fixed_by_original (joint : ∀ x y, (∀ i, slot i x = slot i y) → x = y)
     (g : Relabelling A) (h : ∀ i, (W).act g (slot i s) = slot i s) :
     T.act g s = s :=

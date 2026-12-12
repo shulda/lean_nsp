@@ -28,7 +28,7 @@ theorem validate_sound (F : CSP R Nat) (ask : FiniteCSPWitnessSearch.Pins Nat D 
     (h : validate arity sem values fallback F ask = true) : F ∈ ExactCSPSAT D arity sem := by
   simp only [validate, Bool.and_eq_true] at h
   obtain ⟨hw,hp⟩ := h
-  apply ExactCSPSAT.mem_iff.mpr
+  rw [ExactCSPSAT.mem_iff]
   refine ⟨CSP.validArity_eq_true_iff.mp hw, ?_⟩
   cases he : search ask (fun _ => values) (occurringNames F) [] with
   | none => simp [he] at hp
@@ -42,7 +42,8 @@ def Correct (F : CSP R Nat) (ask : FiniteCSPWitnessSearch.Pins Nat D → Bool) :
 theorem validate_complete (F : CSP R Nat) (ask : FiniteCSPWitnessSearch.Pins Nat D → Bool)
     (covers : ∀ a, a ∈ values) (hask : Correct sem F ask) (hF : F ∈ ExactCSPSAT D arity sem) :
     validate arity sem values fallback F ask = true := by
-  obtain ⟨hw,a,ha⟩ := ExactCSPSAT.mem_iff.mp hF
+  rw [ExactCSPSAT.mem_iff] at hF
+  obtain ⟨hw,a,ha⟩ := hF
   obtain ⟨pins,hpins⟩ := search_complete hask (fun a _ x => covers (a x))
     (xs := occurringNames F) (pins := []) ⟨a,ha,by simp [Respects]⟩
   obtain ⟨⟨a',ha',hr⟩,_,hx⟩ := search_sound hask hpins

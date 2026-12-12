@@ -162,12 +162,12 @@ theorem domain_covers (hT : Exact T) (sorts : List S) (C : PaletteEnumeration A)
   exact List.mem_filterMap.mpr ⟨a,fullDomain_covers sorts C hs a,
     by simp [(realized_iff T hT a).mpr ha]⟩
 
-variable [Fintype S] [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
+variable [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
 variable [∀ s t, DecidableEq (A.Colour s t)]
 
 /-- The realized-domain presentation of the certificate target is effective. -/
 @[instance_reducible]
-def domainFintype (hT : Exact T) : Fintype (FineCertificateRestriction.Domain A) := by
+def domainFintype [Fintype S] (hT : Exact T) : Fintype (FineCertificateRestriction.Domain A) := by
   letI (x : StandardCertificate.Domain A) : Decidable (FineCertificateRestriction.Realized A x) :=
     decidable_of_iff (realized T x = true) (realized_iff T hT x)
   infer_instance
@@ -211,16 +211,16 @@ theorem restrictedSem_eq (hT : Exact T) : restrictedSem T = FineCertificateRestr
   exact congrFun (congrFun (sem_eq T hT) r) (xs.map Subtype.val)
 
 /-- Test the realized-domain certificate, using only the finite lookup data. -/
-def certificateSearch (hT : Exact T) (sorts : List S) (C : PaletteEnumeration A) : Option (FineCertificateRestriction.Domain A →
+def certificateSearch [Fintype S] (hT : Exact T) (sorts : List S) (C : PaletteEnumeration A) : Option (FineCertificateRestriction.Domain A →
     FineCertificateRestriction.Domain A → FineCertificateRestriction.Domain A →
     FineCertificateRestriction.Domain A) := by
   letI := domainFintype T hT
   exact wnuSearch (StandardCertificate.arity A) (restrictedSem T) (domain T hT sorts C)
     (FineCertificateRestriction.dummy A)
 
-theorem certificateSearch_isSome (hT : Exact T) (sorts : List S) (C : PaletteEnumeration A)
+theorem certificateSearch_isSome [Fintype S] (hT : Exact T) (sorts : List S) (C : PaletteEnumeration A)
     (hs : ∀ s, s ∈ sorts) : (certificateSearch T hT sorts C).isSome ↔ HasWNU A := by
-  letI : Fintype (FineCertificateRestriction.Domain A) := domainFintype T hT
+  let : Fintype (FineCertificateRestriction.Domain A) := domainFintype T hT
   change (wnuSearch (StandardCertificate.arity A) (restrictedSem T) (domain T hT sorts C)
     (FineCertificateRestriction.dummy A)).isSome ↔ HasWNU A
   rw [wnuSearch_isSome _ _ _ _ (domain_covers T hT sorts C hs), restrictedSem_eq T hT] <;> rfl

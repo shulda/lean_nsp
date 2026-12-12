@@ -39,7 +39,7 @@ theorem answer_time (p : Level (A := A)) (n : Nat) (next : Packet A → Bool)
       (encProd encPacket encPacket) encBool := orientedNext_time D next hn
   have hc := StandardStrictChildTime.solve_saved_time saved horacle n
   have hcompile := StandardParentBatchCompilerTime.compile_time (levelScope H p) (levelComponent H p)
-  exact hc.comp (hcompile.prod hcompile)
+  exact hc.comp ((id'.prod id').comp hcompile)
 
 /-- The exact rank decision used by the revised recursive solver is polynomial
     in the native packet encoding whenever its next-level procedure is. -/

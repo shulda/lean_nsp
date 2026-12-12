@@ -133,10 +133,14 @@ private theorem stepSearch_agrees (oracle : StrictOracle Nat) (n : Nat) (D : Ids
       rcases p with ⟨k,x,E⟩
       change k = 0 ∨ k = 1 at h
       rcases h with rfl | rfl
-      · change projectSearch (((stepSearch oracle)^[n]) ([],2,x,E)) = .order E
-        rw [stepSearch_terminal oracle ([],2,x,E) (by decide)] <;> rfl
-      · change projectSearch (((stepSearch oracle)^[n]) ([],3,x,E)) = .pivot x E
-        rw [stepSearch_terminal oracle ([],3,x,E) (by decide)] <;> rfl
+      · have hs : stepSearch oracle ([],0,x,E) = ([],2,x,E) := by simp [stepSearch]
+        have ht : ¬ (2 = 0 ∨ 2 = 1) := by decide
+        rw [hs,stepSearch_terminal oracle ([],2,x,E) ht]
+        simp [projectSearch,prefixOutcome,searchStrict]
+      · have hs : stepSearch oracle ([],1,x,E) = ([],3,x,E) := by simp [stepSearch]
+        have ht : ¬ (3 = 0 ∨ 3 = 1) := by decide
+        rw [hs,stepSearch_terminal oracle ([],3,x,E) ht]
+        simp [projectSearch,prefixOutcome,searchStrict]
     | cons x xs =>
       rw [stepSearch, ite_eq_left h, ite_eq_right (List.cons_ne_nil _ _)]
       cases hf : (x::xs).find? (fun y => oracle y (RowSearch.drop y (x::xs))) with
@@ -237,19 +241,21 @@ private theorem stepSearch_time : ComputableInPolyTime
   apply (ite (bool_or.comp (hk0.prod hk1)) (ite (decide_eq' hD (const [])) hdone
     (ite hsome hu hstall)) hs).of_enc_eq
   rintro ⟨j,s⟩
+  apply congrArg encSearch
   by_cases hk' : s.2.1 = 0 ∨ s.2.1 = 1
   · by_cases h0 : s.2.1 = 0
-    · have h1 : s.2.1 ≠ 1 := by omega
-      by_cases he : s.1 = [] <;>
-        cases hf : s.1.find? (fun y => oracle j y (RowSearch.drop y s.1)) <;>
-        simp [Function.comp_def,stepSearch,hk',h0,h1,he,hf]
+    · by_cases he : s.1 = []
+      · simp [stepSearch,h0,he]
+      · cases hf : s.1.find? (fun y => oracle j y (RowSearch.drop y s.1)) <;>
+          simp [stepSearch,h0,he,hf]
     · have h1 : s.2.1 = 1 := hk'.resolve_left h0
-      by_cases he : s.1 = [] <;>
-        cases hf : s.1.find? (fun y => oracle j y (RowSearch.drop y s.1)) <;>
-        simp [Function.comp_def,stepSearch,hk',h0,h1,he,hf]
+      by_cases he : s.1 = []
+      · simp [stepSearch,h1,he]
+      · cases hf : s.1.find? (fun y => oracle j y (RowSearch.drop y s.1)) <;>
+          simp [stepSearch,h1,he,hf]
   · have h0 : s.2.1 ≠ 0 := fun h => hk' (.inl h)
     have h1 : s.2.1 ≠ 1 := fun h => hk' (.inr h)
-    simp [Function.comp_def,stepSearch,hk',h0,h1]
+    simp [stepSearch,h0,h1]
 
 include hOracle in
 private theorem search_time : ComputableInPolyTime (fun p : J × Ids => search (oracle p.1) p.2)
@@ -326,13 +332,15 @@ private theorem stepPrefix_agrees (oracle : StrictOracle Nat) (x n : Nat) (C R :
     | nil => rw [stepPrefix_terminal oracle x ([],C,false,0) (Or.inr rfl)] <;> rfl
     | cons y ys =>
       rw [Function.iterate_succ_apply]
-      have hn' : ¬ ((false : Bool) ∨ (y::ys : Ids) = []) := by simp
-      simp only [stepPrefix,ite_eq_right hn',List.headD_cons,List.tail_cons,firstFailedPrefix]
       by_cases h : oracle x (y::C) = true
-      · simp only [h,ite_true]
-        exact ih (y::C) ys (by simpa using hn)
-      · simp only [ite_eq_right h]
-        rw [stepPrefix_terminal oracle x (y::ys,C,true,y) (Or.inl rfl)] <;> rfl
+      · have hs : stepPrefix oracle x (y::ys,C,false,0) = (ys,y::C,false,0) := by
+          simp [stepPrefix,h]
+        rw [hs]
+        simpa [firstFailedPrefix,h] using ih (y::C) ys (by simpa using hn)
+      · have hs : stepPrefix oracle x (y::ys,C,false,0) = (y::ys,C,true,y) := by
+          simp [stepPrefix,h]
+        rw [hs,stepPrefix_terminal oracle x (y::ys,C,true,y) (Or.inl rfl)]
+        simp [projectPrefix,firstFailedPrefix,h]
 
 private def failedDecision (oracle : StrictOracle Nat) (x : Nat) (R : Ids) : Decision :=
   projectPrefix x (((stepPrefix oracle x)^[R.length]) (R,[],false,0))
@@ -438,16 +446,12 @@ theorem trial_time : ComputableInPolyTime
       | .order xs => (2,xs)
       | .exhausted => (1,[])
       | .pivot x E => failedDecision (oracle j) x (RowSearch.drop x E) := by
-    simp only [strictTrial]
-    cases (searchStrict (oracle j) (D.length+1) D).outcome with
-    | order xs => rfl
-    | exhausted => rfl
+    cases hout : (searchStrict (oracle j) (D.length+1) D).outcome with
+    | order xs => simp only [strictTrial,hout,project]
+    | exhausted => simp only [strictTrial,hout,project]
     | pivot x E =>
-      change project (match firstFailedPrefix (oracle j) x [] (RowSearch.drop x E) with
-        | some (_,y) => .merge [x,y]
-        | none => .reject) = _
-      unfold failedDecision
-      rw [stepPrefix_agrees _ _ _ _ _ le_rfl]
+      have hfail := stepPrefix_agrees (oracle j) x (RowSearch.drop x E).length [] (RowSearch.drop x E) le_rfl
+      simp only [strictTrial,hout,failedDecision,hfail]
       cases firstFailedPrefix (oracle j) x [] (RowSearch.drop x E) <;> rfl
   rw [hre,← he]
   change _ = (if decide (s.2.1 = 2) then (2,s.2.2.2) else if decide (s.2.1 = 3) then
