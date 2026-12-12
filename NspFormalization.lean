@@ -807,3 +807,8 @@ import NspFormalization.DalmauDenseUpdateBounds
 import NspFormalization.DalmauDenseFixValuesTime
 import NspFormalization.DalmauDenseNextBetaTime
 import NspFormalization.DalmauFixedTime
+
+import NspFormalization.FiniteCSPRetraction
+import NspFormalization.BulatovQuotientPaths
+import NspFormalization.FiniteGMMBaseCompletion
+import NspFormalization.FiniteCSPMarotiRows
