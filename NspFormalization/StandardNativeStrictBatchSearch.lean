@@ -15,7 +15,6 @@ open StandardProtectedOracle (Agrees DecidesOn HardOK extendHard)
 open StandardProtectedLevelMotion (config)
 open StandardSearchRecursion (Decides flat semanticOracle semanticOracle_correct)
 open StandardWindowAudit (ProtectedRel)
-open StandardRowQueries (encPacket)
 open StandardNativeDisplayUniformOrientation (sortDirection)
 open StandardNativeOrientedQueries (orientedNext reflectName)
 open StandardNativeStrictBatchRank (answer rankRun)
@@ -134,7 +133,7 @@ theorem solve_correct (hp : Nonempty (Sigma X))
 /-- The existing finite leaf supplies an exact decision procedure for the
     final mask of any complete schedule. -/
 theorem exists_leaf_time (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ p, p ∈ L) :
-    ∃ leaf : Packet A → Bool, ComputableInPolyTime leaf encPacket encBool ∧
+    ∃ leaf : Packet A → Bool, ComputableInPolyTime leaf StandardParentQueries.encPacket encBool ∧
       Decides (mask H (processed L L.length)) leaf := by
   let e := Equiv.ofBijective (processed L L.length)
     ⟨processed_injective L (schedule_nodup L ho),fun l => (processed_image L l).mpr (hall l)⟩
