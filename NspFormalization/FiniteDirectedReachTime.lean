@@ -1,8 +1,10 @@
+import NspFormalization.BitEncodingLength
 import NspFormalization.FiniteDirectedReach
 import NspFormalization.FiniteSaturationTime
 
 namespace NspFormalization.FiniteDirectedReach
 
+open StandardParentStateSize (prod_length)
 open Cslib.Encoding Turing.MultiTapeTM ComputableInPolyTime
 
 variable {A P : Type} [DecidableEq A] (eA : A ↪ List Bool) (eP : P ↪ List Bool)
@@ -58,11 +60,6 @@ theorem expand_encoding_length_le (vertices : List A) (next : A → A → Bool) 
   | cons a xs ih =>
     cases h : pred a <;>
       simp only [List.filter_cons,h,Bool.false_eq_true,ite_false,ite_true,encList_cons,List.length_append] <;> omega
-
-private theorem prod_length {U V : Type} (e : U ↪ List Bool) (f : V ↪ List Bool) (p : U × V) :
-    (encProd e f p).length = 2 * (e p.1).length + 1 + (f p.2).length := by
-  change (delimit (e p.1) ++ f p.2).length = _
-  rw [List.length_append, length_delimit]
 
 include hEdge in
 /-- Bit-time of the enumerated reachability search, with a polynomial edge

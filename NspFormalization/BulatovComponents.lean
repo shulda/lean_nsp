@@ -1,5 +1,5 @@
 import NspFormalization.BulatovPairTerms
-import NspFormalization.TransportReturns
+import NspFormalization.DirectedPath
 
 namespace NspFormalization.BulatovComponents
 

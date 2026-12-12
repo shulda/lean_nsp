@@ -19,8 +19,6 @@ def No01 (state : D → Bool) (R : D → D → Prop) : Prop :=
 def Straight (state : D → Bool) (R : D → D → Prop) (x y : D) : Prop :=
   R x y ∧ state x = state y
 
-def Reach (R : D → D → Prop) (x y : D) : Prop := ∃ n, Directed R x n y
-
 variable {R : D → D → Prop} {act : G → D → D} {ops : OpFamily D} {state : D → Bool}
 
 theorem power_invariant (hinv : Invariant act R) (n : Nat) : Invariant act (fun x y => Directed R x n y) :=
@@ -55,13 +53,6 @@ theorem reach_invariant (h : Invariant act R) : Invariant act (Reach R) := by
 theorem reach_no01 (h : No01 state R) : No01 state (Reach R) := by
   rintro x y ⟨n,hn⟩ hx
   exact power_no01 h n x y hn hx
-
-theorem reach_refl (x : D) : Reach R x x := ⟨0,.nil _⟩
-
-theorem reach_trans {x y z : D} (h : Reach R x y) (g : Reach R y z) : Reach R x z := by
-  obtain ⟨n,hn⟩ := h
-  obtain ⟨m,hm⟩ := g
-  exact ⟨n+m,hn.append hm⟩
 
 theorem loop_walk (href : ∀ x, R x x) (x : D) (n : Nat) : Directed R x n x := by
   induction n with

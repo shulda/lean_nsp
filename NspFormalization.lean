@@ -886,3 +886,5 @@ import NspFormalization.FiniteCSPPackedOracle
 import NspFormalization.FiniteCSPPackedDriverNaturality
 import NspFormalization.StandardSearchCore
 import NspFormalization.StandardCopiedLeafInterface
+import NspFormalization.BitEncodingLength
+import NspFormalization.DirectedPath

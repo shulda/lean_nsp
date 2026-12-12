@@ -1,11 +1,10 @@
+import NspFormalization.DirectedPath
 import NspFormalization.Compactness
 
 namespace NspFormalization.SignedWalks
 
 universe u v w
 variable {α : Type u} {β : Type v}
-
-abbrev Digraph (α : Type u) := α → α → Prop
 
 def Step (R : Digraph α) (b : Bool) (x y : α) : Prop := if b then R x y else R y x
 
