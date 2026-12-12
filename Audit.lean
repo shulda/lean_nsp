@@ -8249,3 +8249,12 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeProductProperPlacement.guard_of_orbit
 #print axioms NspFormalization.StandardNativeProperProduct.incompatible_proper
 #print axioms NspFormalization.StandardNativeProperProduct.product_rule
+#print axioms NspFormalization.FiniteGMM.complete_eq_of_mem
+#print axioms NspFormalization.FiniteGMM.complete_conservative
+#print axioms NspFormalization.FiniteGMM.complete_isGMM
+#print axioms NspFormalization.FiniteGMM.complete_preserves_restricted
+#print axioms NspFormalization.FiniteGMM.patch_majority
+#print axioms NspFormalization.FiniteGMM.patch_minority
+#print axioms NspFormalization.FiniteGMM.subset_generated
+#print axioms NspFormalization.FiniteGMM.generated_preserved
+#print axioms NspFormalization.FiniteGMM.Represents.generated_eq

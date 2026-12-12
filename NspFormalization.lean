@@ -778,3 +778,5 @@ import NspFormalization.StandardNativeRootProduct
 import NspFormalization.StandardNativeProductSchedule
 import NspFormalization.StandardNativeProductProperPlacement
 import NspFormalization.StandardNativeProperProduct
+import NspFormalization.FiniteGMM
+import NspFormalization.DalmauCompactRepresentation
