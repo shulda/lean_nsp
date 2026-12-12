@@ -5,12 +5,12 @@ import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime
 namespace NspFormalization.StandardTaggedTemplates
 
 open Cslib.Logic.PL Cslib.Complexity StandardLeafTable
-universe u v w
+universe u v
 
 /-- Finite data for one CSP template and a chosen conservative ternary WNU. -/
 structure Template where
   Domain : Type v
-  Rel : Type w
+  Rel : Type
   domainFinite : Fintype Domain
   relFinite : Fintype Rel
   default : Domain
@@ -21,7 +21,7 @@ structure Template where
   wnu : WNU3 op
   polymorphism : CSP.HasPolymorphism arity sem (indexed op)
 
-variable {n : Nat} (T : Fin n → Template.{v,w})
+variable {n : Nat} (T : Fin n → Template.{v})
 
 /-- The extra fibre supplies one value also when the list is empty. -/
 def Fibre : Option (Fin n) → Type v
@@ -41,10 +41,11 @@ abbrev Rel := Σ i : Fin n, (T i).Rel
 def tag (i : Fin n) (x : (T i).Domain) : Domain T := ⟨some i,x⟩
 
 def untag? (i : Fin n) (x : Domain T) : Option (T i).Domain :=
-  if h : x.1 = some i then some (h ▸ x.2) else none
+  if h : x.1 = some i then some (cast (congrArg (Fibre T) h) x.2) else none
 
 @[simp] theorem untag_tag (i : Fin n) (x : (T i).Domain) : untag? T i (tag T i x) = some x := by
-  simp [untag?,tag]
+  unfold untag?
+  rw [dite_eq_left (rfl : (tag T i x).1 = some i)] <;> rfl
 
 theorem untag_eq (i : Fin n) (x : Domain T) (y : (T i).Domain) :
     untag? T i x = some y ↔ tag T i y = x := by
@@ -52,9 +53,20 @@ theorem untag_eq (i : Fin n) (x : Domain T) (y : (T i).Domain) :
   | mk j x =>
     by_cases h : j = some i
     · subst j
-      simp only [untag?,dite_eq_left rfl,Option.some.injEq,tag,Sigma.mk.inj_iff,heq_eq_eq,true_and]
-      exact eq_comm
-    · simp [untag?,h,tag,Sigma.mk.inj_iff,Ne.symm h]
+      change untag? T i (tag T i x) = some y ↔ tag T i y = tag T i x
+      rw [untag_tag]
+      constructor
+      · intro he
+        exact congrArg (tag T i) (Option.some.inj he).symm
+      · intro he
+        have hxy : y = x := eq_of_heq (Sigma.mk.inj_iff.mp he).2
+        rw [hxy]
+    · rw [untag?,dite_eq_right h]
+      constructor
+      · intro he
+        cases he
+      · intro he
+        exact (h (congrArg Sigma.fst he).symm).elim
 
 def unpack (i : Fin n) : List (Domain T) → Option (List (T i).Domain)
   | [] => some []
@@ -80,7 +92,7 @@ theorem unpack_eq_map (i : Fin n) {xs : List (Domain T)} {ys : List (T i).Domain
     cases hx : untag? T i x <;> cases ht : unpack T i xs <;> simp [unpack,hx,ht] at h
     rename_i a as
     subst ys
-    exact congrArg₂ List.cons ((untag_eq T i x a).mp hx) (ih (by first | exact ht | rfl))
+    exact congrArg₂ List.cons ((untag_eq T i x a).mp hx) (ih ht)
 
 def taggedArity (r : Rel T) : Nat := (T r.1).arity r.2
 
@@ -149,13 +161,15 @@ theorem tagged_wnu : WNU3 (operation T) := by
   cases i with
   | none =>
     intro a b
-    have h : b = a := Subsingleton.elim _ _
+    have h : b = a := @Subsingleton.elim (ULift.{v} Unit) inferInstance _ _
     subst b
     exact ⟨rfl,rfl,rfl⟩
   | some i => exact (T i).wnu
 
 theorem tagged_poly : CSP.HasPolymorphism (taggedArity T) (taggedSem T) (indexed (operation T)) := by
   rintro ⟨i,r⟩ rows hrows
+  change Fin 3 → Fin ((T i).arity r) → Domain T at rows
+  change ∀ j : Fin 3, taggedSem T ⟨i,r⟩ (List.ofFn (rows j)) = true at hrows
   let base (j : Fin 3) (k : Fin ((T i).arity r)) := project T i (rows j k)
   have read (j : Fin 3) := sem_recover T i r (List.ofFn (rows j)) (hrows j)
   have good (j : Fin 3) : (T i).sem r (List.ofFn (base j)) = true := by
@@ -170,14 +184,16 @@ theorem tagged_poly : CSP.HasPolymorphism (taggedArity T) (taggedSem T) (indexed
     change operation T (rows 0 k) (rows 1 k) (rows 2 k) = _
     rw [← congrFun (tags 0) k,← congrFun (tags 1) k,← congrFun (tags 2) k]
     exact operation_tag T i _ _ _
-  change taggedSem T ⟨i,r⟩ (List.ofFn (fun k => indexed (operation T) (fun j => rows j k))) = true
+  change taggedSem T ⟨i,r⟩ (List.ofFn (fun k : Fin ((T i).arity r) => indexed (operation T) (fun j => rows j k))) = true
   have hencode := eval_tagged T i r (List.ofFn out)
   rw [List.map_ofFn] at hencode
-  rw [funext he, hencode]
-  exact hbase
+  rw [funext he]
+  change taggedSem T ⟨i,r⟩ (List.ofFn (tag T i ∘ out)) = true
+  change (T i).sem r (List.ofFn out) = true at hbase
+  exact hencode.trans hbase
 
 /-- The single finite target, computable from the finite indexed family. -/
-def aggregate : Template.{v,w} where
+def aggregate : Template.{v} where
   Domain := Domain T
   Rel := Rel T
   domainFinite := inferInstance
@@ -190,7 +206,7 @@ def aggregate : Template.{v,w} where
   wnu := tagged_wnu T
   polymorphism := tagged_poly T
 
-theorem empty_domain (T : Fin 0 → Template.{v,w}) (x : (aggregate T).Domain) :
+theorem empty_domain (T : Fin 0 → Template.{v}) (x : (aggregate T).Domain) :
     x = (aggregate T).default := by
   rcases x with ⟨i,x⟩
   cases i with
@@ -258,18 +274,18 @@ theorem tag_reducible (i : Fin n) (e : (T i).Rel ↪ List Bool) (out : Rel T ↪
 end Time
 
 /-- Aggregate a list using its actual list positions as the tags. -/
-def aggregateList (candidates : List Template.{v,w}) : Template.{v,w} :=
+def aggregateList (candidates : List Template.{v}) : Template.{v} :=
   aggregate candidates.get
 
-theorem tag_list_exact (candidates : List Template.{v,w}) (i : Fin candidates.length)
+theorem tag_list_exact (candidates : List Template.{v}) (i : Fin candidates.length)
     (I : CSP (candidates.get i).Rel Nat) :
     tagInstance candidates.get i I ∈ ExactCSPSAT (aggregateList candidates).Domain
         (aggregateList candidates).arity (aggregateList candidates).sem ↔
       I ∈ ExactCSPSAT (candidates.get i).Domain (candidates.get i).arity (candidates.get i).sem :=
   tag_exact candidates.get i I
 
-theorem empty_list_domain (x : (aggregateList ([] : List Template.{v,w})).Domain) :
-    x = (aggregateList ([] : List Template.{v,w})).default :=
+theorem empty_list_domain (x : (aggregateList ([] : List Template.{v})).Domain) :
+    x = (aggregateList ([] : List Template.{v})).default :=
   empty_domain _ x
 
 end NspFormalization.StandardTaggedTemplates

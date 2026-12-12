@@ -3,7 +3,7 @@ import NspFormalization.FiniteCSPRelationTable
 
 namespace NspFormalization.FiniteCSPWitnessSearch
 
-open Cslib.Logic.PL Cslib.Encoding Turing.MultiTapeTM ComputableInPolyTime
+open Cslib.Complexity Cslib.Logic.PL Cslib.Encoding Turing.MultiTapeTM ComputableInPolyTime
 
 variable {R V A : Type} [DecidableEq V] [Fintype A] [DecidableEq A]
 

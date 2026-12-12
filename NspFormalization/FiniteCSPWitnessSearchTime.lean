@@ -15,7 +15,8 @@ local notation "evs" => encList eV
 local notation "eo" => Turing.MultiTapeTM.encOption eps
 
 variable (oracle : J → Pins V A → Bool)
-variable (hOracle : ComputableInPolyTime (fun p : J × Pins V A => oracle p.1 p.2) (encProd eJ eps) encBool)
+variable (hOracle : ComputableInPolyTime (fun p : J × Pins V A => oracle p.1 p.2)
+  (encProd eJ (encList (encProd eV eA))) encBool)
 
 private def extendPins (ask : Pins V A → Bool) (alphabet : List A) (current : Option (Pins V A)) (x : V) : Option (Pins V A) :=
   current.elim none fun p => (alphabet.find? fun a => ask ((x, a) :: p)).elim none fun a => some ((x, a) :: p)

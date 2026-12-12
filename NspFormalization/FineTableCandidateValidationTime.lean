@@ -6,7 +6,7 @@ import NspFormalization.StandardFiniteDetachment
 
 namespace NspFormalization.FineTableCandidateValidation
 
-open Cslib.Logic.PL Cslib.Encoding Turing.MultiTapeTM ComputableInPolyTime
+open Cslib.Complexity Cslib.Logic.PL Cslib.Encoding Turing.MultiTapeTM ComputableInPolyTime
 open FineTableNativePins (Input RawPair RawPins rawPairs rawKey pinAtomRaw pinInputRaw)
 open FiniteCSPWitnessSearch (certify checkAssignment search searchCounted)
 open StandardCertificate (Domain RawVar)

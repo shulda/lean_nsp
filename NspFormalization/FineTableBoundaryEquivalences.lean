@@ -21,7 +21,8 @@ def AsymmetricColoursCyclic (A : Palette.{0, v, 0} S X) : Prop :=
 
 /-- An invariant strict partial order is a nonempty union of self orbitals. -/
 def HasInvariantStrictOrder (A : Palette.{0, v, 0} S X) : Prop :=
-  ∃ (s : S) (R : X s → X s → Prop), (∃ x y, R x y) ∧ Irreflexive R ∧ Transitive R ∧
+  ∃ (s : S) (R : X s → X s → Prop), (∃ x y, R x y) ∧
+    (∀ x, ¬ R x x) ∧ (∀ ⦃a b c⦄, R a b → R b c → R a c) ∧
     ∀ x y a b, A.colour s s x y = A.colour s s a b → (R x y ↔ R a b)
 
 abbrev HasCommonWNU (A : Palette.{0, v, 0} S X) := ∃ f : Poly (table A), WNU f.op
@@ -44,7 +45,7 @@ private theorem recurrent_of_cyclic (h : AsymmetricColoursCyclic A) : AllSelfCol
     exact ⟨a,3,by decide,Directed.cons hab (Directed.cons hbc (Directed.edge hca))⟩
 
 private theorem directed_into_transitive {Y : Type*} {R Q : Y → Y → Prop}
-    (hQ : Transitive Q) (hRQ : ∀ a b, R a b → Q a b) {a b k}
+    (hQ : ∀ ⦃a b c⦄, Q a b → Q b c → Q a c) (hRQ : ∀ a b, R a b → Q a b) {a b k}
     (path : Directed R a k b) (positive : 0 < k) : Q a b := by
   induction path with
   | nil => omega
@@ -74,7 +75,8 @@ private theorem recurrent_of_no_order (h : ¬ HasInvariantStrictOrder A) : AllSe
   · have move (a b c d : X s) (hcol : A.colour s s a b = A.colour s s c d) (hp : P a b) : P c d := by
       obtain ⟨g,_,hg⟩ := full_edge_transitive hom s s (a,b) (c,d) hcol
       obtain ⟨k,hk,hpath⟩ := hp
-      have he := hpath.map (g.forward s) (fun a b hc => (g.preserves s s a b).trans hc)
+      have he := hpath.map (R' := fun a b => A.colour s s a b = A.colour s s x y)
+        (g.forward s) (fun a b hc => (g.preserves s s a b).trans hc)
       rw [show g.forward s a = c from congrArg Prod.fst hg,
         show g.forward s b = d from congrArg Prod.snd hg] at he
       exact ⟨k,hk,he⟩

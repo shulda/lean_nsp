@@ -1,13 +1,12 @@
-import NspFormalization.StandardFiniteBatchCandidateTime
+import NspFormalization.StandardFiniteBatchExecutable
 import NspFormalization.StandardTaggedTemplates
-import NspFormalization.FineTableCandidateValidationTime
-import NspFormalization.FiniteCSPPackedFinal
+import NspFormalization.FineTableCandidateValidation
 
 namespace NspFormalization.StandardFiniteBatchPromise
 
-open StandardFiniteBatchCandidate (Certified certificate_some survivors survivors_coverage solve)
+open StandardFiniteBatchCandidate (Certified certificate_some survivors survivors_coverage)
 open StandardIndexedTableReadout (Domain sem domainFintype relationFintype)
-open Cslib.Complexity Cslib.Encoding Cslib.Logic.PL Turing.MultiTapeTM
+open Cslib.Complexity Cslib.Logic.PL
 open BinaryExtraction
 
 universe v
@@ -47,14 +46,14 @@ abbrev OracleExact (T : StandardTaggedTemplates.Template) (oracle : Oracle T) :=
   ∀ F, oracle F = true ↔ F ∈ ExactCSPSAT T.Domain T.arity T.sem
 
 /-- Dispatch to a survivor's leaf through the shared tagged oracle. -/
-noncomputable def candidate (oracle : Oracle (oracleTable sorts C hs triangle)) (i : Index) :
+def candidate (oracle : Oracle (oracleTable sorts C hs triangle)) (i : Index) :
     StandardCertificateTime.Input A → Bool :=
-  solve ((survivors sorts C hs triangle).get i).data
+  StandardFiniteBatchExecutable.runCandidate ((survivors sorts C hs triangle).get i).data
     (fun F => oracle (StandardTaggedTemplates.tagInstance tables i F))
 
 /-- Run every verifier on the same input. A candidate must produce a valid
     fine diagram before any positive answer is reported. -/
-noncomputable def procedure (hasPoint : Bool) (oracle : Oracle (oracleTable sorts C hs triangle))
+def procedure (hasPoint : Bool) (oracle : Oracle (oracleTable sorts C hs triangle))
     (F : StandardCertificateTime.Input A) : Bool :=
   FineTableCandidateValidation.validateFamilyRaw triangle sorts C hasPoint F
     ((List.finRange (survivors sorts C hs triangle).length).map (candidate sorts C hs triangle oracle))
@@ -91,7 +90,9 @@ theorem complete (hTable : FineTableEffective.Exact triangle) (hasPoint : Bool)
   refine (FineTableCandidateValidation.validateFamilyRaw_iff triangle sorts C hasPoint
     hTable hs hPoint normal _ ?_ F).mpr hF
   refine ⟨candidate sorts C hs triangle oracle j,List.mem_map.mpr ⟨j,List.mem_finRange j,rfl⟩,?_⟩
-  exact hspec _ (fun G => (hexact _).trans (StandardTaggedTemplates.tag_exact tables j G))
+  intro F'
+  rw [candidate,StandardFiniteBatchExecutable.runCandidate_eq]
+  exact hspec _ (fun G => (hexact _).trans (StandardTaggedTemplates.tag_exact tables j G)) F'
 
 /-- A false negative with the exact finite oracle is a hardness witness. -/
 theorem np_complete_of_missed (hTable : FineTableEffective.Exact triangle) (hasPoint : Bool)
@@ -127,7 +128,7 @@ theorem hasPoint_iff : (!sorts.isEmpty) = true ↔ Nonempty (Sigma X) := by
 
 omit [∀ s, Countable (X s)] [∀ s, Nonempty (X s)] in
 /-- The procedure with the empty-carrier flag read directly from the data. -/
-noncomputable def fromTable (oracle : Oracle (oracleTable sorts C hs triangle)) :=
+def fromTable (oracle : Oracle (oracleTable sorts C hs triangle)) :=
   procedure sorts C hs triangle (!sorts.isEmpty) oracle
 
 /-- The finite table gives a sound algorithm, and the promise yields equivalence. -/
@@ -142,60 +143,5 @@ theorem fromTable_correct (hTable : FineTableEffective.Exact triangle)
    complete sorts C hs triangle hTable (!sorts.isEmpty) (hasPoint_iff (X := X) sorts hs)
       hom normal nonhard oracle hexact⟩
 
-omit [∀ s, Countable (X s)] [∀ s, Nonempty (X s)]
-
-/-- Fix an encoding of the combined relation alphabet with the finite table. -/
-noncomputable def encodeRelation (T : StandardTaggedTemplates.Template) : T.Rel ↪ List Bool := by
-  letI : Fintype T.Rel := T.relFinite
-  exact (Fintype.equivFin T.Rel).toEmbedding.trans
-    ((show Fin (Fintype.card T.Rel) ↪ Nat from ⟨Fin.val,Fin.val_injective⟩).trans encNat)
-
-abbrev oracleEncoding (T : StandardTaggedTemplates.Template) := encCSP (encodeRelation T) encNat
-
-/-- All syntactically valid candidates and the full independent validation
-    have polynomial overhead for the fixed table. -/
-theorem procedure_time (hasPoint : Bool) (oracle : Oracle (oracleTable sorts C hs triangle))
-    (ht : ComputableInPolyTime oracle (oracleEncoding (oracleTable sorts C hs triangle)) encBool) :
-    ComputableInPolyTime (procedure sorts C hs triangle hasPoint oracle) (StandardNetwork.encoding A) encBool := by
-  unfold procedure
-  apply FineTableCandidateValidation.validateCandidateFamily_time
-  intro q hq
-  obtain ⟨i,_,rfl⟩ := List.mem_map.mp hq
-  apply StandardFiniteBatchCandidateTime.solve_time
-  exact ht.comp (StandardTaggedTemplates.tag_time tables i (StandardIndexedCertificate.encRel A _)
-    (encodeRelation (oracleTable sorts C hs triangle)))
-
-/-- The tagged table has an exact polynomial solver, and substituting it
-    in the validated oracle procedure gives a polynomial Boolean procedure. -/
-theorem exists_polynomial_procedure (hasPoint : Bool) :
-    ∃ oracle : Oracle (oracleTable sorts C hs triangle),
-      OracleExact (oracleTable sorts C hs triangle) oracle ∧
-      ComputableInPolyTime (procedure sorts C hs triangle hasPoint oracle) (StandardNetwork.encoding A) encBool := by
-  let T := oracleTable sorts C hs triangle
-  letI : Fintype T.Domain := T.domainFinite
-  letI : Fintype T.Rel := T.relFinite
-  letI : Nonempty T.Domain := ⟨T.default⟩
-  obtain ⟨oracle,ht,hexact⟩ := FiniteCSPPackedSolver.finiteWNUTractability T.Domain T.Rel T.arity T.sem
-    (encodeRelation T) ⟨T.op,T.conservative,T.wnu,T.polymorphism⟩
-  exact ⟨oracle,fun F => (hexact F).symm,procedure_time sorts C hs triangle hasPoint oracle ht⟩
-
-/-- Testing positive instances against the checked algorithm detects every
-    native problem outside P. -/
-theorem exists_missed_of_not_mem_P (hTable : FineTableEffective.Exact triangle) (hasPoint : Bool)
-    (hPoint : hasPoint = true ↔ Nonempty (Sigma X)) (normal : ∀ J : S → Type v, TriangleNormal A J)
-    (oracle : Oracle (oracleTable sorts C hs triangle))
-    (ht : ComputableInPolyTime oracle (oracleEncoding (oracleTable sorts C hs triangle)) encBool)
-    (hP : ¬ StandardNetwork.problem A ∈ P (StandardNetwork.encoding A)) :
-    ∃ F, F ∈ StandardNetwork.problem A ∧ procedure sorts C hs triangle hasPoint oracle F = false := by
-  by_contra hm
-  apply hP
-  refine ⟨procedure sorts C hs triangle hasPoint oracle,procedure_time sorts C hs triangle hasPoint oracle ht,?_⟩
-  intro F
-  constructor
-  · intro hF
-    cases h : procedure sorts C hs triangle hasPoint oracle F with
-    | false => exact (hm ⟨F,hF,h⟩).elim
-    | true => rfl
-  · exact sound sorts C hs triangle hTable hasPoint hPoint normal oracle
 
 end NspFormalization.StandardFiniteBatchPromise
