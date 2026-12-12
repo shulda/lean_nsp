@@ -157,7 +157,7 @@ private theorem flatMap_time {α β : Type} {ea : α ↪ List Bool} {eb : β ↪
     (flatten eb).comp (map hf)
 
 omit [DecidableEq S] in
-private theorem tags_time : ComputableInPolyTime (tags (A := A))
+theorem tags_time : ComputableInPolyTime (tags (A := A))
     (StandardNetwork.encoding A) (encList (encTag (A := A))) := flatMap_time tagsC_time
 
 omit [DecidableEq S] in
@@ -238,7 +238,7 @@ private theorem checks_time : ComputableInPolyTime (checks (A := A)) (encList (e
     (pairs_time converseCheck_time)) (triples_time triangleCheck_time)
 
 omit [DecidableEq S] in
-private theorem raw_time : ComputableInPolyTime (raw (A := A)) (StandardNetwork.encoding A)
+theorem raw_time : ComputableInPolyTime (raw (A := A)) (StandardNetwork.encoding A)
     (encCSP (StandardCertificate.encRel A) (encProd encNat encNat)) :=
   listAppend' (checks_time.comp tags_time) inputs_time
 
