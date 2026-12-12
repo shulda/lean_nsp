@@ -5,7 +5,7 @@ namespace NspFormalization.StandardProtectedStrictOracle
 
 open StandardRowQueries (Packet)
 open StandardProtectedOracle (Agrees HardOK)
-open StandardStrictChildController (test scan round solve)
+open StandardStrictChildController (test scan solve)
 open StandardChildController (State)
 
 universe v
@@ -26,8 +26,8 @@ theorem scan_agree (h : Agrees P f g) (n : Nat) (I : Packet A) (hI : HardOK P I)
   | cons d ds ih => simp only [scan, test_agree h n I hI d, ih]
 
 theorem round_agree (h : Agrees P f g) (n : Nat) (I : Packet A) (hI : HardOK P I) :
-    round n f I = round n g I := by
-  unfold round
+    StandardStrictChildController.round n f I = StandardStrictChildController.round n g I := by
+  unfold StandardStrictChildController.round
   rw [scan_agree h n I hI]
 
 private theorem keeps (n : Nat) (f : Packet A → Bool) (R : Packet A → StandardChildController.RoundResult A)
@@ -46,8 +46,8 @@ private theorem keeps (n : Nat) (f : Packet A → Bool) (R : Packet A → Standa
   · exact hs
 
 private theorem step_agree (h : Agrees P f g) (n : Nat) (s : State A) (hs : HardOK P s.2.2) :
-    StandardChildController.step n f (round n f) s =
-      StandardChildController.step n g (round n g) s := by
+    StandardChildController.step n f (StandardStrictChildController.round n f) s =
+      StandardChildController.step n g (StandardStrictChildController.round n g) s := by
   unfold StandardChildController.step
   rw [StandardProtectedOracle.base_test_agree h n s.2.2 hs, round_agree h n s.2.2 hs,
     StandardProtectedOracle.dispatch_agree h n s.2.2 hs]
@@ -58,7 +58,7 @@ theorem solve_agree (h : Agrees P f g) (n : Nat) (J : Packet A) (hJ : HardOK P J
     solve n f J = solve n g J := by
   unfold solve StandardChildController.solve StandardChildController.run
   have he := StandardProtectedOracle.iterate_agree (Q := fun s : State A => HardOK P s.2.2)
-    _ _ (step_agree h n) (keeps n f (round n f))
+    _ _ (step_agree h n) (keeps n f (StandardStrictChildController.round n f))
     ((StandardRowQueries.occurrences J).length+1) (StandardChildController.start J)
     ((StandardProtectedOracle.hard_child_initial J).mpr hJ)
   rw [he]

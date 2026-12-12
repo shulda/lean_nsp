@@ -59,6 +59,7 @@ theorem obstruction_iff_has_rank :
     · obtain ⟨r,ht,ha⟩ := selected_rank_triangle hom normal nonhard (H.properRanks p k)
       exact ⟨_,r,ht,noDirectedTriangle_of_no_returns ha⟩
 
+include normal in
 /-- A positive certificate gives the fixed-template polynomial algorithm. -/
 theorem mem_P_of_wnu (hfinite : FineWNUCertificate.FiniteWNUTractability) (hw : HasWNU A) :
     StandardNetwork.problem A ∈ P (StandardNetwork.encoding A) :=
@@ -66,6 +67,7 @@ theorem mem_P_of_wnu (hfinite : FineWNUCertificate.FiniteWNUTractability) (hw : 
     (hfinite (FineCertificateRestriction.Domain A) (StandardCertificate.Rel A)
       (StandardCertificate.arity A) (FineCertificateRestriction.sem A) (StandardCertificate.encRel A) hw)
 
+include normal hom in
 /-- If the finite triangle test is negative, failure of the finite WNU
     certificate is already sufficient for NP-completeness. -/
 theorem np_complete_of_no_obstruction_no_wnu (hn : ¬ HasObstruction A) (hw : ¬ HasWNU A) :

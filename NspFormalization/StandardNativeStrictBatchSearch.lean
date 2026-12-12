@@ -3,10 +3,13 @@ import NspFormalization.StandardParentBatchDisplay
 import NspFormalization.StandardNativeProductSchedule
 import NspFormalization.StandardNativeStrictChild
 import NspFormalization.StandardProtectedStrictOracle
+import NspFormalization.StandardSearchCore
+import NspFormalization.FiniteCSPPackedFinal
 
 namespace NspFormalization.StandardNativeStrictBatchSearch
 
 open BinaryExtraction Cslib.Complexity HierarchicalProjectionReadout
+open Cslib.Encoding Turing.MultiTapeTM
 open StandardIndexEncoding StandardIndexedCertificate StandardParentQueries StandardHierarchyPrefix
 open StandardProtectedOracle (Agrees DecidesOn HardOK extendHard)
 open StandardProtectedLevelMotion (config)
@@ -45,7 +48,7 @@ theorem scheduled_rank_correct (hp : Nonempty (Sigma X))
       (mask H (prepend p (processed L done.length))) next) :
     DecidesOn (ProtectedRel (done.map (config H))) (mask H (processed L done.length))
       (fun J => (rankRun hom normal nonhard p done.length next J).1) := by
-  letI : Nonempty (Sigma X) := hp
+  let : Nonempty (Sigma X) := hp
   let ls := processed L done.length
   let B := ProtectedRel (done.map (config H))
   let C := extendHard (config H p) B
@@ -129,25 +132,26 @@ theorem solve_correct (hp : Nonempty (Sigma X))
 
 /-- The existing finite leaf supplies an exact decision procedure for the
     final mask of any complete schedule. -/
-theorem exists_leaf (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ p, p ∈ L)
-    (hfinite : FineWNUCertificate.FiniteWNUTractability) :
-    ∃ leaf : Packet A → Bool, Decides (mask H (processed L L.length)) leaf := by
+theorem exists_leaf_time (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ p, p ∈ L) :
+    ∃ leaf : Packet A → Bool, ComputableInPolyTime leaf StandardParentQueries.encPacket encBool ∧
+      Decides (mask H (processed L L.length)) leaf := by
   let e := Equiv.ofBijective (processed L L.length)
     ⟨processed_injective L (schedule_nodup L ho),fun l => (processed_image L l).mpr (hall l)⟩
-  letI : Finite (H).Rank := HierarchicalRankCoverage.all_rank_finite hom normal nonhard
-  letI : Fintype (H).Rank := Fintype.ofFinite _
-  obtain ⟨f,_,hf⟩ := grouped_hierarchy_leaf_mem_P H (processed L L.length)
-    (Fintype.equivFin (H).Rank).symm (coversOfEquiv H e) hfinite
+  let : Finite (H).Rank := HierarchicalRankCoverage.all_rank_finite hom normal nonhard
+  let : Fintype (H).Rank := Fintype.ofFinite _
+  obtain ⟨f,ht,hf⟩ := grouped_hierarchy_leaf_mem_P H (processed L L.length)
+    (Fintype.equivFin (H).Rank).symm (coversOfEquiv H e)
+    FiniteCSPPackedSolver.finiteWNUTractability
     (StandardCopiedLeaf.copies_available hom normal nonhard)
-  exact ⟨fun I => f (flat I),fun I => (hf (flat I)).symm⟩
+  exact ⟨fun I => f (flat I), ht.comp StandardSearchRecursion.flat_time, fun I => (hf (flat I)).symm⟩
 
 /-- An exact native solver using both new controllers and the common
     finite-table leaf. -/
-theorem exists_solver (hp : Nonempty (Sigma X)) (hfinite : FineWNUCertificate.FiniteWNUTractability) :
+theorem exists_solver (hp : Nonempty (Sigma X)) :
     ∃ (L : List (Level (A := A))) (leaf : Packet A → Bool),
       ∀ F, solve hom normal nonhard leaf L F = true ↔ F ∈ StandardNetwork.problem A := by
   obtain ⟨L,hall,ho,_⟩ := exists_schedule (A := A)
-  obtain ⟨leaf,hl⟩ := exists_leaf hom normal nonhard L ho hall hfinite
+  obtain ⟨leaf,_,hl⟩ := exists_leaf_time hom normal nonhard L ho hall
   exact ⟨L,leaf,solve_correct hom normal nonhard hp L ho hall leaf hl⟩
 
 end NspFormalization.StandardNativeStrictBatchSearch

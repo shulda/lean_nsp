@@ -11,7 +11,6 @@ open StandardIndexEncoding StandardParentQueries StandardHierarchyPrefix
 open StandardNativeDisplayUniformOrientation (sortDirection)
 open StandardNativeOrientedQueries (orientedNext)
 open StandardNativeStrictBatchRank (rankRun answer)
-open StandardRowQueries (occurrences)
 open StandardParentBatchTrace (Request solveTrace traceWeight)
 open StandardBatchCallBudget
 open StandardBatchVariableBounds (variableCount)
@@ -35,7 +34,7 @@ noncomputable def childCalls (p : Level (A := A)) (n : Nat) (next : Packet A →
     (I : Packet A) (E : StandardParentBatch.Tests S) : Nat :=
   let raw := StandardParentBatch.compile (levelScope H p) (levelComponent H p) I E
   StandardStrictChildController.runCalls n (orientedNext (sortDirection H p) raw next)
-    ((occurrences raw).length+1) (StandardChildController.start raw)
+    ((StandardRowQueries.occurrences raw).length+1) (StandardChildController.start raw)
 
 /-- Sum the upper charges for next-level invocations over the parent
     controller’s actual display queries. -/
@@ -51,9 +50,9 @@ noncomputable def countedRank (p : Level (A := A)) (n : Nat) (next : Packet A �
     rankCalls hom normal nonhard p n next J)
 
 theorem countedRank_result (p : Level (A := A)) (n : Nat) (next : Packet A → Bool) (J : Packet A) :
-    (countedRank hom normal nonhard p n next J).1 = (rankRun hom normal nonhard p n next J).1 :=
-  congrArg Prod.fst (StandardParentBatchTrace.solveTrace_eq
-    (levelScope H p) n (answer hom normal nonhard p n next) J)
+    (countedRank hom normal nonhard p n next J).1 = (rankRun hom normal nonhard p n next J).1 := by
+  simpa only [countedRank, rankRun] using congrArg (fun r : Bool × Nat => r.1)
+    (StandardParentBatchTrace.solveTrace_eq (levelScope H p) n (answer hom normal nonhard p n next) J)
 
 /-- The product bound is in distinct input variables, including when
     the same variable occurs in many lists. -/

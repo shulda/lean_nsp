@@ -71,8 +71,10 @@ private theorem fixed_display_nodup (d : Nat) (xs : List Nat) (hn : xs.Nodup) :
     refine ⟨?_,ih hs⟩
     intro habs
     obtain ⟨y,hy,he⟩ := List.mem_map.mp habs
-    exact h ((congrArg Prod.snd he) ▸ hy)
+    have hyx : y = x := congrArg Prod.snd he
+    exact h (hyx ▸ hy)
 
+omit [DecidableEq S] in
 private theorem mem_blockKeys (I : Packet A) (ds : List Nat) (k : Nat × Nat) :
     k ∈ blockKeys I ds ↔ k.1 ∈ ds ∧ k ∈ StandardRowOrder.active I := by
   simp only [blockKeys,List.mem_flatMap,List.mem_map]
@@ -168,7 +170,7 @@ theorem runCalls_bound (n : Nat) (next : Packet A → Bool) (k : Nat)
     records occurrences, but terminal iterations incur no calls. -/
 theorem solve_calls_bound (n : Nat) (next : Packet A → Bool) (J : Packet A) :
     let b := StandardRowState.count (StandardRowState.initial J)
-    runCalls n next ((occurrences J).length+1) (StandardChildController.start J)
+    runCalls n next ((StandardRowQueries.occurrences J).length+1) (StandardChildController.start J)
       ≤ (b+1) * (trialBudget b+2) :=
   runCalls_bound n next _ _ _ le_rfl
 
