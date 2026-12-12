@@ -1,0 +1,6 @@
+import NspFormalization.StandardParentBatchPrefix
+#print axioms NspFormalization.StandardParentBatchPrefix.bisect_spec
+#print axioms NspFormalization.StandardParentBatchPrefix.bisect_calls
+#print axioms NspFormalization.StandardParentBatchPrefix.first_failed_test
+#print axioms NspFormalization.StandardParentBatchPrefix.width_le_budget_power
+#print axioms NspFormalization.StandardParentBatchPrefix.budget_le
