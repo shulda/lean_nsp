@@ -108,4 +108,42 @@ theorem levelComponent_le (p : Level (A := A)) (s : S) :
   · exact (bound _).trans (component_card hom normal nonhard p)
   · exact Nat.zero_le _
 
+
+/-- The rank count is bounded in terms of just the finite table sizes. -/
+theorem rank_card : Nat.card (allHierarchy hom normal nonhard).Rank ≤
+    (1 + Nat.card (Σ s : S, A.Colour s s → Bool)) * Nat.card S := by
+  classical
+  let H := allHierarchy hom normal nonhard
+  let : Finite (CutIndex.Kind A) := CutIndex.kind_finite
+  let : Fintype (CutIndex.Kind A) := Fintype.ofFinite _
+  let : Fintype S := Fintype.ofFinite S
+  let f : H.Rank → Level (A := A) × S := fun r => match r with
+    | .inl k => (none,(componentRank hom normal nonhard (⟨()⟩ : ULift.{v} Unit) (root_trans A) k).ref)
+    | .inr ⟨p,k⟩ => (some p,(componentRank hom normal nonhard (cutBase p) (parentTrans (cutRep p) hom) k).ref)
+  have ref_inj {Y : Type v} {C : Chart A Y} (q : Y) (tr : Hom.Transitive C.action) :
+      Function.Injective (fun k : ComponentType hom normal nonhard q tr =>
+        (componentRank hom normal nonhard q tr k).ref) := by
+    intro k l he
+    apply Subtype.ext
+    rw [← component_key hom normal nonhard q tr k,← component_key hom normal nonhard q tr l]
+    exact domain_same_ref hom normal nonhard q tr _ _ he
+  have hf : Function.Injective f := by
+    intro a b hab
+    rcases a with a | ⟨p,a⟩ <;> rcases b with b | ⟨q,b⟩
+    · exact congrArg Sum.inl (ref_inj (⟨()⟩ : ULift.{v} Unit) (root_trans A) (congrArg Prod.snd hab))
+    · have h : (none : Level (A := A)) = some q := congrArg Prod.fst hab
+      cases h
+    · have h : (some p : Level (A := A)) = none := congrArg Prod.fst hab
+      cases h
+    · have hp : p = q := Option.some.inj (congrArg Prod.fst hab)
+      subst q
+      exact congrArg (fun c : H.ProperType p => (Sum.inr ⟨p,c⟩ : H.Rank))
+        (ref_inj (cutBase p) (parentTrans (cutRep p) hom) (congrArg Prod.snd hab))
+  have h := Nat.card_le_card_of_injective f hf
+  apply h.trans
+  change Nat.card (Option (CutIndex.Kind A) × S) ≤ _
+  rw [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_option,
+    ← Nat.card_eq_fintype_card (α := CutIndex.Kind A), ← Nat.card_eq_fintype_card (α := S)]
+  exact Nat.mul_le_mul_right _ (by have := cutKind_card (A := A); omega)
+
 end NspFormalization.StandardFiniteReadoutBounds
