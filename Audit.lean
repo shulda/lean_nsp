@@ -8731,3 +8731,9 @@ import NspFormalization
 #print axioms NspFormalization.FineEndpointIndexBounds.one_finite_endpoint_le_eight
 #print axioms NspFormalization.StandardNativeProductSchedule.scheduled_extra
 #print axioms NspFormalization.StandardNativeStrictRowTrial.native_trial_correct
+#print axioms NspFormalization.RankOrderFromColour.order_from_colour
+#print axioms NspFormalization.RankOrderFromColour.parent_from_colour
+#print axioms NspFormalization.RankOrderFromColour.child_from_colour
+#print axioms NspFormalization.StandardBatchCallBudget.rank_budget_bound
+#print axioms NspFormalization.StandardParentBatchController.solve_correct
+#print axioms NspFormalization.StandardParentBatchController.solve_calls
