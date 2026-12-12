@@ -8741,3 +8741,12 @@ import NspFormalization
 #print axioms NspFormalization.FineEdgeBoundedRefinement.pair_relIndex_le_eight
 #print axioms NspFormalization.ParentSearch.classCount_dedup
 #print axioms NspFormalization.ParentSearch.length_le_of_nodup_subset
+#print axioms NspFormalization.StandardGroupedSearch.solveLevels_correct
+#print axioms NspFormalization.StandardStrictChildController.solve_correct
+#print axioms NspFormalization.StandardProtectedStrictOracle.solve_agree
+#print axioms NspFormalization.StandardNativeStrictChild.solve_correct
+#print axioms NspFormalization.StandardNativeStrictBatchRank.rankRun_calls
+#print axioms NspFormalization.StandardNativeStrictBatchSearch.scheduled_rank_correct
+#print axioms NspFormalization.StandardNativeStrictBatchSearch.solve_correct
+#print axioms NspFormalization.StandardNativeStrictBatchSearch.exists_leaf_time
+#print axioms NspFormalization.StandardNativeStrictBatchSearch.exists_solver
