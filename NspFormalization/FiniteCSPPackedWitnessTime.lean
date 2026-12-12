@@ -1,5 +1,5 @@
 import NspFormalization.FiniteCSPPackedWitness
-import NspFormalization.StandardParentStateSize
+import NspFormalization.BitEncodingLength
 
 namespace NspFormalization.FiniteCSPPackedLists
 

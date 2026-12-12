@@ -1,4 +1,6 @@
-import NspFormalization.TransportReturns
+import NspFormalization.DirectedPath
+import Mathlib.Logic.Function.Iterate
+import Mathlib.Tactic.Push
 
 namespace NspFormalization.FiniteDirectedReach
 
@@ -40,7 +42,7 @@ private theorem unseen_lt {vertices D E : List A} (h : D ⊆ E) {x : A}
     by_cases hdy : y ∈ D <;> by_cases hey : y ∈ E <;> simp_all
     exact (hey (h hdy)).elim
   rw [eq]
-  apply lt_of_le_of_ne (List.length_filter_le _ _)
+  apply Nat.lt_of_le_of_ne (List.length_filter_le _ _)
   intro he
   have htrue := List.length_filter_eq_length_iff.mp he x (mem_unseen.mpr ⟨hx, hD⟩)
   simp [hE] at htrue
@@ -114,7 +116,7 @@ theorem reachable_length_le (vertices : List A) (edge : A → A → Bool) {x : A
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)
   rw [reachable, hn, Function.iterate_succ_apply']
   unfold expand
-  exact (List.length_filter_le _ _).trans_eq hn
+  exact Nat.le_trans (List.length_filter_le _ _) (Nat.le_of_eq hn)
 
 /-- The enumerated search computes the existing directed reachability predicate. -/
 theorem mem_reachable_iff (vertices : List A) (edge : A → A → Bool) (cover : ∀ x, x ∈ vertices)
@@ -125,8 +127,10 @@ theorem mem_reachable_iff (vertices : List A) (edge : A → A → Bool) (cover :
       (fun a ha => (List.mem_singleton.mp ha).symm ▸ TransportReturns.reach_refl x) y hy
   · rintro ⟨n, hn⟩
     have hlen : (unseen vertices [x]).length < vertices.length := by
-      simpa [unseen] using unseen_lt (vertices := vertices) (D := []) (E := [x])
+      have h := unseen_lt (vertices := vertices) (D := []) (E := [x])
         (by simp) (cover x) (by simp) (by simp)
+      have hnil : unseen vertices [] = vertices := by simp [unseen]
+      rwa [hnil] at h
     have hstable : Stable edge (reachable vertices edge x) := iterate_stabilizes cover _ _ hlen
     have hstart : x ∈ reachable vertices edge x := iterate_contains edge _ [x]
       (by simpa using cover x) (by simp)

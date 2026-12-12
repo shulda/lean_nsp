@@ -1,6 +1,6 @@
 import NspFormalization.DalmauDenseUpdateTime
 import NspFormalization.DalmauDenseUpdateBounds
-import NspFormalization.StandardParentStateSize
+import NspFormalization.BitEncodingLength
 
 namespace NspFormalization.DalmauDenseUpdate
 
