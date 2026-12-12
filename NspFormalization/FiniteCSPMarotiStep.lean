@@ -153,6 +153,26 @@ open StandardLeafTable (indexed WNU3)
 
 /-- Every call made by witness search on the compiled test is on a strictly
     lower level and retains the original conservative WNU. -/
+theorem pinnedSearch_inputs_of_maximal {w : A → A → A → A}
+    (hc : Term.Conservative w) (hw : WNU3 w)
+    (hop : ∀ k, IsPolymorphism (indexed w) (rows k : Set (Tuple A (scope k))))
+    (hconn : MaximalNonfreeConnected w D)
+    (hpositive : 0 < semilatticeLevel w D) (z : Expanded D)
+    (pins : FiniteCSPWitnessSearch.Pins (Expanded D) A) :
+    let E := pinDomains (expandedDomains (binary w) D) pins
+    let T := restrictValues E (pinnedTables D rows (binary w) z.1 z.2)
+    semilatticeLevel w E < semilatticeLevel w D ∧
+      ∀ k, IsPolymorphism (indexed w) (T k : Set (Tuple A (pinnedScope D rows z.1 k))) := by
+  intro E T
+  refine ⟨(semilatticeLevel_mono id (pinDomains_subset (expandedDomains (binary w) D) pins)).trans_lt
+    (semilatticeLevel_expanded_lt_of_maximal hc hw D hconn hpositive),?_⟩
+  apply restrictValues_preserves E (pinnedTables_preserve_wnu hc hw hop D z.1 z.2)
+  intro xs
+  rcases hc (xs 0) (xs 1) (xs 2) with h | h | h
+  · exact ⟨0,h⟩
+  · exact ⟨1,h⟩
+  · exact ⟨2,h⟩
+
 theorem pinnedSearch_inputs {w : A → A → A → A}
     (hc : Term.Conservative w) (hw : WNU3 w)
     (hop : ∀ k, IsPolymorphism (indexed w) (rows k : Set (Tuple A (scope k))))
@@ -163,16 +183,8 @@ theorem pinnedSearch_inputs {w : A → A → A → A}
     let E := pinDomains (expandedDomains (binary w) D) pins
     let T := restrictValues E (pinnedTables D rows (binary w) z.1 z.2)
     semilatticeLevel w E < semilatticeLevel w D ∧
-      ∀ k, IsPolymorphism (indexed w) (T k : Set (Tuple A (pinnedScope D rows z.1 k))) := by
-  intro E T
-  refine ⟨(semilatticeLevel_mono id (pinDomains_subset (expandedDomains (binary w) D) pins)).trans_lt
-    (semilatticeLevel_expanded_lt hc hw D hconn hpositive),?_⟩
-  apply restrictValues_preserves E (pinnedTables_preserve_wnu hc hw hop D z.1 z.2)
-  intro xs
-  rcases hc (xs 0) (xs 1) (xs 2) with h | h | h
-  · exact ⟨0,h⟩
-  · exact ⟨1,h⟩
-  · exact ⟨2,h⟩
+      ∀ k, IsPolymorphism (indexed w) (T k : Set (Tuple A (pinnedScope D rows z.1 k))) :=
+  pinnedSearch_inputs_of_maximal D rows hc hw hop (fun x hx _ => hconn x hx) hpositive z pins
 
 end Compiled
 
