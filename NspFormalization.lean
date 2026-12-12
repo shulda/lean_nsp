@@ -914,3 +914,4 @@ import NspFormalization.StandardBatchVariableBounds
 import NspFormalization.StandardStrictChildCallBounds
 import NspFormalization.StandardNativeStrictBatchBounds
 import NspFormalization.StandardParentBatchCompilerTime
+import NspFormalization.OwnerTupleSupports

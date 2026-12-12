@@ -8766,3 +8766,6 @@ import NspFormalization
 #print axioms NspFormalization.StandardParentBatchCompilerTime.compile_time
 #print axioms NspFormalization.StandardParentBatchCompilerTime.merge_time
 #print axioms NspFormalization.StandardParentBatchCompilerTime.merge_header
+#print axioms NspFormalization.OwnerTupleSupports.native_support
+#print axioms NspFormalization.OwnerTupleSupports.native_refinement_index_dvd
+#print axioms NspFormalization.OwnerTupleSupports.native_ordered
