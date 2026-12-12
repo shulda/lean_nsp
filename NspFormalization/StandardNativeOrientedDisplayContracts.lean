@@ -38,6 +38,7 @@ def ProductRules (J : Packet A) : Prop :=
     ∀ os : StandardRowOrder.Order, StandardRowOrder.guard I os = true →
       let o := StandardChildRound.orderAt os
       (assembly H p ls I).Valid o →
+      (∃ g, (StandardNativeRowFamily.assembly H p ls I).base g) →
         (StandardNativeRowFamily.assembly H p ls I).ProductRule (rawOrders H p I o)
 
 variable [∀ s, Nonempty (X s)] [Nonempty (Sigma X)]
