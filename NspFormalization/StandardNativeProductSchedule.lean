@@ -6,7 +6,7 @@ namespace NspFormalization.StandardNativeProductSchedule
 
 open StandardIndexEncoding StandardHierarchyPrefix
 open Cslib.Complexity BinaryExtraction HierarchicalProjectionReadout
-open StandardNativeOrientedDisplayContracts (ProductRules)
+open StandardNativeOrientedDisplayContracts (PlacementRules ProductRules)
 open StandardNativeOrientedProductEndpoint (ScheduledProductRules)
 open StandardNativeOrientedAssembly (rawOrders)
 open StandardParentQueries
@@ -32,10 +32,19 @@ local instance rootFinite : Finite (H).RootType :=
 local instance properFinite (k : ActualCutForest.CutIndex.Kind A) : Finite ((H).ProperType k) :=
   HierarchicalRankCoverage.all_proper_finite hom normal nonhard k
 
-theorem scheduled_product
-    (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ q, q ∈ L) :
-    ScheduledProductRules H L := by
-  intro done todo p hL P hP hp
+/-- The placement and product arguments allow any list of protected
+constraints on the original variables. -/
+theorem scheduled_extra
+    (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ q, q ∈ L)
+    (done todo : List (Level (A := A))) (p : Level (A := A)) (hL : L = done ++ p :: todo)
+    (P : Packet A) (hP : HardOK (ProtectedRel (done.map (config H))) P)
+    (hp : valid (done.length + 1) (flat P) = true)
+    (extra : Input A) (hc : valid done.length (relaxed (levelScope H p) P ++ extra) = true)
+    (he : ∀ a ∈ tags extra, a ∈ tags (original P))
+    (hExtra : ∀ e ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) e) :
+    let ls := processed L done.length
+    let J := StandardDisplayPacket.compile (levelScope H p) (levelComponent H p) P extra
+    PlacementRules H p ls J ∧ ProductRules H p ls J := by
   let ls := processed L done.length
   have hd : done.Nodup := (List.nodup_append.mp (hL ▸ schedule_nodup L ho)).1
   have hinj : Function.Injective ls := by
@@ -49,11 +58,11 @@ theorem scheduled_product
   have hmem (i : Fin done.length) : ls i ∈ done := (hprefix _).mp ⟨i,rfl⟩
   have hbefore (q : Level (A := A)) (hq : q ∈ done) : Before q p :=
     (List.pairwise_append.mp (hL ▸ ho)).2.2 q hq p List.mem_cons_self
-  have compiled (extra : Input A) (hc : valid done.length (relaxed (levelScope H p) P ++ extra) = true)
-      (he : ∀ a ∈ tags extra, a ∈ tags (original P))
-      (hExtra : ∀ e ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) e) :
-      ProductRules H p ls (StandardDisplayPacket.compile (levelScope H p) (levelComponent H p) P extra) := by
-    intro I hs hI os _ o hvo hbase
+  constructor
+  · intro I hI _ d c ha
+    exact StandardNativeOrientedWeakPlacement.weak_placement H p ls I P hp extra hc he hI
+      done hbefore hmem hP hExtra d c ha
+  · intro I hs hI os _ o hvo hbase
     have hraw := (StandardNativeOrientedAssembly.valid_iff H p ls I o).mp hvo
     cases p with
     | none =>
@@ -65,6 +74,17 @@ theorem scheduled_product
         (by rw [hk]; exact hL ▸ ho) (by rw [hk]; exact fun q => hL ▸ hall q) hprefix
       exact StandardNativeProperProduct.product_rule k ls I hI P hp extra hc he hs (rawOrders H (some k) I o)
         hinj ha hraw done hbefore hmem hP hExtra hbase
+
+theorem scheduled_product
+    (L : List (Level (A := A))) (ho : L.Pairwise Before) (hall : ∀ q, q ∈ L) :
+    ScheduledProductRules H L := by
+  intro done todo p hL P hP hp
+  have compiled (extra : Input A) (hc : valid done.length (relaxed (levelScope H p) P ++ extra) = true)
+      (he : ∀ a ∈ tags extra, a ∈ tags (original P))
+      (hExtra : ∀ e ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) e) :
+      ProductRules H p (processed L done.length)
+        (StandardDisplayPacket.compile (levelScope H p) (levelComponent H p) P extra) :=
+    (scheduled_extra hom normal nonhard L ho hall done todo p hL P hP hp extra hc he hExtra).2
   refine ⟨compiled [] (by simpa using relaxed_valid (levelScope H p) done.length P hp)
     (by simp [tags]) (by simp),?_⟩
   intro q hq

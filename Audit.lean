@@ -8725,3 +8725,9 @@ import NspFormalization
 #print axioms NspFormalization.RowSearch.Assembly.strictPlacement_of_rowPlacement
 #print axioms NspFormalization.RowSearch.Family.strictTrial_correct
 #print axioms NspFormalization.RowSearch.Family.strictTrial_calls
+#print axioms NspFormalization.FineCycleTriangle.triangle_iff
+#print axioms NspFormalization.StandardParentBatchDisplay.full_exact
+#print axioms NspFormalization.StandardParentBatchDisplay.geometry
+#print axioms NspFormalization.FineEndpointIndexBounds.one_finite_endpoint_le_eight
+#print axioms NspFormalization.StandardNativeProductSchedule.scheduled_extra
+#print axioms NspFormalization.StandardNativeStrictRowTrial.native_trial_correct
