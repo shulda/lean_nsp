@@ -213,6 +213,20 @@ theorem semilatticeLevel_mono {U : Type*} [Fintype V] [Fintype U]
   exact (nonfreeSize_mono (h x)).trans
     (Finset.le_sup (f := fun y => nonfreeSize w (E y)) (Finset.mem_univ (j x)))
 
+theorem semilatticeLevel_le_of_subsets_or_small {U : Type*} [Fintype V] [Fintype U]
+    {D : U → Finset A} {E : V → Finset A} (j : U → V)
+    (h : ∀ x, D x ⊆ E (j x) ∨ (D x).card ≤ 1) : semilatticeLevel w D ≤ semilatticeLevel w E := by
+  classical
+  unfold semilatticeLevel
+  apply Finset.sup_le
+  intro x _
+  rcases h x with hsub | hsmall
+  · exact (nonfreeSize_mono hsub).trans
+      (Finset.le_sup (f := fun y => nonfreeSize w (E y)) (Finset.mem_univ (j x)))
+  · have hf : DomainFree w (D x) := fun _ _ hab ⟨_,ha,hb⟩ =>
+      (hab (Finset.card_le_one.mp hsmall _ ha _ hb)).elim
+    simp [nonfreeSize,hf]
+
 theorem semilatticeLevel_permutationalValues_eq_zero [DecidableEq A] [Fintype V]
     (hc : Term.Conservative w) (hw : WNU3 w) (D : V → Finset A) :
     semilatticeLevel w (permutationalValues (binary w) D) = 0 :=
