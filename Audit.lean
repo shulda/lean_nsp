@@ -8166,9 +8166,9 @@ import NspFormalization
 #print axioms NspFormalization.AlternatingGuardCopy.copies_preserved
 #print axioms NspFormalization.AlternatingGuardCopy.chain_complete
 #print axioms NspFormalization.AlternatingGuardCopy.copies_iff
-#print axioms NspFormalization.ProjectedGuardObstruction.ParentOrder.obstruction
+#print axioms NspFormalization.ProjectedGuardObstruction.obstruction
 #print axioms NspFormalization.StandardNativeReflectedMembership.relabel_congr
-#print axioms NspFormalization.StandardNativeReflectedMembership.reflected_query_exact
+#print axioms NspFormalization.StandardNativeOrientedStarSemantics.reflected_query_exact
 #print axioms NspFormalization.StandardNativeOrientedStarSemantics.reflected_base_exact
 #print axioms NspFormalization.StandardNativeReflectedWeakStar.reflected_star_exact
 #print axioms NspFormalization.StandardNativeReflectedWeakStar.witness_test
