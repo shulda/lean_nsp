@@ -1,3 +1,4 @@
+import NspFormalization.SuccessiveHiddenAlignment
 import NspFormalization.RelativeSupportOrbits
 import NspFormalization.RelativeArityCompactness
 import NspFormalization.RelativeNativeMatch
@@ -291,9 +292,12 @@ theorem native_step
     (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh)
     E hE href o within hn hh hno hre hf hc hforest lower
 
-/-- The height induction on all original sorts is now discharged,
-    using a single actual common canonical binary operation. -/
-theorem alignment_of_common
+set_option linter.unusedVariables false in
+omit [∀ t, Countable (X t)] in
+/-- An actual common injection supplies higher-cut alignment by prescribing
+    the spokes from the real grid type. Countability, recurrence, and
+    canonicity remain in the interface for compatibility. -/
+theorem alignment_of_common [∀ t, Countable (X t)]
     (hn : ∀ I : S → Type v, TriangleNormal A I)
     (hh : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
     (hno : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A))
@@ -303,9 +307,11 @@ theorem alignment_of_common
     ∀ (s : S) (E : Setoid (X s)), ColourInvariant (A.colour s s) E →
       Refines (chooseData s hh hno).cut E → ¬ Refines E (chooseData s hh hno).cut →
       HiddenSpokeRepresentatives.Aligns A E := by
-  apply align_all_strict hh hno hn hf hc hforest
-  intro s E hE href hstrict lower
-  exact native_step hn hh hno hre hf hc hforest E hE href hstrict lower
+  intro s E hE href hstrict
+  let D := chooseData s hh hno
+  exact SuccessiveHiddenAlignment.alignment hn hh D hf
+    (D.induced_injective (full_edge_transitive hh) (StandardNonhard.obstructionFree hno hh) hf hforest)
+    E hE href hstrict
 
 /-- In the nonhard recurrent-ranks branch, every strict higher cut
     above the selected actual bottom is aligned over all finite real
@@ -318,8 +324,8 @@ theorem native_alignment
     ∀ (s : S) (E : Setoid (X s)), ColourInvariant (A.colour s s) E →
       Refines (chooseData s hh hno).cut E → ¬ Refines E (chooseData s hh hno).cut →
       HiddenSpokeRepresentatives.Aligns A E := by
-  obtain ⟨f,hf,hc,hforest,_⟩ := NativeBottomFamily.common_of_recurrentRanks hh hno hre
-  exact alignment_of_common hn hh hno hre hf hc hforest
+  intro s E hE href hstrict
+  exact SuccessiveHiddenAlignment.native_alignment hn hh hno hre E hE href hstrict
 
 end Native
 
