@@ -11,9 +11,10 @@ open StandardNativeRowSemantics (OldMask)
 open StandardNativeRowFamily (assembly)
 open StandardNativeWindowSemantics (OldAnnotated DisplayWitness headerName oldAnnotated_transfer compiled_tags all_compile_transfer)
 open StandardIndexedCertificate (problem)
-open StandardWindowAudit (Protected)
+open StandardWindowAudit (Protected ProtectedRel)
 open StandardProtectedLevelMotion (config)
 open HierarchicalProjectionReadout SafeBandCorrespondence BinaryExtraction Cslib.Complexity
+open Cslib.Logic.PL (Constraint)
 
 universe v
 variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
@@ -116,6 +117,34 @@ variable (I : Packet A) (hv : valid (n+1) (I.1 ++ I.2) = true)
 variable (done : List (Level (A := A))) (hb : ∀ q ∈ done, Before q p)
 variable (hprefix : ∀ i, ls i ∈ done) (hI : Protected (done.map (config H)) I)
 
+omit [∀ s, Nonempty (X s)] in
+/-- Appending the separation test to the relaxation preserves validity, uses
+only existing variables, and contributes a protected current-level constraint. -/
+theorem separation_extra (a b : Tag S) (ha : a ∈ occurrences I) (hab : b ∈ occurrences I)
+    (hv : valid (n+1) (I.1 ++ I.2) = true) :
+    let R := levelScope H p
+    let c := testC R false a b
+    (relaxed R I ++ [c]).Perm (separated R I a b) ∧
+      valid n (relaxed R I ++ [c]) = true ∧
+      (∀ q ∈ tags [c], q ∈ tags (original I)) ∧
+      ∀ e ∈ [c].map Constraint.rel, ProtectedRel ((p :: done).map (config H)) e := by
+  dsimp only
+  let R := levelScope H p
+  let c := testC R false a b
+  have hperm : (relaxed R I ++ [c]).Perm (separated R I a b) := by
+    simpa only [separated,List.append_nil] using
+      (List.perm_middle (a := c) (l₁ := relaxed R I) (l₂ := []))
+  refine ⟨hperm,(StandardDisplayPacket.valid_perm n _ _ hperm).mpr
+    (separated_valid R n I a b ha hab hv),?_,?_⟩
+  · intro q hq
+    apply (mem_tags_separated R I a b q ha hab).mp
+    change q ∈ tagsC c ++ tags (relaxed R I)
+    exact List.mem_append_left _ (by simpa [tags,c,R] using hq)
+  · intro e he
+    have hec : e = c.rel := by simpa using he
+    subst e
+    exact ⟨config H p,by simp,false,a.1,b.1,rfl⟩
+
 include hv done hb hprefix hI
 
 /-- Full initialization for the actual protected base query. -/
@@ -141,16 +170,8 @@ theorem separation_exact (a b : Tag S) (ha : a ∈ occurrences I) (hab : b ∈ o
     separated (levelScope H p) I a b ∈ problem (mask H ls) := by
   let R := levelScope H p
   let c := testC R false a b
-  have hperm : (relaxed R I ++ [c]).Perm (separated R I a b) := by
-    simpa only [separated,List.append_nil] using
-      (List.perm_middle (a := c) (l₁ := relaxed R I) (l₂ := []))
+  obtain ⟨hperm,hc,he,_⟩ := separation_extra H p I done a b ha hab hv
   have hvalid := separated_valid R n I a b ha hab hv
-  have hc := (StandardDisplayPacket.valid_perm n _ _ hperm).mpr hvalid
-  have he : ∀ q ∈ tags [c], q ∈ tags (original I) := by
-    intro q hq
-    apply (mem_tags_separated R I a b q ha hab).mp
-    change q ∈ tagsC c ++ tags (relaxed R I)
-    exact List.mem_append_left _ (by simpa [tags] using hq)
   constructor
   · intro hs
     obtain ⟨g,hm,hl⟩ := compiled_literal H p ls I [c] hc he hs

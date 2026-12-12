@@ -4,19 +4,17 @@ import NspFormalization.StandardNativeOrientedProductEndpoint
 
 namespace NspFormalization.StandardNativeProductSchedule
 
-open StandardIndexEncoding StandardRowQueries StandardHierarchyPrefix
+open StandardIndexEncoding StandardHierarchyPrefix
 open Cslib.Complexity BinaryExtraction HierarchicalProjectionReadout
 open StandardNativeOrientedDisplayContracts (ProductRules)
 open StandardNativeOrientedProductEndpoint (ScheduledProductRules)
 open StandardNativeOrientedAssembly (rawOrders)
-open StandardNativeRowFamily (assembly)
 open StandardParentQueries
 open StandardProtectedOracle (HardOK)
 open StandardProtectedLevelMotion (config)
-open StandardWindowAudit (Protected ProtectedRel)
+open StandardWindowAudit (ProtectedRel)
 open StandardSearchRecursion (flat)
 open StandardGroupedSearch (processed prefix_mem processed_append processed_injective processed_image)
-open StandardRowStateSize (ChildState)
 open Cslib.Logic.PL (Constraint)
 
 universe v
@@ -73,38 +71,27 @@ theorem scheduled_product
   have hpair := (StandardParentPartitionState.pairs_iff (config H p).scope P q).mp hq
   have hx := ((StandardParentPartitionState.selected_iff (config H p).scope P q.1).mp hpair.1).1
   have hy := ((StandardParentPartitionState.selected_iff (config H p).scope P q.2).mp hpair.2).1
-  let scope := levelScope H p
-  let c := testC scope false q.1 q.2
-  have hperm : (relaxed scope P ++ [c]).Perm (separated scope P q.1 q.2) := by
-    simpa only [separated,List.append_nil] using (List.perm_middle (a := c) (l₁ := relaxed scope P) (l₂ := []))
-  have hc := (StandardDisplayPacket.valid_perm done.length _ _ hperm).mpr (separated_valid scope _ P q.1 q.2 hx hy hp)
-  have he : ∀ a ∈ tags [c], a ∈ tags (original P) := by
-    intro a ha
-    apply (mem_tags_separated scope P q.1 q.2 a hx hy).mp
-    change a ∈ tagsC c ++ tags (relaxed scope P)
-    exact List.mem_append_left _ (by simpa [tags] using ha)
-  have hExtra : ∀ e ∈ [c].map Constraint.rel, ProtectedRel ((p :: done).map (config H)) e := by
-    intro e he
-    have hec : e = c.rel := by simpa using he
-    subst e
-    exact ⟨config H p,by simp,false,q.1.1,q.2.1,rfl⟩
+  let c := testC (levelScope H p) false q.1 q.2
+  obtain ⟨_,hc,he,hExtra⟩ := StandardNativeInitialAssembly.separation_extra H p P done q.1 q.2 hx hy hp
   exact compiled [c] hc he hExtra
 
 
 section Dichotomy
 
-open StandardFiniteDetachmentEndgame (Side sidePalette)
+/-- The hierarchy itself supplies one schedule and all its oriented rules. -/
+theorem schedule : StandardNativeOrientedDichotomy.Schedule hom normal nonhard := by
+  obtain ⟨L,hall,ho,_⟩ := exists_schedule (A := A)
+  exact ⟨L,ho,hall,StandardNativeOrientedProductEndpoint.scheduled_rules H L ho
+    (scheduled_product hom normal nonhard L ho hall)⟩
 
 include hom normal in
 /-- The native complexity dichotomy with the finite tractability theorem as
     its only additional input. The ordered hierarchy is discharged. -/
 theorem dichotomy_of_finite (hfinite : FineWNUCertificate.FiniteWNUTractability) :
     StandardNetwork.problem A ∈ Cslib.Complexity.P (StandardNetwork.encoding A) ∨
-      NPComplete (StandardNetwork.encoding A) (StandardNetwork.problem A) := by
-  apply StandardNativeOrientedProductEndpoint.dichotomy_of_product normal hom hfinite
-  intro hom' normal' nonhard' _
-  obtain ⟨L,hall,ho,_⟩ := StandardHierarchyPrefix.exists_schedule (A := sidePalette A false)
-  exact ⟨L,ho,hall,scheduled_product hom' normal' nonhard' L ho hall⟩
+      NPComplete (StandardNetwork.encoding A) (StandardNetwork.problem A) :=
+  StandardNativeOrientedDichotomy.dichotomy_of_rules normal hom hfinite
+    fun hom' normal' nonhard' _ => schedule hom' normal' nonhard'
 
 end Dichotomy
 

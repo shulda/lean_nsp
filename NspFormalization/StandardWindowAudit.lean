@@ -1,4 +1,4 @@
-import NspFormalization.StandardSearchRecursion
+import NspFormalization.StandardSearchCore
 import NspFormalization.StandardHierarchyPrefix
 
 namespace NspFormalization.StandardWindowAudit

@@ -1,6 +1,6 @@
 import NspFormalization.DalmauFixedTime
 import NspFormalization.FiniteGMMBaseCompletion
-import NspFormalization.StandardIndexEncoding
+import NspFormalization.FixedAlphabetEncoding
 
 namespace NspFormalization.FiniteGMMBaseTables
 
@@ -43,9 +43,9 @@ variable [Fintype A] [Inhabited A]
 /-- The receiving language only depends on the global operation and arity bound. -/
 theorem tableLanguage_mem_P (w : A → A → A → A) (bound : Nat) (hc : Term.Conservative w)
     (hw : WNU3 w) : ExactCSPSAT A (arity (w := w) (bound := bound)) sem ∈
-      Cslib.Complexity.P (encCSP (StandardIndexEncoding.encFinite (Symbol w bound)) encNat) :=
-  DalmauSolver.gmm_mem_P (StandardIndexEncoding.encFinite A)
-    (StandardIndexEncoding.encFinite (Symbol w bound)) arity sem
+      Cslib.Complexity.P (encCSP (FixedAlphabetEncoding.encFinite (Symbol w bound)) encNat) :=
+  DalmauSolver.gmm_mem_P (FixedAlphabetEncoding.encFinite A)
+    (FixedAlphabetEncoding.encFinite (Symbol w bound)) arity sem
     (baseCompletion_isGMM hc hw) (hasPolymorphism w bound)
 
 end NspFormalization.FiniteGMMBaseTables

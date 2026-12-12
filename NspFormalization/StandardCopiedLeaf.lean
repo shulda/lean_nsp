@@ -1,4 +1,4 @@
-import NspFormalization.StandardGroupedSearch
+import NspFormalization.StandardCopiedLeafInterface
 import NspFormalization.HierarchicalAgeLimit
 import NspFormalization.ProjectedVisibleSeedReduction
 import NspFormalization.ProjectedVisibleBottomActivity

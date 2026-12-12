@@ -1,4 +1,4 @@
-import NspFormalization.FineWNUCertificate
+import NspFormalization.FiniteWNUTractability
 import NspFormalization.FiniteTermTheorem
 
 namespace NspFormalization.BulatovPairTerms
@@ -177,7 +177,7 @@ def ConservativePairTractability : Prop :=
     PairCriterion arity sem → ExactCSPSAT D arity sem ∈ P (encCSP enc Cslib.Encoding.encNat)
 
 theorem finiteWNUTractability_of_pairTractability (h : ConservativePairTractability) :
-    FineWNUCertificate.FiniteWNUTractability := by
+    FiniteWNUTractability := by
   intro D R _ _ _ arity sem enc hW
   obtain ⟨w, hc, hw, hp⟩ := hW
   exact h D R arity sem enc (pairCriterion_of_wnu arity sem w hc hw hp)

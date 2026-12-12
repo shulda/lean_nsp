@@ -1,4 +1,3 @@
-import NspFormalization.FiniteGMMBaseRelabel
 import NspFormalization.FiniteCSPPackedMarotiAdvance
 import NspFormalization.FiniteCSPPackedMarotiNaturality
 

@@ -1,3 +1,4 @@
+import NspFormalization.StandardCopiedLeafInterface
 import NspFormalization.StandardProtectedLevelMotion
 import NspFormalization.StandardProtectedOracle
 import NspFormalization.StandardParentLeast
@@ -215,14 +216,6 @@ theorem step_of_display (L : List (Level (A := A)))
     exact (hd done todo p he I hI hv).1
   · intro I hI hv
     exact (hd done todo p he I hI hv).2
-
-/-- The finite copied ages carrying the conservative operation required by
-    the existing leaf compiler. -/
-def CopiesAvailable : Prop :=
-  ∀ n : (Hactual).Rank → Nat, (∀ k, 3 ≤ n k) →
-    ∃ N : Model.{0,v,0} (copyLanguage (nativeScheme Hactual n) A),
-      ExactAge Hactual (nativeScheme Hactual n) N ∧
-      ∃ f : RawCopyOp (A := A) Hactual (nativeScheme Hactual n), CopyLaws Hactual N f
 
 /-- The search needs the display correctness contracts on one complete
     ancestor-first schedule. -/

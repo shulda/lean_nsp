@@ -8705,3 +8705,5 @@ import NspFormalization
 #print axioms NspFormalization.FiniteCSPPackedSolver.finiteWNUTractability
 #print axioms NspFormalization.StandardNativeProductSchedule.dichotomy
 #print axioms NspFormalization.StandardNativeProductSchedule.dichotomy_and_nonhard_cases
+#print axioms NspFormalization.StandardNativeInitialAssembly.separation_extra
+#print axioms NspFormalization.StandardNativeProductSchedule.schedule
