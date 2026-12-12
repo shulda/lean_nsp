@@ -224,12 +224,15 @@ def CopiesAvailable : Prop :=
       ExactAge Hactual (nativeScheme Hactual n) N ∧
       ∃ f : RawCopyOp (A := A) Hactual (nativeScheme Hactual n), CopyLaws Hactual N f
 
+/-- The search needs the display correctness contracts on one complete
+    ancestor-first schedule. -/
+def DisplaySchedule : Prop :=
+  ∃ L : List (Level (A := A)), L.Pairwise Before ∧ (∀ q, q ∈ L) ∧ DisplayStep Hactual L
+
 /-- The nonzero hierarchy needs the display correctness contracts and a
     finite copied-age operation. Neither is used in the zero-rank branch. -/
 def GeometricAssumptions : Prop :=
-  Nonempty (Hactual).Rank →
-    (∃ L : List (Level (A := A)), L.Pairwise Before ∧ (∀ q, q ∈ L) ∧ DisplayStep Hactual L) ∧
-    CopiesAvailable ha hn hh
+  Nonempty (Hactual).Rank → DisplaySchedule ha hn hh ∧ CopiesAvailable ha hn hh
 
 /-- The two remaining geometric inputs give a polynomial algorithm on the
     original palette, using a complete schedule with one slot per parent. -/

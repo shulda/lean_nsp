@@ -306,14 +306,16 @@ theorem rowLists_spokes (d x : Nat) (T : List Nat) (g : Values X) :
     · exact Or.inr hholds
 
 include hv hc he hs hb hprefix hP hpE in
-/-- A tested strict row can be placed in any valid total order in which
-    its tested targets are later than its centre. -/
-theorem row_placement : (assembly H p ls I).RowPlacement := by
+/-- A tested strict row can be placed in a valid total order retaining
+    the witnessed directions on its tested spokes. -/
+theorem place_tested_row (o : Nat → List Nat) (ho : (assembly H p ls I).Valid o)
+    (d : Nat) (hd : d ∈ displays I) (x : Nat) (hx : x ∈ active I d) (T : List Nat)
+    (g : Values X) (hg : Base H p ls I g) (hsp : ∀ y ∈ T, SpokeLists I d x y g)
+    (hT : ∀ y ∈ T,
+      (RowSearch.Before (o d) x y ∧ signAt H p I g d x y = .lt) ∨
+      (RowSearch.Before (o d) y x ∧ signAt H p I g d y x = .lt)) :
+    ∃ z, Base H p ls I z ∧ (assembly H p ls I).Realizes z o ∧ ∀ y ∈ T, SpokeLists I d x y z := by
   classical
-  intro o ho d hd x hx T hT hn
-  obtain ⟨g,hg,hsp⟩ := hn
-  change Base H p ls I g at hg
-  change ∀ y ∈ T, SpokeLists I d x y g ∧ signAt H p I g d x y = .lt at hsp
   obtain ⟨hd0,a,ha,had,hax⟩ := (active_iff I d x).mp hx
   let q : Row := (d,x,true,T)
   let l := rankLabel I (orderRank o)
@@ -329,7 +331,7 @@ theorem row_placement : (assembly H p ls I).RowPlacement := by
     congrArg some ((heq i₀ i).mpr (Option.some.inj (((centre_label_iff I q i₀).mpr hci₀).symm.trans hi)))
   have htarg (i : Sigma (RowVar I)) (hi : testedLabel I q (label I q i)) : t (l i) :=
     ⟨i,rfl,(tested_label_iff I q i).mp hi⟩
-  have hl : RowLists I q g := (rowLists_spokes I d x T g).mpr ⟨hg.2.2,fun y hy => (hsp y hy).1⟩
+  have hl : RowLists I q g := (rowLists_spokes I d x T g).mpr ⟨hg.2.2,hsp⟩
   obtain ⟨R,hR⟩ := base_read H p ls I P hv extra hc he hs g hg d x hx
   obtain ⟨z,_,hz,hzlists,hw⟩ := place_with_labels H p ls I P hv done hb hprefix extra hs hP hpE
     q l c t heq hcent htarg g hg hl (by
@@ -341,22 +343,35 @@ theorem row_placement : (assembly H p ls I).RowPlacement := by
         simpa [q,centre,inDisplay,hd0] using hce
       have hj' : display (tag I j).2 = d ∧ child (tag I j).2 ∈ T := by
         simpa [q,target,inDisplay,hd0,List.any_eq_true] using htj
-      have hbefore := hT _ hj'.2
-      have hlt : l i < l j := by
-        apply rankLabel_lt I (orderRank o) i j (hi'.1.trans hj'.1.symm)
-        rw [hi'.1,hj'.1,hi'.2]
-        simpa only [orderRank,ite_eq_right hd0] using position_before (ho d hd).1 hbefore
-      have hsign : signAt H p I g d (child (tag I i).2) (child (tag I j).2) = .lt := by
-        rw [hi'.2]
-        exact (hsp _ hj'.2).2
-      have hor := (signAt_lt H p I g d R hR (tag I i) (tag I j) (tag_mem I i) (tag_mem I j) hi'.1 hj'.1).mp hsign
       obtain ⟨r,hri,_⟩ := (together_iff H p k _ _).mpr ht
       have hk := ((orderedAtlas H p).same_chart hri (R.domain (tag I i) (tag_mem I i) hi'.1)).1
       change k = R.k at hk
       subst k
-      exact ⟨fun _ => hor,fun h => (lt_asymm hlt h).elim⟩)
+      have label_lt (u v : Sigma (RowVar I)) (hu : display (tag I u).2 = d) (hv : display (tag I v).2 = d)
+          (hb : RowSearch.Before (o d) (child (tag I u).2) (child (tag I v).2)) : l u < l v := by
+        apply rankLabel_lt I (orderRank o) u v (hu.trans hv.symm)
+        rw [hu,hv]
+        simpa only [orderRank,ite_eq_right hd0] using position_before (ho d hd).1 hb
+      rcases hT _ hj'.2 with ⟨hbefore,hsign⟩ | ⟨hbefore,hsign⟩
+      · rw [← hi'.2] at hbefore hsign
+        have hlt := label_lt i j hi'.1 hj'.1 hbefore
+        have hor := (signAt_lt H p I g d R hR (tag I i) (tag I j) (tag_mem I i) (tag_mem I j) hi'.1 hj'.1).mp hsign
+        exact ⟨fun _ => hor,fun h => (lt_asymm hlt h).elim⟩
+      · rw [← hi'.2] at hbefore hsign
+        have hlt := label_lt j i hj'.1 hi'.1 hbefore
+        have hor := (signAt_lt H p I g d R hR (tag I j) (tag I i) (tag_mem I j) (tag_mem I i) hj'.1 hi'.1).mp hsign
+        exact ⟨fun h => (lt_asymm hlt h).elim,fun _ => hor⟩)
   exact ⟨z,hz,realizes_of_order H p ls I P hv extra hc he hs o ho z hz hw,
     ((rowLists_spokes I d x T z).mp hzlists).2⟩
+
+include hv hc he hs hb hprefix hP hpE in
+/-- A tested forward row can be placed in any valid order in which its
+    tested targets follow the centre. -/
+theorem row_placement : (assembly H p ls I).RowPlacement := by
+  intro o ho d hd x hx T ht hn
+  obtain ⟨g,hg,hsp⟩ := hn
+  exact place_tested_row H p ls I P hv extra hc he hs done hb hprefix hP hpE o ho d hd x hx T
+    g hg (fun y hy => (hsp y hy).1) (fun y hy => Or.inl ⟨ht y hy,(hsp y hy).2⟩)
 
 end Orders
 
