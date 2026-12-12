@@ -63,7 +63,7 @@ theorem oriented_class {E H : Setoid (X s)} {h : Adjacent (A := A) E H} {o : X s
       @NoMaxOrder _ O.toLT ∧ ∀ a b : Point h.upper o,
         @LT.lt _ O.toLT (Quotient.mk _ a) (Quotient.mk _ b) ↔ twoStep r a.val b.val := by
   obtain ⟨O,hread,_,_,hmax⟩ := common_order D hom hr
-  letI := O
+  let := O
   refine ⟨O,hmax,fun a b => ⟨fun hlt => ?_,fun hab => ?_⟩⟩
   · exact (twoStep_iff_sameSign hom a.val b.val).mpr ((hread a b).mp hlt).2
   · obtain ⟨c,hac,hcb⟩ := hab
@@ -97,8 +97,8 @@ theorem order_from_colour
   · obtain ⟨O,_,hread⟩ := localOrder o
     exact ⟨O,hread⟩
   · obtain ⟨O,hmax,hread⟩ := localOrder x
-    letI := O
-    letI := hmax
+    let := O
+    let := hmax
     let a := basePoint h.upper x
     let b := ofClass h.upper x ⟨y,hxy⟩
     let L := lowerCut h.upper x E
@@ -110,7 +110,7 @@ theorem order_from_colour
     exact H.iseqv.trans (parent hxz) (H.iseqv.symm (parent hyz))
   · have hxy' := h.refines x y hxy
     obtain ⟨O,_,hread⟩ := localOrder x
-    letI := O
+    let := O
     let a := basePoint h.upper x
     let b := ofClass h.upper x ⟨y,hxy'⟩
     have he : Quotient.mk (lowerCut h.upper x E) a = Quotient.mk _ b := Quotient.sound hxy
@@ -120,12 +120,13 @@ theorem order_from_colour
     · exact (ne_of_lt ((hread b a).mpr ht)) he.symm
   · obtain ⟨hxy,hn⟩ := hxy
     obtain ⟨O,_,hread⟩ := localOrder x
-    letI := O
+    let := O
     let a := basePoint h.upper x
     let b := ofClass h.upper x ⟨y,hxy⟩
     have he : Quotient.mk (lowerCut h.upper x E) a = Quotient.mk _ b :=
       le_antisymm (le_of_not_gt (fun h => hn (.inr ((hread b a).mp h))))
         (le_of_not_gt (fun h => hn (.inl ((hread a b).mp h))))
-    exact Quotient.exact he
+    have hab : (lowerCut h.upper x E).r a b := Quotient.exact he
+    exact hab
 
 end NspFormalization.FineTableOrderFromColour

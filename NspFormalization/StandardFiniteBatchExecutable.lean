@@ -48,7 +48,7 @@ private theorem colourTest_eq (C : Readout A) (same : Bool) (a b : Tag S) :
 /-- Compile a packet by using the supplied Boolean masks in each generated
     constraint. No decision procedure on geometric predicates is needed. -/
 def compile (C : Readout A) (I : Packet (grammar A)) (E : StandardParentBatch.Tests S) : Packet (grammar A) :=
-  let ts := occurrences I
+  let ts := occurrences (A := grammar A) I
   let eqs := ts.flatMap fun a => ts.flatMap fun b =>
     if imposed (scope C) a b then [colourTest C true a b] else []
   let hard := I.2.map stripC ++ eqs ++ E.map fun q => colourTest C false q.1 q.2
@@ -57,8 +57,9 @@ def compile (C : Readout A) (I : Packet (grammar A)) (E : StandardParentBatch.Te
 
 theorem compile_eq (C : Readout A) (I : Packet (grammar A)) (E : StandardParentBatch.Tests S) :
     compile C I E = StandardParentBatch.compile (scope C) C.component I E := by
+  have hrelax : relax C = relaxC (scope C) := funext (relax_eq C)
   simp only [compile,StandardParentBatch.compile,StandardParentBatch.extra,StandardDisplayPacket.compile,
-    StandardDisplayPacket.splitPacket,relax_eq,colourTest_eq,equalities,pairQuery]
+    StandardDisplayPacket.splitPacket,hrelax,colourTest_eq,equalities,pairQuery]
 
 variable [DecidableEq S]
 
@@ -83,7 +84,9 @@ theorem runSchedule_eq (leaf : Packet A → Bool) (n : Nat) (L : List (Readout A
   | nil => rfl
   | cons r rs ih =>
     funext I
-    rw [runSchedule,StandardFiniteBatchSchedule.solve,runRank_eq,ih]
+    change (runRank r n (runSchedule leaf (n+1) rs) I).1 =
+      (rank r n (StandardFiniteBatchSchedule.solve leaf (n+1) rs) I).1
+    rw [runRank_eq,ih]
 
 /-- The uniform candidate procedure is executable from just its readout. -/
 def runCandidate (Q : Candidate A) (query : CSP (StandardIndexedCertificate.Rel A Q.rankCount) Nat → Bool)

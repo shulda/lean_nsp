@@ -938,3 +938,4 @@ import NspFormalization.FiniteCSPWitnessSearchCounts
 import NspFormalization.FiniteCSPWitnessSearchTime
 import NspFormalization.FiniteCSPWitnessVerificationTime
 import NspFormalization.FineTableCandidateValidationTime
+import NspFormalization.StandardFiniteBatchPromiseTime

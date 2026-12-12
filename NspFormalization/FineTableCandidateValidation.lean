@@ -7,7 +7,7 @@ open Cslib.Complexity Cslib.Logic.PL
 open FiniteCSPWitnessSearch (Respects search search_complete search_sound assignment)
 open StandardNetwork (Atom atoms tags)
 open StandardCertificate (Domain RawVar Passes raw)
-open FineTableNativePins (Input Pair Pins pairs key pinInput RawPair RawPins
+open FineTableNativePins (Input Pair pairs key pinInput RawPair RawPins
   rawPair rawPairs rawKey erasePins pinInputRaw)
 
 universe v
@@ -16,10 +16,10 @@ variable {S : Type} {X : S → Type v} {A : Palette.{0, v, 0} S X}
 
 /-- Read a certificate assignment using only the already occurring ordered
     pairs of native names. All other pair variables use the dummy value. -/
-def readback {F : Input A} (pins : Pins F) : RawVar → Domain A :=
+def readback {F : Input A} (pins : FineTableNativePins.Pins F) : RawVar → Domain A :=
   assignment none (pins.map fun p => (key p.1,p.2))
 
-private theorem readback_eq {F : Input A} {pins : Pins F} {f : RawVar → Domain A}
+private theorem readback_eq {F : Input A} {pins : FineTableNativePins.Pins F} {f : RawVar → Domain A}
     (hr : ∀ p ∈ pins, f (key p.1) = p.2) (p : Pair F) (c : Domain A) (h : (p,c) ∈ pins) :
     readback pins (key p) = f (key p) := by
   let named := pins.map fun q => (key q.1,q.2)
@@ -36,7 +36,7 @@ private theorem readback_eq {F : Input A} {pins : Pins F} {f : RawVar → Domain
     rw [assignment,he]
     exact (hr r hmem).symm.trans (congrArg f hq)
 
-private theorem passes_readback {F : Input A} {pins : Pins F} {f : RawVar → Domain A}
+private theorem passes_readback {F : Input A} {pins : FineTableNativePins.Pins F} {f : RawVar → Domain A}
     (hf : Passes (atoms F) f) (hr : ∀ p ∈ pins, f (key p.1) = p.2)
     (covers : ∀ p : Pair F, ∃ c, (p,c) ∈ pins) : Passes (atoms F) (readback pins) := by
   have hagree (p : S × Nat) (hp : p ∈ tags (atoms F)) (q : S × Nat) (hq : q ∈ tags (atoms F)) :
@@ -99,7 +99,7 @@ private def Good (F : Input A) (a : Pair F → Domain A) : Prop :=
 
 private theorem ask_correct [Nonempty (Sigma X)] (F : Input A) (hv : StandardNetwork.valid F = true)
     (hn : ∀ J : S → Type v, TriangleNormal A J) (candidate : Input A → Bool)
-    (hc : ∀ F, candidate F = true ↔ F ∈ StandardNetwork.problem A) (pins : Pins F) :
+    (hc : ∀ F, candidate F = true ↔ F ∈ StandardNetwork.problem A) (pins : FineTableNativePins.Pins F) :
     candidate (pinInput F pins) = true ↔ ∃ a : Pair F → Domain A, Good F a ∧ Respects a pins := by
   rw [hc,FineTableNativePins.pin_query_iff F pins hv hn]
   constructor
@@ -155,31 +155,30 @@ theorem validateFamily_iff (hT : FineTableEffective.Exact T) (hs : ∀ s, s ∈ 
 
 section Runtime
 
-private theorem map_search {V W D : Type} (erase : V → W)
-    (ask : FiniteCSPWitnessSearch.Pins W D → Bool) (domain : W → List D)
+private theorem search_relabel {V W D : Type} (erase : V → W) (domain : W → List D)
+    (ask : FiniteCSPWitnessSearch.Pins V D → Bool) (ask' : FiniteCSPWitnessSearch.Pins W D → Bool)
+    (hask : ∀ pins, ask' (pins.map (Prod.map erase id)) = ask pins)
     (xs : List V) (pins : FiniteCSPWitnessSearch.Pins V D) :
-    let erasePins := List.map (Prod.map erase (id : D → D))
-    (search (ask ∘ erasePins) (domain ∘ erase) xs pins).map erasePins =
-      search ask domain (xs.map erase) (erasePins pins) := by
+    search ask' domain (xs.map erase) (pins.map (Prod.map erase id)) =
+      (search ask (domain ∘ erase) xs pins).map (List.map (Prod.map erase id)) := by
   induction xs generalizing pins with
   | nil =>
-    by_cases h : ask (pins.map (Prod.map erase id)) = true <;>
-      simp [search,Function.comp_def,h]
+    simp only [List.map_nil,search,hask]
+    cases ask pins <;> rfl
   | cons x xs ih =>
-    dsimp only [List.map_cons,search,Function.comp_def,Prod.map_apply,id_eq]
-    cases he : (domain (erase x)).find? (fun v =>
-        ask ((erase x,v) :: pins.map (Prod.map erase id))) with
-    | none => simp only [he,Option.map_none]
-    | some v =>
-      simp only [he]
-      simpa only [List.map_cons,Prod.map_apply,id_eq,Function.comp_def] using ih ((x,v) :: pins)
+    have he (v : D) : ask' ((erase x,v) :: pins.map (Prod.map erase id)) = ask ((x,v) :: pins) :=
+      hask ((x,v) :: pins)
+    simp only [List.map_cons,search,Function.comp_apply,he]
+    cases h : (domain (erase x)).find? (fun v => ask ((x,v) :: pins)) with
+    | none => rfl
+    | some v => exact ih ((x,v) :: pins)
 
 /-- The runtime carries plain pairs of native names, with no membership
     predicates in its input or state. -/
 def readbackRaw (pins : RawPins A) : RawVar → Domain A :=
   assignment none (pins.map fun p => (rawKey p.1,p.2))
 
-theorem readback_erase (F : Input A) (pins : Pins F) : readbackRaw (erasePins pins) = readback pins := by
+theorem readback_erase (F : Input A) (pins : FineTableNativePins.Pins F) : readbackRaw (erasePins pins) = readback pins := by
   simp [readbackRaw,readback,erasePins,key,List.map_map,Function.comp_def]
 
 def validateCandidateRaw (F : Input A) (candidate : Input A → Bool) : Bool :=
@@ -195,15 +194,13 @@ def validateCandidateRaw (F : Input A) (candidate : Input A → Bool) : Bool :=
 theorem validateCandidateRaw_eq (F : Input A) (candidate : Input A → Bool) :
     validateCandidateRaw T sorts C hasPoint F candidate = validateCandidate T sorts C hasPoint F candidate := by
   let D := FineTableEffective.fullDomain sorts C
-  have hask : (fun pins : Pins F => candidate (pinInput F pins)) =
-      (fun pins : RawPins A => candidate (pinInputRaw F pins)) ∘ erasePins := by
-    funext pins
-    exact congrArg candidate (FineTableNativePins.pinInput_erase F pins).symm
-  have he := map_search (rawPair (F := F)) (fun pins => candidate (pinInputRaw F pins)) (fun _ => D) (pairs F) []
-  simp only [FineTableNativePins.map_pairs,List.map_nil] at he
   have hs : (search (fun pins => candidate (pinInput F pins)) (fun _ => D) (pairs F) []).map erasePins =
       search (fun pins => candidate (pinInputRaw F pins)) (fun _ => D) (rawPairs F) [] := by
-    simpa only [hask,erasePins] using he
+    symm
+    simpa only [FineTableNativePins.map_pairs,List.map_nil,erasePins] using
+      search_relabel (rawPair (F := F)) (fun _ => D) (fun pins => candidate (pinInput F pins))
+        (fun pins => candidate (pinInputRaw F pins))
+        (fun p => congrArg candidate (FineTableNativePins.pinInput_erase F p)) (pairs F) []
   unfold validateCandidateRaw validateCandidate
   split
   · change (match search (fun pins => candidate (pinInputRaw F pins)) (fun _ => D) (rawPairs F) [] with

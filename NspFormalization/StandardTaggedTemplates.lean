@@ -24,7 +24,7 @@ structure Template where
 variable {n : Nat} (T : Fin n → Template.{v})
 
 /-- The extra fibre supplies one value also when the list is empty. -/
-def Fibre : Option (Fin n) → Type v
+abbrev Fibre : Option (Fin n) → Type v
   | none => ULift.{v} Unit
   | some i => (T i).Domain
 
@@ -44,8 +44,9 @@ def untag? (i : Fin n) (x : Domain T) : Option (T i).Domain :=
   if h : x.1 = some i then some (cast (congrArg (Fibre T) h) x.2) else none
 
 @[simp] theorem untag_tag (i : Fin n) (x : (T i).Domain) : untag? T i (tag T i x) = some x := by
-  unfold untag?
-  rw [dite_eq_left (rfl : (tag T i x).1 = some i)] <;> rfl
+  change (if h : (some i : Option (Fin n)) = some i then
+    some (cast (congrArg (Fibre T) h) x) else none) = some x
+  exact dite_eq_left rfl
 
 theorem untag_eq (i : Fin n) (x : Domain T) (y : (T i).Domain) :
     untag? T i x = some y ↔ tag T i y = x := by
@@ -54,13 +55,13 @@ theorem untag_eq (i : Fin n) (x : Domain T) (y : (T i).Domain) :
     by_cases h : j = some i
     · subst j
       change untag? T i (tag T i x) = some y ↔ tag T i y = tag T i x
-      rw [untag_tag]
       constructor
       · intro he
-        exact congrArg (tag T i) (Option.some.inj he).symm
+        have hxy : x = y := Option.some.inj ((untag_tag T i x).symm.trans he)
+        exact congrArg (tag T i) hxy.symm
       · intro he
         have hxy : y = x := eq_of_heq (Sigma.mk.inj_iff.mp he).2
-        rw [hxy]
+        exact (untag_tag T i x).trans (congrArg some hxy.symm)
     · rw [untag?,dite_eq_right h]
       constructor
       · intro he
