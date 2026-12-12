@@ -798,3 +798,12 @@ import NspFormalization.BulatovComponents
 import NspFormalization.BulatovLinkedComponents
 import NspFormalization.BulatovComponentProducts
 import NspFormalization.FiniteCSPVariableProjection
+import NspFormalization.FiniteCSPRelationTable
+import NspFormalization.DalmauSearchFuel
+import NspFormalization.DalmauDenseBounds
+import NspFormalization.DalmauFixedSolver
+import NspFormalization.DalmauDenseUpdateTime
+import NspFormalization.DalmauDenseUpdateBounds
+import NspFormalization.DalmauDenseFixValuesTime
+import NspFormalization.DalmauDenseNextBetaTime
+import NspFormalization.DalmauFixedTime
