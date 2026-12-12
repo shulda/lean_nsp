@@ -24,13 +24,13 @@ def merge (I : Packet A) (q : Tag S × Tag S) : Packet A :=
 
 theorem original_merge (I : Packet A) (q : Tag S × Tag S) :
     original (merge I q) = original I := by
-  simp [original,merge,relabel,stripC,Constraint.relabel,List.map_map,Function.comp_def]
+  simp [original,merge,relabel,stripC,Constraint.relabel,List.map_map,Function.comp_def]; rfl
 
 variable [DecidableEq S] {d : Nat}
 
 theorem merge_valid (I : Packet A) (q : Tag S × Tag S) (hv : valid (d+1) (I.1 ++ I.2) = true) :
     valid (d+1) ((merge I q).1 ++ (merge I q).2) = true := by
-  apply relabel_valid _ _ _ _ hv (fun _ => rfl)
+  apply relabel_valid (mergeName q.1.2 q.2.2) (d+1) (d+1) I hv (fun _ => rfl)
   intro x hx
   simp only [mergeName,List.length_cons,List.length_tail,((valid_iff _ _).mp hv).2.1 x hx]
   omega
@@ -83,7 +83,7 @@ theorem merge_forced (M : Mask A d) (I : Packet A) (q : Tag S × Tag S)
   change block (mergeName q.1.2 q.2.2 x.2) = block (mergeName q.1.2 q.2.2 y.2) at heq
   simp only [block_mergeName] at heq
   by_cases hx' : block x.2 = block q.2.2 <;> by_cases hy' : block y.2 = block q.2.2 <;>
-    simp only [hx',hy',if_true,if_false] at heq
+    simp only [hx',hy',ite_true,ite_false] at heq
   · exact hr x hx y hy sa sb (hx'.trans hy'.symm)
   · exact (hr x hx q.2 hqb sa pb hx').trans (hh.symm.trans (hr q.1 hqa y hy pa sb heq))
   · exact (hr x hx q.1 hqa sa pa heq).trans (hh.trans (hr q.2 hqb y hy pb sb hy'.symm))
@@ -94,7 +94,7 @@ variable [∀ s, Nonempty (X s)] (M : Mask A d)
 /-- Passing the full batch makes the least relaxed witness exact for the
 provisional partition, recovering the original lists. -/
 theorem full_batch_recovers (I : Packet A) {w : Values X}
-    (hw : Least R M I w) (hsep : Separates R w (tests R I))
+    (hw : Least R M I w) (hsep : StandardParentBatch.Separates R w (tests R I))
     (hv : valid (d+1) (I.1 ++ I.2) = true) (hp : Nonempty (Sigma X)) :
     original I ∈ problem M := by
   apply native_of_exact R M I hv hp w ((annotated_relaxed R M w I).mpr hw.1.1) hw.1.2
@@ -139,7 +139,8 @@ theorem run_calls (oracle : Packet A → Tests S → Bool) (probeFuel fuel : Nat
   | succ fuel ih =>
     rw [run, Nat.succ_mul]
     split
-    · split
+    · dsimp only
+      split
       · omega
       · dsimp only
         have h := bisect_calls (fun k => oracle I ((tests R I).take k)) probeFuel 0 (tests R I).length
@@ -172,7 +173,7 @@ theorem run_correct (oracle : Packet A → Tests S → Bool) (probeFuel : Nat)
         by simpa [query, extra] using (ha I hI hv [] (by simp)).mp hbase
       obtain ⟨w, hw⟩ := hLeast I hv hrel
       let E := tests R I
-      have htest (F : Tests S) (hF : F ⊆ E) : oracle I F = true ↔ Separates R w F :=
+      have htest (F : Tests S) (hF : F ⊆ E) : oracle I F = true ↔ StandardParentBatch.Separates R w F :=
         (ha I hI hv F hF).trans (query_least R M (fun q hq => tests_valid R I q (hF hq)) hv hp hw)
       by_cases hfull : oracle I E = true
       · have ho := full_batch_recovers R M I hw ((htest E (fun _ h => h)).mp hfull) hv hp
@@ -203,9 +204,9 @@ theorem run_correct (oracle : Packet A → Tests S → Bool) (probeFuel : Nat)
         have hs := ih (merge I q) (hmerge I q hI) (merge_valid I q hv) (merge_forced R M I q hq hv hf he)
           (by omega) hsize'
         have hrun : (run R oracle probeFuel (fuel+1) I).1 = (run R oracle probeFuel fuel (merge I q)).1 := by
-          simp only [run,hbase,if_true]
+          simp only [run,hbase,ite_true]
           change (if oracle I E = true then _ else _).1 = _
-          simp only [hfull,if_false]
+          simp only [hfull,ite_false]
           change (match E[b.1 - 1]? with
             | none => (false,2+b.2)
             | some z =>
@@ -248,7 +249,7 @@ theorem solve_correct (oracle : Packet A → Tests S → Bool)
     (J : Packet A) (hJ : allowed (initial J)) :
     (solve R d oracle J).1 = true ↔ J.1 ++ J.2 ∈ problem M := by
   by_cases hv : valid d (J.1 ++ J.2) = true
-  · simp only [solve,hv,if_true]
+  · simp only [solve,hv,ite_true]
     rw [run_correct R M oracle _ hp hmerge ha hLeast _ _ hJ (initial_valid d J hv)
       (initial_forced R M J hv) (Nat.lt_succ_self _) (width_le_budget_power _), original_initial]
   · have ho : ¬J.1 ++ J.2 ∈ problem M := by
