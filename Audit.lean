@@ -8707,3 +8707,16 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeProductSchedule.dichotomy_and_nonhard_cases
 #print axioms NspFormalization.StandardNativeInitialAssembly.separation_extra
 #print axioms NspFormalization.StandardNativeProductSchedule.schedule
+#print axioms NspFormalization.StandardParentBatch.bisect_spec
+#print axioms NspFormalization.StandardParentBatch.bisect_calls
+#print axioms NspFormalization.StandardParentBatch.first_failed_test
+#print axioms NspFormalization.StandardParentBatch.width_le_budget_power
+#print axioms NspFormalization.StandardParentBatch.budget_le
+#print axioms NspFormalization.RowSearch.Family.stalled_minima
+#print axioms NspFormalization.RowSearch.Family.pivot_minimum
+#print axioms NspFormalization.RowSearch.Family.failed_extension_ties
+#print axioms NspFormalization.SuccessiveHiddenSpokes.prescribe
+#print axioms NspFormalization.SuccessiveHiddenSpokes.align_of_good
+#print axioms NspFormalization.UnaryRealAlgebraicity.fixed_without_coarsest
+#print axioms NspFormalization.StandardParentBatch.query_least
+#print axioms NspFormalization.StandardParentBatch.compile_valid
