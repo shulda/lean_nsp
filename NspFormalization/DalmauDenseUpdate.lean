@@ -222,4 +222,109 @@ theorem denseNextBeta_ofFn {search : Search A n} {dense : DenseSearch A}
     exact denseFindExtension_ofFn hsearch U scope accept q.1 q.2
 
 end Executable
+
+/-- Search implementations agree up to a bound on the number of observed coordinates. -/
+def SearchAgreesUpTo (width : Nat) (left right : DenseSearch A) : Prop :=
+  ∀ U scope accept, scope.length ≤ width → left U scope accept = right U scope accept
+
+theorem SearchAgreesUpTo.mono {width bound : Nat} {left right : DenseSearch A}
+    (h : SearchAgreesUpTo bound left right) (hwidth : width ≤ bound) :
+    SearchAgreesUpTo width left right :=
+  fun U scope accept hs => h U scope accept (hs.trans hwidth)
+
+private theorem scopeQueries_length_le_two {J : Type v} (indices : List J) (alphabet : List A)
+    {q : List J × List A} (hq : q ∈ scopeQueries indices alphabet) : q.1.length ≤ 2 := by
+  rcases List.mem_cons.mp hq with he | h
+  · subst q
+    simp
+  · obtain ⟨i, _, hi⟩ := List.mem_flatMap.mp h
+    obtain ⟨a, _, ha⟩ := List.mem_flatMap.mp hi
+    rcases List.mem_cons.mp ha with he | h'
+    · subst q
+      simp
+    · obtain ⟨j, _, hj⟩ := List.mem_flatMap.mp h'
+      obtain ⟨b, _, rfl⟩ := List.mem_map.mp hj
+      simp
+
+section BoundedQueries
+variable [DecidableEq A] [Inhabited A]
+
+omit [Inhabited A] in
+private theorem denseFindExact_congr {width : Nat} {left right : DenseSearch A}
+    (h : SearchAgreesUpTo width left right) (U : List (List A)) (scope : List Nat)
+    (values : List A) (hs : scope.length ≤ width) :
+    denseFindExact left U scope values = denseFindExact right U scope values :=
+  h U scope _ hs
+
+private theorem denseFixFork_congr {left right : DenseSearch A}
+    (h : SearchAgreesUpTo 3 left right) (n : Nat) (w : A → A → A → A) (U : List (List A))
+    (k : Nat) (c : A) (key : Nat × A × A) :
+    denseFixFork n w left U k c key = denseFixFork n w right U k c key := by
+  rcases key with ⟨i, a, b⟩
+  simp only [denseFixFork, denseFindExact_congr h U [k, i] [c, a] (by simp)]
+
+theorem denseFixStep_congr {left right : DenseSearch A}
+    (h : SearchAgreesUpTo 3 left right) (n : Nat) (w : A → A → A → A) (alphabet : List A)
+    (U : List (List A)) (k : Nat) (c : A) :
+    denseFixStep n w left alphabet U k c = denseFixStep n w right alphabet U k c := by
+  unfold denseFixStep
+  apply congrArg₂ List.append
+  · apply List.flatMap_congr
+    intro key _
+    exact denseFixFork_congr h n w U k c key
+  · apply List.filterMap_congr rfl
+    intro q hq
+    apply denseFindExact_congr h
+    simpa using Nat.succ_le_succ (scopeQueries_length_le_two (List.range n) alphabet hq)
+
+/-- `Fix-values` only observes the new fixed coordinate and at most two other coordinates. -/
+theorem denseFixValues_congr {left right : DenseSearch A}
+    (h : SearchAgreesUpTo 3 left right) (n : Nat) (w : A → A → A → A) (alphabet target : List A)
+    (U : List (List A)) (m : Nat) :
+    denseFixValues n w left alphabet target U m = denseFixValues n w right alphabet target U m := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    simp only [denseFixValues, ih, denseFixStep_congr h]
+
+omit [Inhabited A] in
+private theorem denseFindExtension_congr {width : Nat} {left right : DenseSearch A}
+    (h : SearchAgreesUpTo width left right) (U : List (List A)) (scope : List Nat)
+    (accept : List A → Bool) (extra : List Nat) (values : List A) (hs : scope.length + extra.length ≤ width) :
+    denseFindExtension left U scope accept extra values = denseFindExtension right U scope accept extra values :=
+  h U (scope ++ extra) _ (by simpa using hs)
+
+private theorem denseNextFork_congr {left right : DenseSearch A} (n : Nat) (w : A → A → A → A)
+    (alphabet : List A) (U : List (List A)) (scope : List Nat) (accept : List A → Bool)
+    (h : SearchAgreesUpTo (max 3 (scope.length + 2)) left right) (key : Nat × A × A) :
+    denseNextFork n w left alphabet U scope accept key = denseNextFork n w right alphabet U scope accept key := by
+  rcases key with ⟨i, a, b⟩
+  have hb : scope.length + [i].length ≤ max 3 (scope.length + 2) :=
+    (Nat.add_le_add_left (by simp) _).trans (le_max_right _ _)
+  have hsmall := h.mono (le_max_left 3 (scope.length + 2))
+  simp only [denseNextFork, denseFindExtension_congr h U scope accept [i] [a] hb]
+  split
+  · cases denseFindExtension right U scope accept [i] [a] with
+    | none => rfl
+    | some x =>
+      simp only [denseFixValues_congr hsmall, denseFindExtension_congr h _ scope accept [i] [b] hb]
+  · rfl
+
+/-- `Next-beta` observes the original scope plus at most two coordinates, and its
+internal prefix restrictions only observe scopes of length at most three. -/
+theorem denseNextBeta_congr {left right : DenseSearch A} (n : Nat) (w : A → A → A → A)
+    (alphabet : List A) (U : List (List A)) (scope : List Nat) (accept : List A → Bool)
+    (h : SearchAgreesUpTo (max 3 (scope.length + 2)) left right) :
+    denseNextBeta n w left alphabet U scope accept = denseNextBeta n w right alphabet U scope accept := by
+  unfold denseNextBeta
+  apply congrArg₂ List.append
+  · apply List.flatMap_congr
+    intro key _
+    exact denseNextFork_congr n w alphabet U scope accept h key
+  · apply List.filterMap_congr rfl
+    intro q hq
+    exact denseFindExtension_congr h U scope accept q.1 q.2
+      ((Nat.add_le_add_left (scopeQueries_length_le_two (List.range n) alphabet hq) _).trans (le_max_right _ _))
+
+end BoundedQueries
 end NspFormalization.DalmauDenseUpdate
