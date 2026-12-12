@@ -8769,3 +8769,13 @@ import NspFormalization
 #print axioms NspFormalization.OwnerTupleSupports.native_support
 #print axioms NspFormalization.OwnerTupleSupports.native_refinement_index_dvd
 #print axioms NspFormalization.OwnerTupleSupports.native_ordered
+#print axioms NspFormalization.StandardBatchPrefixTime.bisect_prefix_time
+#print axioms NspFormalization.StandardBatchPrefixTime.budget_time
+#print axioms NspFormalization.StandardParentBatchControllerTime.solve_time
+#print axioms NspFormalization.StandardStrictTrialTime.trial_time
+#print axioms NspFormalization.StandardStrictChildTime.solve_saved_time
+#print axioms NspFormalization.StandardNativeStrictBatchSearchTime.answer_time
+#print axioms NspFormalization.StandardNativeStrictBatchSearchTime.rank_time
+#print axioms NspFormalization.StandardNativeStrictBatchSearchTime.solve_time
+#print axioms NspFormalization.StandardNativeStrictBatchDichotomy.native_mem_P
+#print axioms NspFormalization.StandardNativeStrictBatchDichotomy.dichotomy

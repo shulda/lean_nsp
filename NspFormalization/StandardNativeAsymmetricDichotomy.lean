@@ -1,5 +1,6 @@
 import NspFormalization.StandardNativeProductSchedule
 import NspFormalization.FiniteCSPPackedFinal
+import NspFormalization.StandardNativeStrictBatchDichotomy
 
 namespace NspFormalization.StandardNativeProductSchedule
 
@@ -21,7 +22,7 @@ include hom normal in
 theorem dichotomy :
     StandardNetwork.problem A ∈ Cslib.Complexity.P (StandardNetwork.encoding A) ∨
       NPComplete (StandardNetwork.encoding A) (StandardNetwork.problem A) :=
-  dichotomy_of_finite hom normal FiniteCSPPackedSolver.finiteWNUTractability
+  StandardNativeStrictBatchDichotomy.dichotomy hom normal
 
 include hom normal in
 /-- The complexity dichotomy together with the classification of the
