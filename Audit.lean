@@ -8826,3 +8826,7 @@ import NspFormalization
 #print axioms NspFormalization.StandardFiniteBatchPromise.np_complete_of_missed
 #print axioms NspFormalization.StandardFiniteBatchPromise.exists_missed_of_not_mem_P
 #print axioms NspFormalization.FineTableOrderFromColour.order_from_colour
+#print axioms NspFormalization.StandardTaggedTemplates.aggregate
+#print axioms NspFormalization.StandardTaggedTemplates.tag_list_exact
+#print axioms NspFormalization.StandardTaggedTemplates.tag_reducible
+#print axioms NspFormalization.StandardTaggedTemplates.empty_list_domain

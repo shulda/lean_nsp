@@ -26,7 +26,7 @@ noncomputable def encodeRelation (T : StandardTaggedTemplates.Template) : T.Rel 
   exact (Fintype.equivFin T.Rel).toEmbedding.trans
     ((show Fin (Fintype.card T.Rel) ↪ Nat from ⟨Fin.val,Fin.val_injective⟩).trans encNat)
 
-abbrev oracleEncoding (T : StandardTaggedTemplates.Template) := encCSP (encodeRelation T) encNat
+noncomputable abbrev oracleEncoding (T : StandardTaggedTemplates.Template) := encCSP (encodeRelation T) encNat
 
 /-- All syntactically valid candidates and the full independent validation
     have polynomial overhead for the fixed table. -/
@@ -34,16 +34,17 @@ theorem procedure_time (hasPoint : Bool) (oracle : Oracle (oracleTable sorts C h
     (ht : ComputableInPolyTime oracle (oracleEncoding (oracleTable sorts C hs triangle)) encBool) :
     ComputableInPolyTime (procedure sorts C hs triangle hasPoint oracle) (StandardNetwork.encoding A) encBool := by
   unfold procedure
-  apply FineTableCandidateValidation.validateCandidateFamily_time
+  apply FineTableCandidateValidation.validateFamilyRaw_time
   intro q hq
   obtain ⟨i,_,rfl⟩ := List.mem_map.mp hq
-  unfold candidate
-  apply ComputableInPolyTime.of_enc_eq
-    (StandardFiniteBatchCandidateTime.solve_time _ _ (ht.comp
-      (StandardTaggedTemplates.tag_time tables i (StandardIndexedCertificate.encRel A _)
-        (encodeRelation (oracleTable sorts C hs triangle)))))
-  intro F
-  exact congrArg encBool (StandardFiniteBatchExecutable.runCandidate_eq _ _ F).symm
+  let Q := ((survivors sorts C hs triangle).get i).data
+  let query (F : CSP (StandardIndexedCertificate.Rel A Q.rankCount) Nat) :=
+    oracle (StandardTaggedTemplates.tagInstance tables i F)
+  have hquery : ComputableInPolyTime query (StandardIndexedCertificate.encoding A Q.rankCount) encBool :=
+    ht.comp (StandardTaggedTemplates.tag_time tables i (StandardIndexedCertificate.encRel A Q.rankCount)
+      (encodeRelation (oracleTable sorts C hs triangle)))
+  exact (StandardFiniteBatchCandidateTime.solve_time Q query hquery).of_enc_eq
+    (fun F => congrArg encBool (StandardFiniteBatchExecutable.runCandidate_eq Q query F))
 
 /-- The tagged table has an exact polynomial solver, and substituting it
     in the validated oracle procedure gives a polynomial Boolean procedure. -/
@@ -52,9 +53,9 @@ theorem exists_polynomial_procedure (hasPoint : Bool) :
       OracleExact (oracleTable sorts C hs triangle) oracle ∧
       ComputableInPolyTime (procedure sorts C hs triangle hasPoint oracle) (StandardNetwork.encoding A) encBool := by
   let T := oracleTable sorts C hs triangle
-  letI : Fintype T.Domain := T.domainFinite
-  letI : Fintype T.Rel := T.relFinite
-  letI : Nonempty T.Domain := ⟨T.default⟩
+  let : Fintype T.Domain := T.domainFinite
+  let : Fintype T.Rel := T.relFinite
+  let : Nonempty T.Domain := ⟨T.default⟩
   obtain ⟨oracle,ht,hexact⟩ := FiniteCSPPackedSolver.finiteWNUTractability T.Domain T.Rel T.arity T.sem
     (encodeRelation T) ⟨T.op,T.conservative,T.wnu,T.polymorphism⟩
   exact ⟨oracle,fun F => (hexact F).symm,procedure_time sorts C hs triangle hasPoint oracle ht⟩
@@ -90,8 +91,8 @@ theorem effective_promise (hTable : FineTableEffective.Exact triangle)
       (∀ F, fromTable sorts C hs triangle oracle F = true → F ∈ StandardNetwork.problem A) ∧
       (¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A) →
         ∀ F, fromTable sorts C hs triangle oracle F = true ↔ F ∈ StandardNetwork.problem A) := by
-  letI : ∀ s, Countable (X s) := countable
-  letI : ∀ s, Nonempty (X s) := nonempty
+  let : ∀ s, Countable (X s) := countable
+  let : ∀ s, Nonempty (X s) := nonempty
   obtain ⟨oracle,hexact,ht⟩ := exists_polynomial_procedure sorts C hs triangle (!sorts.isEmpty)
   exact ⟨oracle,hexact,ht,
     fun _ => sound sorts C hs triangle hTable (!sorts.isEmpty) (hasPoint_iff (X := X) sorts hs) normal oracle,

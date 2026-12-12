@@ -58,7 +58,7 @@ private theorem passes_readback {F : Input A} {pins : FineTableNativePins.Pins F
     have hq : (t,m) ∈ tags (atoms F) := StandardNetwork.mem_tags ha (by simp [Atom.tags])
     simpa only [hagree (s,n) hp (t,m) hq] using hf.inputs s t L n m ha
 
-variable [Fintype S] [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
+variable [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
 variable [∀ s t, DecidableEq (A.Colour s t)]
 variable (T : FineTableEffective.Triangles A) (sorts : List S) (C : PaletteEnumeration A)
 variable (hasPoint : Bool)
@@ -97,6 +97,7 @@ private def Good (F : Input A) (a : Pair F → Domain A) : Prop :=
   ∃ f : RawVar → Domain A, (raw (atoms F)).eval (StandardCertificate.sem A) f = true ∧
     ∀ p, a p = f (key p)
 
+omit [∀ s t, Fintype (A.Colour s t)] in
 private theorem ask_correct [Nonempty (Sigma X)] (F : Input A) (hv : StandardNetwork.valid F = true)
     (hn : ∀ J : S → Type v, TriangleNormal A J) (candidate : Input A → Bool)
     (hc : ∀ F, candidate F = true ↔ F ∈ StandardNetwork.problem A) (pins : FineTableNativePins.Pins F) :
@@ -178,6 +179,8 @@ private theorem search_relabel {V W D : Type} (erase : V → W) (domain : W → 
 def readbackRaw (pins : RawPins A) : RawVar → Domain A :=
   assignment none (pins.map fun p => (rawKey p.1,p.2))
 
+omit [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
+    [∀ s t, DecidableEq (A.Colour s t)] in
 theorem readback_erase (F : Input A) (pins : FineTableNativePins.Pins F) : readbackRaw (erasePins pins) = readback pins := by
   simp [readbackRaw,readback,erasePins,key,List.map_map,Function.comp_def]
 
@@ -197,7 +200,10 @@ theorem validateCandidateRaw_eq (F : Input A) (candidate : Input A → Bool) :
   have hs : (search (fun pins => candidate (pinInput F pins)) (fun _ => D) (pairs F) []).map erasePins =
       search (fun pins => candidate (pinInputRaw F pins)) (fun _ => D) (rawPairs F) [] := by
     symm
-    simpa only [FineTableNativePins.map_pairs,List.map_nil,erasePins] using
+    change (search (fun pins => candidate (pinInputRaw F pins)) (fun _ => D) (rawPairs F) []) =
+      (search (fun pins => candidate (pinInput F pins)) (fun _ => D) (pairs F) []).map
+        (List.map (Prod.map (rawPair (F := F)) id))
+    simpa only [FineTableNativePins.map_pairs,List.map_nil,Function.comp_def] using
       search_relabel (rawPair (F := F)) (fun _ => D) (fun pins => candidate (pinInput F pins))
         (fun pins => candidate (pinInputRaw F pins))
         (fun p => congrArg candidate (FineTableNativePins.pinInput_erase F p)) (pairs F) []
@@ -212,7 +218,7 @@ theorem validateCandidateRaw_eq (F : Input A) (candidate : Input A → Bool) :
     rw [← hs]
     cases search (fun pins => candidate (pinInput F pins)) (fun _ => D) (pairs F) [] with
     | none => rfl
-    | some pins => simpa only [Option.map_some,readback_erase F pins]
+    | some pins => simp only [Option.map_some,readback_erase F pins]
   · rfl
 
 def validateFamilyRaw (F : Input A) (candidates : List (Input A → Bool)) : Bool :=
@@ -242,7 +248,7 @@ theorem validateFamilyRaw_iff (hT : FineTableEffective.Exact T) (hs : ∀ s, s �
 
 /-- Under the coverage guarantee, a missed positive input gives finite
     evidence for hardness of the native problem. -/
-theorem np_complete_of_missed (hT : FineTableEffective.Exact T) (hs : ∀ s, s ∈ sorts)
+theorem np_complete_of_missed [Fintype S] (hT : FineTableEffective.Exact T) (hs : ∀ s, s ∈ sorts)
     (hPoint : hasPoint = true ↔ Nonempty (Sigma X)) (hn : ∀ J : S → Type v, TriangleNormal A J)
     (candidates : List (Input A → Bool))
     (coverage : (¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)) →

@@ -16,6 +16,7 @@ variable {S : Type} {X : S → Type v} {A : Palette.{0, v, 0} S X}
 variable [Fintype S] [DecidableEq S] [∀ s t, Fintype (A.Colour s t)]
 variable [∀ s t, DecidableEq (A.Colour s t)]
 
+omit [Fintype S] [∀ s t, Fintype (A.Colour s t)] in
 /-- The native verification tries at most one fixed palette per ordered
     occurrence pair, followed by its final feasibility query. -/
 theorem nativePinCalls_le (sorts : List S) (C : PaletteEnumeration A)
@@ -29,8 +30,9 @@ theorem nativePinCalls_le (sorts : List S) (C : PaletteEnumeration A)
   have htags := (StandardNetwork.tags_length_le (StandardNetwork.atoms F)).trans
     (Nat.mul_le_mul_left 2 hatoms)
   have hpairs : (rawPairs F).length ≤ 4 * F.length ^ 2 := by
-    rw [rawPairs, List.length_product]
+    let ts := StandardNetwork.tags (StandardNetwork.atoms F)
     calc
+      (rawPairs F).length = ts.length * ts.length := List.length_product ts ts
       _ ≤ (2 * F.length) * (2 * F.length) := Nat.mul_le_mul htags htags
       _ = _ := by ring
   exact hcount.trans (Nat.add_le_add_right (Nat.mul_le_mul_right _ hpairs) 1)
@@ -43,8 +45,8 @@ local notation "ePin" => encProd ePair eValue
 local notation "ePins" => encList ePin
 local notation "eRawVar" => encProd encNat encNat
 local notation "eRawPins" => encList (encProd eRawVar eValue)
-local notation "eRaw" => encCSP (StandardCertificate.encRel A) eRawVar
 
+omit [DecidableEq S] [∀ s t, DecidableEq (A.Colour s t)] in
 private theorem positions_time :
     ComputableInPolyTime (fun F : Input A => (StandardCertificateTime.tags F).product
       (StandardCertificateTime.tags F)) eN (encList ePair) := by
@@ -74,11 +76,12 @@ private theorem pinConstraint_time : ComputableInPolyTime
     the singleton constraints, even for an arbitrary pin sequence. -/
 theorem pinInputRaw_time : ComputableInPolyTime
     (fun p : Input A × RawPins A => pinInputRaw p.1 p.2) (encProd eN ePins) eN :=
-  listAppend' (fst eN ePins) ((map pinConstraint_time).comp (snd eN ePins))
+  listAppend' (fst eN ePins) ((ComputableInPolyTime.map pinConstraint_time).comp (snd eN ePins))
 
+omit [DecidableEq S] [∀ s t, DecidableEq (A.Colour s t)] in
 private theorem namedPins_time : ComputableInPolyTime
     (fun pins : RawPins A => pins.map (fun p => (rawKey p.1,p.2))) ePins eRawPins := by
-  apply map
+  apply ComputableInPolyTime.map
   let p := fst ePair eValue
   exact (p.fst'.snd'.prod p.snd'.snd').prod (snd ePair eValue)
 
@@ -112,12 +115,14 @@ theorem validateCandidateRaw_time (candidate : Input A → Bool)
   change validateCandidateRaw T sorts C hasPoint F candidate =
     if hasPoint && StandardNetwork.valid F then
       certify oracle positions (FineTableEffective.fullDomain sorts C) check F else false
-  by_cases h : hasPoint && StandardNetwork.valid F = true
-  · have hv := (Bool.and_eq_true.mp h).2
+  by_cases h : (hasPoint && StandardNetwork.valid F) = true
+  · have hguards : hasPoint = true ∧ StandardNetwork.valid F = true := by
+      simpa only [Bool.and_eq_true] using h
+    have hv := hguards.2
     have hw := ((StandardNetwork.valid_iff F).mp hv).1
     have htags := StandardCertificateTime.tags_eq F hw
     have hraw := StandardCertificateTime.raw_eq F hw
-    simp only [validateCandidateRaw, h, ite_true, certify, positions, htags, rawPairs, oracle]
+    simp only [validateCandidateRaw, ite_eq_left h, certify, positions, htags, rawPairs, oracle]
     cases hs : search (fun pins => candidate (pinInputRaw F pins))
         (fun _ => FineTableEffective.fullDomain sorts C) (rawPairs F) [] with
     | none => simp [rawPairs] at hs; simp [hs]
@@ -129,7 +134,7 @@ theorem validateCandidateRaw_time (candidate : Input A → Bool)
       apply Bool.eq_iff_iff.mpr
       simp [check, hraw, FiniteCSPWitnessSearch.checkAssignment_spec, readbackRaw,
         StandardCertificate.raw_wellFormed]
-  · simp [validateCandidateRaw, h]
+  · simp only [validateCandidateRaw, ite_eq_right h]
 
 /-- The finite list of candidates is fixed with the table. The verifier's
     existential choice over this list adds only a fixed number of runs. -/

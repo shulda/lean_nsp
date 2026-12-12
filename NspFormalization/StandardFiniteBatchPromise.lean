@@ -34,7 +34,6 @@ def family (i : Fin (survivors sorts C hs triangle).length) : StandardTaggedTemp
     polymorphism := valid.2.2 }
 
 local notation "tables" => family sorts C hs triangle
-local notation "Index" => Fin (survivors sorts C hs triangle).length
 
 /-- This finite template depends only on the supplied tables. If no candidate
     survives, there is one dummy value and no relation symbol. -/
@@ -46,7 +45,7 @@ abbrev OracleExact (T : StandardTaggedTemplates.Template) (oracle : Oracle T) :=
   ∀ F, oracle F = true ↔ F ∈ ExactCSPSAT T.Domain T.arity T.sem
 
 /-- Dispatch to a survivor's leaf through the shared tagged oracle. -/
-def candidate (oracle : Oracle (oracleTable sorts C hs triangle)) (i : Index) :
+def candidate (oracle : Oracle (oracleTable sorts C hs triangle)) (i : Fin (List.length (survivors sorts C hs triangle))) :
     StandardCertificateTime.Input A → Bool :=
   StandardFiniteBatchExecutable.runCandidate ((survivors sorts C hs triangle).get i).data
     (fun F => oracle (StandardTaggedTemplates.tagInstance tables i F))
@@ -84,7 +83,7 @@ theorem complete (hTable : FineTableEffective.Exact triangle) (hasPoint : Bool)
     exact hF
   obtain ⟨q,hq,hspec⟩ := survivors_coverage hom normal nonhard hp sorts C hs triangle hTable
   obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp hq
-  let j : Index := ⟨i,hi⟩
+  let j : Fin (List.length (survivors sorts C hs triangle)) := ⟨i,hi⟩
   have he' : (survivors sorts C hs triangle).get j = q := he
   subst q
   refine (FineTableCandidateValidation.validateFamilyRaw_iff triangle sorts C hasPoint
