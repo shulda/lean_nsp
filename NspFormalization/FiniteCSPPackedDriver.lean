@@ -1,5 +1,4 @@
-import NspFormalization.FiniteCSPPackedRelabel
-import NspFormalization.FiniteCSPPackedListsRestrict
+import NspFormalization.FiniteCSPPackedOracle
 import NspFormalization.FiniteCSPConsistentDomains
 import NspFormalization.FiniteCSPMarotiLevel
 import NspFormalization.FiniteCSPSolverTime
@@ -9,8 +8,6 @@ namespace NspFormalization.FiniteCSPPackedDriver
 open Cslib.Logic FiniteCSPPackedLists FiniteCSPRetraction FiniteCSPThreeMinimal
 open FiniteCSPMarotiLevel FiniteCSPSolverTime
 open StandardLeafTable (indexed)
-
-abbrev Oracle (A : Type) := (V : Type) → [DecidableEq V] → State V A → Bool
 
 abbrev Advance (A : Type) := Oracle A → (V : Type) → [DecidableEq V] → State V A →
   Reaction (DomainList V A)

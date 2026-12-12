@@ -1,4 +1,4 @@
-import NspFormalization.FiniteCSPPackedListsDomains
+import NspFormalization.FiniteCSPPackedListsRestrict
 
 namespace NspFormalization.FiniteCSPPackedLists
 
@@ -12,6 +12,59 @@ def relabelEntry (f : V → W) (e : Entry V A) : Entry W A :=
 /-- Rename only the variable coordinates, including each graph entry of each row. -/
 def relabelState (f : V → W) (s : State V A) : State W A :=
   (s.1.map (Prod.map f id), s.2.map (relabelEntry f))
+
+section Composition
+
+variable {A U V W : Type*}
+
+@[simp] theorem relabelEntry_comp (g : V → W) (f : U → V) (e : Entry U A) :
+    relabelEntry g (relabelEntry f e) = relabelEntry (g ∘ f) e := by
+  simp [relabelEntry, List.map_map, Function.comp_def]
+
+@[simp] theorem relabelState_comp (g : V → W) (f : U → V) (s : State U A) :
+    relabelState g (relabelState f s) = relabelState (g ∘ f) s := by
+  simp [relabelState, List.map_map, Function.comp_def]
+
+theorem relabel_attachDomains (f : V → W) (domains : DomainList V A) (bank : Bank V A) :
+    (attachDomains domains bank).map (relabelEntry f) =
+      attachDomains (domains.map (Prod.map f id)) (bank.map (relabelEntry f)) := by
+  simp [attachDomains, List.map_append, List.map_map, relabelEntry, unaryEntry, Function.comp_def]
+
+end Composition
+
+section RelabelRestrictions
+
+variable [DecidableEq A] [DecidableEq V] [DecidableEq W]
+variable {f : V → W} (hf : Function.Injective f)
+
+include hf in
+theorem allows_relabel (domains : DomainList V A) (p : V × A) :
+    allows (domains.map (Prod.map f id)) (Prod.map f id p) = allows domains p := by
+  simp [allows, List.any_map, Function.comp_def, hf.eq_iff]
+
+include hf in
+theorem restrictBank_relabel (domains : DomainList V A) (bank : Bank V A) :
+    restrictBank (domains.map (Prod.map f id)) (bank.map (relabelEntry f)) =
+      (restrictBank domains bank).map (relabelEntry f) := by
+  simp [restrictBank, relabelEntry, List.map_map, List.filter_map, List.all_map, Function.comp_def,
+    allows_relabel hf]
+
+end RelabelRestrictions
+
+section RelabelEmbeddings
+
+variable {A V W : Type} [DecidableEq A] [DecidableEq V] [DecidableEq W]
+
+theorem relabel_allows (f : V ↪ W) (domains : DomainList V A) (p : V × A) :
+    allows (domains.map (Prod.map f id)) (Prod.map f id p) = allows domains p :=
+  allows_relabel f.injective domains p
+
+theorem relabel_restrictBank (f : V ↪ W) (domains : DomainList V A) (bank : Bank V A) :
+    (restrictBank domains bank).map (relabelEntry f) =
+      restrictBank (domains.map (Prod.map f id)) (bank.map (relabelEntry f)) :=
+  (restrictBank_relabel f.injective domains bank).symm
+
+end RelabelEmbeddings
 
 section Runtime
 

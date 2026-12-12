@@ -1,5 +1,5 @@
 import NspFormalization.FiniteCSPPackedStrandStep
-import NspFormalization.FiniteCSPPackedDriverRelabel
+import NspFormalization.FiniteCSPPackedDriverNaturality
 import NspFormalization.FiniteCSPPackedNaturality
 
 namespace NspFormalization.FiniteCSPPackedStrandStep

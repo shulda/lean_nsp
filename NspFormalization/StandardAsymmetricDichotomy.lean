@@ -1,4 +1,5 @@
 import NspFormalization.StandardCopiedLeaf
+import NspFormalization.StandardGroupedSearch
 import NspFormalization.StandardFiniteDetachmentEndgame
 import NspFormalization.ZeroRankSiggers
 import NspFormalization.FineTableSiggersObstruction

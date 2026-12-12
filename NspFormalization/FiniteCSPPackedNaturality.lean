@@ -103,12 +103,6 @@ private theorem augment_relabel (alphabet : List A) (vars : List V) (bank : Bank
     augment alphabet (vars.map f) (renameBank f bank) = renameBank f (augment alphabet vars bank) := by
   simp [augment,indices_relabel,List.map_map,Function.comp_def,smallEntry_relabel hf]
 
-omit [DecidableEq A] [DecidableEq V] [DecidableEq W] in
-private theorem attachDomains_relabel (domains : DomainList V A) (bank : Bank V A) :
-    attachDomains (renameDomains f domains) (renameBank f bank) =
-      renameBank f (attachDomains domains bank) := by
-  simp [attachDomains,relabelEntry,unaryEntry,List.map_map,Function.comp_def]
-
 include hf in
 /-- Unary insertion, small-scope augmentation and every propagation pass
     commute with an injective relabel of the entire packed state. -/
@@ -118,7 +112,7 @@ theorem prepareDomains_relabel (alphabet : List A) (s : State V A) :
   have hvars : (renameDomains f s.1).map Prod.fst = (s.1.map Prod.fst).map f := by
     simp [List.map_map,Function.comp_def]
   unfold prepareDomains normalizeWithSmall relabelState
-  rw [hvars,attachDomains_relabel,augment_relabel hf,normalize_relabel hf]
+  rw [hvars,← relabel_attachDomains,augment_relabel hf,normalize_relabel hf]
 
 include hf in
 private theorem readDomain_relabel (alphabet : List A) (bank : Bank V A) (x : V) :
@@ -179,17 +173,6 @@ theorem selectComponents_relabel (components : List A → List (List A)) (bank :
     | some c =>
       simp [h]
       exact ih ((x,c) :: chosen)
-
-include hf in
-theorem allows_relabel (domains : DomainList V A) (p : V × A) :
-    allows (renameDomains f domains) (Prod.map f id p) = allows domains p := by
-  simp [allows,List.any_map,Function.comp_def,hf.eq_iff]
-
-include hf in
-theorem restrictBank_relabel (domains : DomainList V A) (bank : Bank V A) :
-    restrictBank (renameDomains f domains) (renameBank f bank) =
-      renameBank f (restrictBank domains bank) := by
-  simp [restrictBank,relabelEntry,List.map_map,List.filter_map,List.all_map,Function.comp_def,allows_relabel hf]
 
 omit [DecidableEq A] in
 include hf in

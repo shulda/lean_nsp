@@ -38,15 +38,7 @@ theorem dichotomy_and_nonhard_cases :
   refine ⟨dichotomy hom normal, fun nonhard => ?_⟩
   have hSiggers := fine_siggers_iff_no_ranks hom normal nonhard
   by_cases hRank : Nonempty (allHierarchy hom normal nonhard).Rank
-  · refine Or.inr ⟨hRank, fun h => hSiggers.mp h hRank, ?_⟩
-    let : Finite (allHierarchy hom normal nonhard).RootType :=
-      HierarchicalRankCoverage.all_root_finite hom normal nonhard
-    let (k : ActualCutForest.CutIndex.Kind A) :
-        Finite ((allHierarchy hom normal nonhard).ProperType k) :=
-      HierarchicalRankCoverage.all_proper_finite hom normal nonhard k
-    obtain ⟨L, hall, ho, _⟩ := StandardHierarchyPrefix.exists_schedule (A := A)
-    exact ⟨L, ho, hall, StandardNativeOrientedProductEndpoint.scheduled_rules
-      (allHierarchy hom normal nonhard) L ho (scheduled_product hom normal nonhard L ho hall)⟩
+  · exact Or.inr ⟨hRank, fun h => hSiggers.mp h hRank, schedule hom normal nonhard⟩
   · exact Or.inl (hSiggers.mpr hRank)
 
 end NspFormalization.StandardNativeProductSchedule

@@ -1,5 +1,5 @@
 import NspFormalization.StandardNativeOrientedQueries
-import NspFormalization.StandardSearchRecursion
+import NspFormalization.StandardSearchCore
 
 namespace NspFormalization.StandardNativeOrientedSearchTime
 

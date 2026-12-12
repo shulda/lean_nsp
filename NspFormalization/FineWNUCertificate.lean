@@ -1,5 +1,6 @@
 import NspFormalization.FineCertificateRestriction
 import NspFormalization.FineTableWNUBridge
+import NspFormalization.FiniteWNUTractability
 
 namespace NspFormalization.FineWNUCertificate
 noncomputable section
@@ -244,16 +245,6 @@ theorem standard_wnu (h : ∃ f : Poly (FineTableWNUBridge.table A), WNU f.op) :
         (StandardLeafTable.indexed g) := by
   obtain ⟨f,hf⟩ := h
   exact ⟨op f.op,op_conservative f.conservative,op_wnu hf,op_preserves f⟩
-
-/-- The remaining finite algebraic tractability input, expressed using the
-    standard exact-arity CSP and native complexity classes. -/
-def FiniteWNUTractability : Prop :=
-  ∀ (D R : Type) [Finite D] [Nonempty D] [Finite R]
-    (arity : R → Nat) (sem : R → List D → Bool) (enc : R ↪ List Bool),
-    (∃ g : D → D → D → D,
-      (∀ a b c, g a b c = a ∨ g a b c = b ∨ g a b c = c) ∧
-      StandardLeafTable.WNU3 g ∧ CSP.HasPolymorphism arity sem (StandardLeafTable.indexed g)) →
-    ExactCSPSAT D arity sem ∈ P (encCSP enc Cslib.Encoding.encNat)
 
 section Native
 open NativeSiteRecurrence

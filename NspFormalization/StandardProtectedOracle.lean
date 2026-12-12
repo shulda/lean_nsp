@@ -1,4 +1,4 @@
-import NspFormalization.StandardSearchRecursion
+import NspFormalization.StandardSearchCore
 
 namespace NspFormalization.StandardProtectedOracle
 

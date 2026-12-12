@@ -105,22 +105,8 @@ theorem separation_geometry (a b : Tag S) (ha : a ∈ occurrences P) (hab : b �
     DisplayGeometry (sortDirection H p) n (mask H ls) (mask H (prepend p ls))
       (StandardDisplayPacket.separation (levelScope H p) (levelComponent H p) P a b)
       (separated (levelScope H p) P a b) := by
-  let R := levelScope H p
-  let c := testC R false a b
-  have hperm : (relaxed R P ++ [c]).Perm (separated R P a b) := by
-    simpa only [separated,List.append_nil] using
-      (List.perm_middle (a := c) (l₁ := relaxed R P) (l₂ := []))
-  have hc := (StandardDisplayPacket.valid_perm n _ _ hperm).mpr (separated_valid R n P a b ha hab hv)
-  have he : ∀ q ∈ tags [c], q ∈ tags (original P) := by
-    intro q hq
-    apply (mem_tags_separated R P a b q ha hab).mp
-    change q ∈ tagsC c ++ tags (relaxed R P)
-    exact List.mem_append_left _ (by simpa [tags] using hq)
-  have hE : ∀ l ∈ [c].map Constraint.rel, ProtectedRel ((p :: done).map (config H)) l := by
-    intro l hl
-    have hlc : l = c.rel := by simpa using hl
-    subst l
-    exact ⟨config H p, by simp, false, a.1, b.1, rfl⟩
+  let c := testC (levelScope H p) false a b
+  obtain ⟨_,hc,he,hE⟩ := StandardNativeInitialAssembly.separation_extra H p P done a b ha hab hv
   refine ⟨assembly H p ls, local_contracts H p ls P hv [c] hc he done hb hprefix hP hE hplace hproduct,
     StandardNativeInitialAssembly.separation_exact H p ls P hv done hb hprefix hP a b ha hab inferInstance⟩
 

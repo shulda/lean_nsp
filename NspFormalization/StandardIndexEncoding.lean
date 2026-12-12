@@ -1,3 +1,4 @@
+import NspFormalization.FixedAlphabetEncoding
 import NspFormalization.StandardCertificateTime
 import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Binary
 
@@ -13,10 +14,8 @@ abbrev Pattern (d : Nat) := Fin d → Ordering
 
 def encName : Name ↪ List Bool := encProd encNat (encList encNat)
 
-noncomputable def encFinite (B : Type) [Finite B] : B ↪ List Bool := by
-  classical
-  let : Fintype B := Fintype.ofFinite B
-  exact (Fintype.equivFin B).toEmbedding.trans (encFin (Fintype.card B))
+noncomputable def encFinite (B : Type) [Finite B] : B ↪ List Bool :=
+  FixedAlphabetEncoding.encFinite B
 
 noncomputable def encPattern (d : Nat) : Pattern d ↪ List Bool :=
   ⟨fun p => encList (encFinite Ordering) (List.ofFn p),

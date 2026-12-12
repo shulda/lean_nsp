@@ -1,36 +1,5 @@
 import NspFormalization.FiniteGMMBaseState
-import NspFormalization.FiniteCSPNativeEndpoint
-import NspFormalization.FiniteCSPPackedNaturality
-
-namespace NspFormalization.FiniteCSPPackedLists
-
-variable {A U V W : Type}
-
-@[simp] theorem relabelEntry_comp (g : V → W) (f : U → V) (e : Entry U A) :
-    relabelEntry g (relabelEntry f e) = relabelEntry (g ∘ f) e := by
-  simp [relabelEntry, List.map_map, Function.comp_def]
-
-@[simp] theorem relabelState_comp (g : V → W) (f : U → V) (s : State U A) :
-    relabelState g (relabelState f s) = relabelState (g ∘ f) s := by
-  simp [relabelState, List.map_map, Function.comp_def]
-
-theorem relabel_attachDomains (f : V → W) (domains : DomainList V A) (bank : Bank V A) :
-    (attachDomains domains bank).map (relabelEntry f) =
-      attachDomains (domains.map (Prod.map f id)) (bank.map (relabelEntry f)) := by
-  simp [attachDomains, List.map_append, List.map_map, relabelEntry, unaryEntry, Function.comp_def]
-
-variable [DecidableEq A] [DecidableEq V] [DecidableEq W]
-
-theorem relabel_allows (f : V ↪ W) (domains : DomainList V A) (p : V × A) :
-    allows (domains.map (Prod.map f id)) (Prod.map f id p) = allows domains p :=
-  allows_relabel f.injective domains p
-
-theorem relabel_restrictBank (f : V ↪ W) (domains : DomainList V A) (bank : Bank V A) :
-    (restrictBank domains bank).map (relabelEntry f) =
-      restrictBank (domains.map (Prod.map f id)) (bank.map (relabelEntry f)) :=
-  (restrictBank_relabel f.injective domains bank).symm
-
-end NspFormalization.FiniteCSPPackedLists
+import NspFormalization.FiniteCSPPackedOracle
 
 namespace NspFormalization.FiniteGMMBaseState
 

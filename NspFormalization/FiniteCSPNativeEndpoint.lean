@@ -1,7 +1,7 @@
 import NspFormalization.FiniteCSPNativeEntry
 import NspFormalization.FiniteCSPPackedDriver
-import NspFormalization.FineWNUCertificate
-import NspFormalization.StandardIndexEncoding
+import NspFormalization.FiniteWNUTractability
+import NspFormalization.FixedAlphabetEncoding
 
 namespace NspFormalization.FiniteCSPNativeEndpoint
 
@@ -10,11 +10,6 @@ open FiniteCSPPackedLists FiniteCSPPackedDriver FiniteCSPNativeEntry FiniteCSPTh
 open FiniteCSPMarotiLevel
 open StandardLeafTable (indexed WNU3)
 open FiniteTermTheorem (Term)
-
-/-- Changing only variable names along an embedding leaves the oracle answer unchanged. -/
-def RelabelInvariant {A : Type} (solve : Oracle A) : Prop :=
-  ∀ (V W : Type) [DecidableEq V] [DecidableEq W] (f : V ↪ W) (s : State V A),
-    solve W (relabelState f s) = solve V s
 
 variable {A R : Type} [Fintype A] [DecidableEq A]
 
@@ -77,7 +72,7 @@ theorem finiteWNUTractability_of_oracles
         ∃ solve : Oracle B,
           OracleCorrectBelow w arityBound (2 * Fintype.card B + 2) solve ∧
           OraclePolynomial eB solve ∧ RelabelInvariant solve) :
-    FineWNUCertificate.FiniteWNUTractability := by
+    FiniteWNUTractability := by
   intro B R _ hB _ arity sem enc h
   classical
   let _ : Fintype B := Fintype.ofFinite B
@@ -86,7 +81,7 @@ theorem finiteWNUTractability_of_oracles
   obtain ⟨w, hc, hw, hp⟩ := h
   let bound := max 3 ((Finset.univ : Finset R).sup arity)
   let alphabet := (Finset.univ : Finset B).toList
-  let eB := StandardIndexEncoding.encFinite B
+  let eB := FixedAlphabetEncoding.encFinite B
   obtain ⟨solve, hsolve, htime, hrename⟩ := provide B w hc hw eB bound (le_max_left _ _)
   exact native_mem_P_of_oracle eB enc alphabet (by intro a; simp [alphabet]) arity sem hp
     (fun r => (Finset.le_sup (f := arity) (Finset.mem_univ r)).trans (le_max_right _ _))
