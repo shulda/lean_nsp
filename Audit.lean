@@ -8218,3 +8218,7 @@ import NspFormalization
 #print axioms NspFormalization.StandardNativeOrientedWeakPlacement.weak_placement
 #print axioms NspFormalization.StandardNativeOrientedProductEndpoint.scheduled_rules
 #print axioms NspFormalization.StandardNativeOrientedProductEndpoint.dichotomy_of_product
+#print axioms NspFormalization.StandardNativeProductMotion.fine_of_solution
+#print axioms NspFormalization.StandardNativeProductMotion.solution_of_fine
+#print axioms NspFormalization.StandardNativeProductMotion.keep_after_copied_move
+#print axioms NspFormalization.StandardNativeProductObstruction.no_incompatible
