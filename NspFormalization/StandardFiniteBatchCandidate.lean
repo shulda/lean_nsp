@@ -40,7 +40,7 @@ noncomputable def actual (hall : ∀ p, p ∈ L) (e : Fin m ≃ (H).Rank) (D : C
   levels := L.map (StandardFiniteBatchSchedule.readout hom normal nonhard)
   nonempty := by simpa only [List.length_map] using List.length_pos_of_mem (hall none)
   rankCount := m
-  slot := fun i => (D.slot (e i)).cast List.length_map.symm
+  slot := fun i => (D.slot (e i)).cast (by simp only [List.length_map])
   leaf := B
 
 /-- Whenever the data read the actual hierarchy and leaf, this candidate's
@@ -63,7 +63,7 @@ theorem actual_correct (hp : Nonempty (Sigma X)) (ho : L.Pairwise Before) (hall 
     rfl
   unfold solve actual
   change StandardFiniteBatchSchedule.solve
-    (StandardFiniteBatchLeaf.leaf (fun i => (slot i).cast List.length_map.symm) query) 0
+    (StandardFiniteBatchLeaf.leaf (fun i => (slot i).cast (by simp only [List.length_map])) query) 0
     (L.map (StandardFiniteBatchSchedule.readout hom normal nonhard))
     (StandardSearchRecursion.inputPacket (StandardSearchRecursion.rootInput F)) = true ↔ _
   rw [hcast]
@@ -137,26 +137,86 @@ def HasLeafWNU (Q : Candidate A) : Prop :=
     StandardLeafTable.WNU3 g ∧ CSP.HasPolymorphism StandardIndexedCertificate.arity
       (sem Q.leaf) (StandardLeafTable.indexed g)
 
-/-- Search the actual decorated domain and retain an explicit operation. -/
-def certificate (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts) (Q : Candidate A) :
-    Option (Domain Q.leaf → Domain Q.leaf → Domain Q.leaf → Domain Q.leaf) := by
+private def domainDecidableEq (Q : Candidate A) : DecidableEq (Domain Q.leaf) := by
   letI : DecidableEq (StandardIndexEncoding.Pattern Q.rankCount) := fun p q =>
     decidable_of_iff (∀ k, p k = q k) ⟨funext,fun h k => congrFun h k⟩
-  letI : Fintype (Domain Q.leaf) := StandardIndexedTableReadout.domainFintype Q.leaf sorts C hs
-  letI : Fintype (StandardIndexedCertificate.Rel A Q.rankCount) :=
-    StandardIndexedTableReadout.relationFintype
-  exact FineTableEffective.wnuSearch StandardIndexedCertificate.arity (sem Q.leaf)
+  infer_instance
+
+/-- Search the actual decorated domain and retain an explicit operation. -/
+def certificate (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts) (Q : Candidate A) :
+    Option (Domain Q.leaf → Domain Q.leaf → Domain Q.leaf → Domain Q.leaf) :=
+  @FineTableEffective.wnuSearch (Domain Q.leaf) (StandardIndexedCertificate.Rel A Q.rankCount)
+    (StandardIndexedTableReadout.domainFintype Q.leaf sorts C hs) (domainDecidableEq Q)
+    StandardIndexedTableReadout.relationFintype StandardIndexedCertificate.arity (sem Q.leaf)
     (StandardIndexedTableReadout.values Q.leaf sorts C) ⟨none,rfl⟩
 
-set_option maxHeartbeats 3000000 in
-set_option backward.isDefEq.respectTransparency false in
+omit [∀ s, Countable (X s)] [∀ s, Nonempty (X s)] in
 theorem certificate_iff (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts) (Q : Candidate A) :
     (certificate sorts C hs Q).isSome ↔ HasLeafWNU Q := by
-  unfold certificate HasLeafWNU
-  refine FineTableEffective.wnuSearch_isSome (D := Domain Q.leaf)
-    (R := StandardIndexedCertificate.Rel A Q.rankCount) StandardIndexedCertificate.arity (sem Q.leaf)
+  exact @FineTableEffective.wnuSearch_isSome (Domain Q.leaf) (StandardIndexedCertificate.Rel A Q.rankCount)
+    (StandardIndexedTableReadout.domainFintype Q.leaf sorts C hs) (domainDecidableEq Q)
+    StandardIndexedTableReadout.relationFintype StandardIndexedCertificate.arity (sem Q.leaf)
     (StandardIndexedTableReadout.values Q.leaf sorts C) ⟨none,rfl⟩
     (StandardIndexedTableReadout.mem_values Q.leaf sorts C hs)
+
+omit [∀ s, Countable (X s)] [∀ s, Nonempty (X s)] in
+/-- The operation retained by the finite search preserves the candidate table. -/
+theorem certificate_some (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts)
+    (Q : Candidate A) {g : Domain Q.leaf → Domain Q.leaf → Domain Q.leaf → Domain Q.leaf}
+    (h : certificate sorts C hs Q = some g) :
+    (∀ a b c, g a b c = a ∨ g a b c = b ∨ g a b c = c) ∧
+    StandardLeafTable.WNU3 g ∧ CSP.HasPolymorphism StandardIndexedCertificate.arity
+      (sem Q.leaf) (StandardLeafTable.indexed g) :=
+  @FineTableEffective.wnuSearch_some (Domain Q.leaf) (StandardIndexedCertificate.Rel A Q.rankCount)
+    (StandardIndexedTableReadout.domainFintype Q.leaf sorts C hs) (domainDecidableEq Q)
+    StandardIndexedTableReadout.relationFintype StandardIndexedCertificate.arity (sem Q.leaf)
+    (StandardIndexedTableReadout.values Q.leaf sorts C) ⟨none,rfl⟩ g h
+
+/-- The finite data and explicit operation carried by a surviving candidate. -/
+structure Certified (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts) where
+  data : Candidate A
+  operation : Domain data.leaf → Domain data.leaf → Domain data.leaf → Domain data.leaf
+  checked : certificate sorts C hs data = some operation
+
+/-- Exhaust the bounded finite tables and discard those without a certificate. -/
+def survivors (sorts : List S) (C : PaletteEnumeration A) (hs : ∀ s, s ∈ sorts)
+    (triangle : FineTableEffective.Triangles A) : List (Certified sorts C hs) :=
+  let componentBound := Fintype.card S
+  let levelBound := 1 + Fintype.card (Σ s : S, A.Colour s s → Bool)
+  (StandardFiniteBatchEnumeration.candidates sorts C componentBound levelBound
+    (levelBound * componentBound) triangle).filterMap fun Q =>
+      match h : certificate sorts C hs Q with
+      | none => none
+      | some g => some ⟨Q,g,h⟩
+
+include hom normal nonhard in
+/-- Under nonhardness one surviving candidate decides all native inputs. -/
+theorem survivors_coverage (hp : Nonempty (Sigma X)) (sorts : List S) (C : PaletteEnumeration A)
+    (hs : ∀ s, s ∈ sorts) (triangle : FineTableEffective.Triangles A)
+    (hTriangle : ∀ s t u p q r, triangle s t u p q r = true ↔ Triangle A s t u p q r) :
+    ∃ Q ∈ survivors sorts C hs triangle,
+      ∀ query : CSP (StandardIndexedCertificate.Rel A Q.data.rankCount) Nat → Bool,
+        (∀ F, query F = true ↔ F ∈ ExactCSPSAT (Domain Q.data.leaf)
+          StandardIndexedCertificate.arity (sem Q.data.leaf)) →
+        ∀ F, solve Q.data query F = true ↔ F ∈ StandardNetwork.problem A := by
+  obtain ⟨Q,hQ,hW,hsolve⟩ := coverage hom normal nonhard hp sorts C hs triangle hTriangle
+  have hw := (certificate_iff sorts C hs Q).mpr hW
+  cases h : certificate sorts C hs Q with
+  | none => simp [h] at hw
+  | some g =>
+    refine ⟨⟨Q,g,h⟩,List.mem_filterMap.mpr ⟨Q,?_,?_⟩,hsolve⟩
+    · simpa only [Nat.card_eq_fintype_card] using hQ
+    · change (match hg : certificate sorts C hs Q with
+        | none => none
+        | some f => some (⟨Q,f,hg⟩ : Certified sorts C hs)) = some ⟨Q,g,h⟩
+      split
+      · rename_i hn
+        rw [h] at hn
+        cases hn
+      · rename_i f hf
+        have he : f = g := Option.some.inj (hf.symm.trans h)
+        subst f
+        rfl
 
 end Certificates
 
