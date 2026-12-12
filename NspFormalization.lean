@@ -889,3 +889,5 @@ import NspFormalization.StandardCopiedLeafInterface
 import NspFormalization.BitEncodingLength
 import NspFormalization.DirectedPath
 import NspFormalization.StandardParentBatchPrefix
+import NspFormalization.StandardStrictRows
+import NspFormalization.SuccessiveHiddenSpokes

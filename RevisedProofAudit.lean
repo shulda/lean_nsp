@@ -1,6 +1,13 @@
 import NspFormalization.StandardParentBatchPrefix
-#print axioms NspFormalization.StandardParentBatchPrefix.bisect_spec
-#print axioms NspFormalization.StandardParentBatchPrefix.bisect_calls
-#print axioms NspFormalization.StandardParentBatchPrefix.first_failed_test
-#print axioms NspFormalization.StandardParentBatchPrefix.width_le_budget_power
-#print axioms NspFormalization.StandardParentBatchPrefix.budget_le
+import NspFormalization.StandardStrictRows
+import NspFormalization.SuccessiveHiddenSpokes
+#print axioms NspFormalization.StandardParentBatch.bisect_spec
+#print axioms NspFormalization.StandardParentBatch.bisect_calls
+#print axioms NspFormalization.StandardParentBatch.first_failed_test
+#print axioms NspFormalization.StandardParentBatch.width_le_budget_power
+#print axioms NspFormalization.StandardParentBatch.budget_le
+#print axioms NspFormalization.RowSearch.Family.stalled_minima
+#print axioms NspFormalization.RowSearch.Family.pivot_minimum
+#print axioms NspFormalization.RowSearch.Family.failed_extension_ties
+#print axioms NspFormalization.SuccessiveHiddenSpokes.prescribe
+#print axioms NspFormalization.SuccessiveHiddenSpokes.align_of_good
