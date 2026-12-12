@@ -13,7 +13,7 @@ open StandardProtectedLevelMotion (config)
 open StandardProtectedOracle (RankGeometryOn RankGeometriesOn extendHard)
 open StandardWindowAudit (ProtectedRel)
 open StandardSearchRecursion (RankConfig RootMask DisplayGeometry flat)
-open StandardProtectedOracle (HardOK)
+open StandardProtectedOracle (DecidesOn HardOK)
 open StandardRowQueries (Packet)
 
 universe v
@@ -100,6 +100,71 @@ private theorem protected_append (done : List (RankConfig.{v,v} A)) (r : RankCon
   · rintro (⟨q,h,b,s,t,he⟩ | ⟨b,s,t,he⟩)
     · exact ⟨q,List.mem_append.mpr (Or.inl h),b,s,t,he⟩
     · exact ⟨r,List.mem_append.mpr (Or.inr (by simp)),b,s,t,he⟩
+
+/-- The correctness contract for a rank step on a fixed schedule. -/
+def ScheduledStep (L : List (Level (A := A)))
+    (step : Level (A := A) → Nat → (Packet A → Bool) → Packet A → Bool) : Prop :=
+  ∀ (done todo : List (Level (A := A))) (p : Level (A := A)), L = done ++ p :: todo →
+    ∀ next : Packet A → Bool,
+      DecidesOn (extendHard (config H p) (ProtectedRel (done.map (config H))))
+        (StandardHierarchyPrefix.mask H (prepend p (processed L done.length))) next →
+      DecidesOn (ProtectedRel (done.map (config H))) (StandardHierarchyPrefix.mask H (processed L done.length))
+        (step p done.length next)
+
+/-- Apply a rank step at each level, passing the rest of the schedule as
+    the next-level decision procedure. -/
+def solveLevels (step : Level (A := A) → Nat → (Packet A → Bool) → Packet A → Bool)
+    (leaf : Packet A → Bool) : Nat → List (Level (A := A)) → Packet A → Bool
+  | _, [] => leaf
+  | n, p :: rest => step p n (solveLevels step leaf (n+1) rest)
+
+private theorem solveSuffix_correct
+    (L : List (Level (A := A)))
+    (step : Level (A := A) → Nat → (Packet A → Bool) → Packet A → Bool)
+    (hstep : ScheduledStep H L step)
+    (leaf : Packet A → Bool)
+    (hl : StandardSearchRecursion.Decides (StandardHierarchyPrefix.mask H (processed L L.length)) leaf)
+    (done todo : List (Level (A := A))) (hL : L = done ++ todo) :
+    DecidesOn (ProtectedRel (done.map (config H))) (StandardHierarchyPrefix.mask H (processed L done.length))
+      (solveLevels step leaf done.length todo) := by
+  induction todo generalizing done with
+  | nil =>
+    intro I _
+    simp only [List.append_nil] at hL
+    subst L
+    exact hl I
+  | cons p todo ih =>
+    have hp' : L[done.length]?.getD none = p := by simp [hL]
+    have hn := ih (done ++ [p]) (by simpa [List.append_assoc] using hL)
+    have hlen : (done ++ [p]).length = done.length + 1 := by simp
+    rw [hlen, prefix_succ, hp'] at hn
+    have hnext : DecidesOn (extendHard (config H p) (ProtectedRel (done.map (config H))))
+        (StandardHierarchyPrefix.mask H (prepend p (processed L done.length)))
+        (solveLevels step leaf (done.length + 1) todo) := by
+      simpa only [List.map_append, List.map_singleton, protected_append] using hn
+    exact hstep done todo p hL _ hnext
+
+variable [∀ s, Nonempty (X s)] in
+/-- An exact leaf and correct scheduled rank steps decide the original
+    network problem, including the native input validation convention. -/
+theorem solveLevels_correct
+    (L : List (Level (A := A)))
+    (step : Level (A := A) → Nat → (Packet A → Bool) → Packet A → Bool)
+    (hstep : ScheduledStep H L step)
+    (leaf : Packet A → Bool)
+    (hl : StandardSearchRecursion.Decides (StandardHierarchyPrefix.mask H (processed L L.length)) leaf)
+    (F : StandardCertificateTime.Input A) :
+    solveLevels step leaf 0 L (StandardSearchRecursion.inputPacket
+      (StandardSearchRecursion.rootInput F)) = true ↔ F ∈ StandardNetwork.problem A := by
+  have h := solveSuffix_correct H L step hstep leaf hl [] L rfl
+  have hr : StandardSearchRecursion.RootMask (StandardHierarchyPrefix.mask H (processed L 0)) :=
+    fun s t rel x y => (StandardHierarchyPrefix.empty_mask H (processed L 0) s t rel _).mpr ⟨x,y,rfl⟩
+  have hc : HardOK (ProtectedRel ([] : List (StandardSearchRecursion.RankConfig.{v,v} A)))
+      (StandardSearchRecursion.inputPacket (StandardSearchRecursion.rootInput F)) := by
+    simp [HardOK, StandardSearchRecursion.inputPacket]
+  refine (h _ hc).trans ?_
+  simpa only [flat, StandardSearchRecursion.inputPacket, List.append_nil] using
+    StandardSearchRecursion.rootInput_correct (StandardHierarchyPrefix.mask H (processed L 0)) hr F
 
 /-- Only the parent levels already traversed contribute any protected
     relations. The next mask adds one parent level. -/

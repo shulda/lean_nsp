@@ -142,8 +142,7 @@ theorem run_calls (oracle : Packet A → Tests S → Bool) (probeFuel fuel : Nat
     · dsimp only
       split
       · omega
-      · dsimp only
-        have h := bisect_calls (fun k => oracle I ((tests R I).take k)) probeFuel 0 (tests R I).length
+      · have h := bisect_calls (fun k => oracle I ((tests R I).take k)) probeFuel 0 (tests R I).length
         split
         · omega
         · rename_i q _
@@ -189,7 +188,7 @@ theorem run_correct (oracle : Packet A → Tests S → Bool) (probeFuel : Nat)
           ((tests_length R I).trans hsize) (Bool.eq_false_of_not_eq_true hfull)
         let q : Tag S × Tag S := E[b.1-1]
         have hq : q ∈ E := List.getElem_mem hk
-        have hopt : E[b.1-1]? = some q := by simp [q,hk]
+        have hopt : E[b.1-1]? = some q := by simp [q]
         have he (g : Values X) (hg : Witness R M I g)
             (sa : R.active q.1.1 = true) (sb : R.active q.2.1 = true) :
             parent R g q.1 sa = parent R g q.2 sb := by
@@ -204,9 +203,9 @@ theorem run_correct (oracle : Packet A → Tests S → Bool) (probeFuel : Nat)
         have hs := ih (merge I q) (hmerge I q hI) (merge_valid I q hv) (merge_forced R M I q hq hv hf he)
           (by omega) hsize'
         have hrun : (run R oracle probeFuel (fuel+1) I).1 = (run R oracle probeFuel fuel (merge I q)).1 := by
+          have hfull' : ¬ oracle I (tests R I) = true := hfull
           simp only [run,hbase,ite_true]
-          change (if oracle I E = true then _ else _).1 = _
-          simp only [hfull,ite_false]
+          simp only [hfull']
           change (match E[b.1 - 1]? with
             | none => (false,2+b.2)
             | some z =>

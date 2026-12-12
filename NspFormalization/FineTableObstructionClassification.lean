@@ -27,6 +27,15 @@ theorem no_siggers (ht : HasObstruction A) :
   obtain ⟨_,_,hmono,hcycle⟩ := ht
   exact no_siggers_of_no_directed_triangle hmono hcycle
 
+/-- The conservative ternary WNU certificate on the realized finite table. -/
+def HasWNU (A : Palette.{0, v, 0} S X) : Prop :=
+  ∃ g : FineCertificateRestriction.Domain A → FineCertificateRestriction.Domain A →
+        FineCertificateRestriction.Domain A → FineCertificateRestriction.Domain A,
+      (∀ a b c, g a b c = a ∨ g a b c = b ∨ g a b c = c) ∧
+      StandardLeafTable.WNU3 g ∧
+      CSP.HasPolymorphism (StandardCertificate.arity A) (FineCertificateRestriction.sem A)
+        (StandardLeafTable.indexed g)
+
 section Native
 
 variable [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)] [∀ s, Countable (X s)]
@@ -50,16 +59,16 @@ theorem obstruction_iff_has_rank :
     · obtain ⟨r,ht,ha⟩ := selected_rank_triangle hom normal nonhard (H.properRanks p k)
       exact ⟨_,r,ht,noDirectedTriangle_of_no_returns ha⟩
 
+/-- A positive certificate gives the fixed-template polynomial algorithm. -/
+theorem mem_P_of_wnu (hfinite : FineWNUCertificate.FiniteWNUTractability) (hw : HasWNU A) :
+    StandardNetwork.problem A ∈ P (StandardNetwork.encoding A) :=
+  (FineCertificateRestriction.polyTimeReducible normal).mem_P
+    (hfinite (FineCertificateRestriction.Domain A) (StandardCertificate.Rel A)
+      (StandardCertificate.arity A) (FineCertificateRestriction.sem A) (StandardCertificate.encRel A) hw)
+
 /-- If the finite triangle test is negative, failure of the finite WNU
     certificate is already sufficient for NP-completeness. -/
-theorem np_complete_of_no_obstruction_no_wnu
-    (hn : ¬ HasObstruction A)
-    (hw : ¬ ∃ g : FineCertificateRestriction.Domain A → FineCertificateRestriction.Domain A →
-        FineCertificateRestriction.Domain A → FineCertificateRestriction.Domain A,
-      (∀ a b c, g a b c = a ∨ g a b c = b ∨ g a b c = c) ∧
-      StandardLeafTable.WNU3 g ∧
-      CSP.HasPolymorphism (StandardCertificate.arity A) (FineCertificateRestriction.sem A)
-        (StandardLeafTable.indexed g)) :
+theorem np_complete_of_no_obstruction_no_wnu (hn : ¬ HasObstruction A) (hw : ¬ HasWNU A) :
     NPComplete (StandardNetwork.encoding A) (StandardNetwork.problem A) := by
   refine ⟨StandardCertificateTime.mem_NP A normal,?_⟩
   by_contra hno

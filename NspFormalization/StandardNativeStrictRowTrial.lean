@@ -103,6 +103,8 @@ theorem native_trial_correct (hbase : ∃ g, (assembly H p ls I).base g)
   · exact StandardNativeOrientedRows.combination H p ls I P hv extra hc he hs done hb hprefix hP hE d
   · intro x hx
     obtain ⟨g,hg⟩ := hbase
-    exact ⟨g,by rwa [(assembly H p ls I).base_eq d hd x hx]⟩
+    refine ⟨g,?_⟩
+    change (((assembly H p ls I).family d).row x).base g
+    rwa [(assembly H p ls I).base_eq d hd x hx]
 
 end NspFormalization.StandardNativeStrictRowTrial

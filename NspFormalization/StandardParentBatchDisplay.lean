@@ -48,6 +48,7 @@ private theorem parent_tests_protected :
   obtain ⟨q,_,rfl⟩ := List.mem_map.mp ht
   exact ⟨config H p,by simp,false,q.1.1,q.2.1,rfl⟩
 
+include hv hE hb hprefix hI in
 /-- All additional parent tests survive one window placement. -/
 theorem full_exact :
     (∃ h, (StandardNativeRowFamily.assembly H p ls (initial (compiled H p I E))).Full h) ↔
@@ -86,6 +87,7 @@ theorem full_exact :
     obtain ⟨f,hf⟩ := (compiled_witness_iff H p I ls extra hv hc he).mpr ⟨h,ha.mp hg,hb'.mp hl,hw⟩
     exact ⟨_,of_display_witness H p ls J hj hf⟩
 
+include hv hE hb hprefix hI in
 /-- The display solver contract for a literal batch. Window completeness
 handles all protected tests together. Placement and product remain the
 same geometric premises as for the original display solver. -/

@@ -63,7 +63,7 @@ theorem fixed_owner_le_four (K H : Subgroup (Relabelling A)) (hK : mixedFix E hE
   have href' : Refines B.cut D := (StandardNonhard.comparable hno hh B.cut D B.invariant hD).resolve_right hnref
   by_cases hp : Proper D
   · have floor : AboveFloor A t D := fun F hF ht a b he => href' a b (B.floor F hF ht a b he)
-    let d : CutIndex A := ⟨⟨t,⟨D,hD⟩⟩,floor,hp⟩
+    let d : ActualCutForest.CutIndex A := ⟨⟨t,⟨D,hD⟩⟩,floor,hp⟩
     have hd : Infinite d.Point := proper_quotient_infinite (StandardNonhard.obstructionFree hno hh)
       (BinarySections.pointAlign_of_homogeneous hh t) D hD hp
     let Q := pointSubgroup d.action (Quotient.mk D y)
@@ -95,7 +95,7 @@ theorem algebraic_owner_le_eight (hp : Proper E) (K H : Subgroup (Relabelling A)
     K.relIndex H ≤ 8 := by
   let B := chooseData s hh hno
   have floor : AboveFloor A s E := fun F hF ht a b he => href a b (B.floor F hF ht a b he)
-  let d : CutIndex A := ⟨⟨s,⟨E,hE⟩⟩,floor,hp⟩
+  let d : ActualCutForest.CutIndex A := ⟨⟨s,⟨E,hE⟩⟩,floor,hp⟩
   have hd : Infinite d.Point := proper_quotient_infinite (StandardNonhard.obstructionFree hno hh)
     (BinarySections.pointAlign_of_homogeneous hh s) E hE hp
   let q : d.Point := Quotient.mk E x
@@ -188,8 +188,8 @@ theorem pair_relIndex_le_eight {s t : S} (x : X s) (y : X t) (K H : Subgroup (Re
 include hn hh hno hre in
 /-- There are at most eight finer classes in a coarse class of actual fine edges. -/
 theorem finite_edge_refinement_le_eight (W : FineWord A 3) (i : Fin 3) (e : EdgeTest W i)
-    (E D : Setoid (EdgeTest W i)) (hE : Invariant (edgeAction W i).act E)
-    (hD : Invariant (edgeAction W i).act D) (href : ∀ a b, D.r a b → E.r a b)
+    (E D : Setoid (EdgeTest W i)) (hE : FineTableAffineFibres.Invariant (edgeAction W i).act E)
+    (hD : FineTableAffineFibres.Invariant (edgeAction W i).act D) (href : ∀ a b, D.r a b → E.r a b)
     (hf : Finite (Quotient (refinement D E e))) :
     Nat.card (Quotient (refinement D E e)) ≤ 8 := by
   let T := edgeAction W i

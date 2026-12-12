@@ -103,12 +103,18 @@ theorem child_from_colour (make : ∀ o : X s, Nonempty (Data h o))
     constructor
     · intro he
       have hq : read a = read b := Quotient.sound he
-      exact ⟨fun ha => (lt_irrefl (read b)) (hq ▸ (hread a b).mpr ha),
-        fun hb => (lt_irrefl (read b)) (hq ▸ (hread b a).mpr hb)⟩
+      refine ⟨fun ha => ?_, fun hb => ?_⟩
+      · have ht : read a < read b := (hread a b).mpr ha
+        rw [← hq] at ht
+        exact lt_irrefl _ ht
+      · have ht : read b < read a := (hread b a).mpr hb
+        rw [hq] at ht
+        exact lt_irrefl _ ht
     · rintro ⟨hf,hb⟩
       rcases lt_trichotomy (read a) (read b) with hlt | he | hgt
       · exact (hf ((hread a b).mp hlt)).elim
-      · exact Quotient.exact he
+      · change (lowerCut h.upper x E).r a b
+        exact Quotient.exact he
       · exact (hb ((hread b a).mp hgt)).elim
   exact ⟨fun he => ⟨h.refines _ _ he,(in_parent (h.refines _ _ he)).mp he⟩,
     fun ⟨hh',hs⟩ => (in_parent hh').mpr hs⟩

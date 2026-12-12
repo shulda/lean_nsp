@@ -5,7 +5,7 @@ noncomputable section
 open BinaryExtraction CutGeometry OrbitAvoidance CoordinateForest RootedMaps TopCuts
 open FineOrbitIndex FineEdgeFiniteEndpoint FineRootedRefinementIndex RootedSquares OrderPlacement RootedCuts
 open NativeBottomFamily NativeSiteRecurrence FineTableRowAggregation FineTableMinorityGlobal
-open OwnerFrameAlgebraicity HierarchicalBottomAlgebraicity HierarchicalBracketAvoidance
+open HierarchicalBottomAlgebraicity HierarchicalBracketAvoidance
 open Cslib.Complexity
 universe v
 
@@ -28,7 +28,6 @@ theorem finite_real_orbit_le_four (a : X r)
     (pointSubgroup (sortAction A r) a).relIndex H ≤ 4 := by
   classical
   let R := sortAction A r
-  let _ := hf
   by_cases hsmall : Finite (X r)
   · let _ := hsmall
     rw [orbit_index]
@@ -48,13 +47,10 @@ theorem finite_real_orbit_le_four (a : X r)
       exact congrArg (Quotient.mk B.cut) he
     let Hq := Q ⊓ H
     have hfinq := (bottom_orbit_iff B hi (asData H) a).mp hf
-    let _ := hfinq
     have hq : Q.relIndex H ≤ 2 := by
       change (pointSubgroup T b).relIndex H ≤ 2
       rw [orbit_index]
       exact bottom_orbit_le_two hn hh hno x y H hH B hi b hfinq
-    have hfinp : Finite (R.Orbit (asData Hq) a) := orbit_finite_mono R (H := asData Hq) (K := asData H) (fun _ hg => hg.2) a hf
-    let _ := hfinp
     have same (z : R.Orbit (asData Hq) a) : B.cut.r a z.val := by
       obtain ⟨g,hg,hz⟩ := z.property
       have he := (pointSubgroup_mem T b g).mp hg.1
