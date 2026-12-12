@@ -844,3 +844,6 @@ import NspFormalization.FiniteCSPPackedListsDomains
 import NspFormalization.FiniteDirectedReach
 import NspFormalization.FiniteCSPStrandStep
 import NspFormalization.FiniteCSPComponentCompletion
+import NspFormalization.FiniteCSPPackedListsRestrict
+import NspFormalization.FiniteDirectedReachTime
+import NspFormalization.FiniteCSPPackedStrands

@@ -218,12 +218,34 @@ theorem semilatticeLevel_permutationalValues_eq_zero [DecidableEq A] [Fintype V]
     semilatticeLevel w (permutationalValues (binary w) D) = 0 :=
   (semilatticeLevel_eq_zero_iff _).mpr (permutationalValues_semilatticeFree hc hw D)
 
-/-- Only nonfree domains can contribute to the level of the expanded CSP.
-    In those domains every left translation strictly reduces size. -/
-theorem semilatticeLevel_expanded_lt [DecidableEq A] [Fintype V]
+/-- Connectivity is needed only for a domain of maximal nonfree size. -/
+def MaximalNonfreeConnected [Fintype V] (w : A → A → A → A) (D : V → Finset A) : Prop :=
+  ∀ x, ¬ DomainFree w (D x) → (D x).card = semilatticeLevel w D →
+    StronglyConnected (fun a b : D x => Step w a.val b.val)
+
+/-- Shrinking domains at the same level leaves each maximal nonfree domain
+    equal to its original domain. A local shrink cannot spoil connectivity
+    at that level. -/
+theorem maximalNonfreeConnected_of_restriction [Fintype V] {D E : V → Finset A}
+    (h : MaximalNonfreeConnected w D) (hsub : ∀ x, E x ⊆ D x)
+    (hlevel : semilatticeLevel w E = semilatticeLevel w D) : MaximalNonfreeConnected w E := by
+  classical
+  intro x hx hxe
+  have hn : ¬ DomainFree w (D x) := fun hfree => hx (domainFree_mono (hsub x) hfree)
+  have hD : nonfreeSize w (D x) ≤ semilatticeLevel w D :=
+    Finset.le_sup (f := fun z => nonfreeSize w (D z)) (Finset.mem_univ x)
+  have hcard : (D x).card ≤ (E x).card := by
+    simpa only [nonfreeSize,hn,ite_false,← hlevel,← hxe] using hD
+  have hEQ : E x = D x := Finset.eq_of_subset_of_card_le (hsub x) hcard
+  have hd : (D x).card = semilatticeLevel w D := hEQ ▸ hxe.trans hlevel
+  rw [hEQ]
+  exact h x hn hd
+
+/-- A maximal nonfree domain shrinks under every left translation. The
+    other domains are already below the level and remain below it. -/
+theorem semilatticeLevel_expanded_lt_of_maximal [DecidableEq A] [Fintype V]
     (hc : Term.Conservative w) (hw : WNU3 w) (D : V → Finset A)
-    (hconn : ∀ x, ¬ SemilatticeFree (fun _ : Unit => (D x : Set A)) w →
-      StronglyConnected (fun a b : D x => Step w a.val b.val))
+    (hconn : MaximalNonfreeConnected w D)
     (hn : 0 < semilatticeLevel w D) :
     semilatticeLevel w (expandedDomains (binary w) D) < semilatticeLevel w D := by
   classical
@@ -237,11 +259,61 @@ theorem semilatticeLevel_expanded_lt [DecidableEq A] [Fintype V]
   · simpa [nonfreeSize,hf] using hn
   have hd : ¬ DomainFree w (D x) := fun h =>
     hf (domainFree_mono (leftImage_subset hc a) h)
-  have hlt : ((D x).image (binary w a.val)).card < (D x).card :=
-    leftImage_card_lt hc hw (hconn x hd) (card_gt_one_of_not_free hd) a
   have hle : nonfreeSize w (D x) ≤ semilatticeLevel w D :=
     Finset.le_sup (f := fun y => nonfreeSize w (D y)) (Finset.mem_univ x)
   simp only [nonfreeSize,hd,ite_false] at hle
-  simpa [nonfreeSize,hf] using hlt.trans_le hle
+  have hlt : ((D x).image (binary w a.val)).card < semilatticeLevel w D := by
+    by_cases he : (D x).card = semilatticeLevel w D
+    · exact (leftImage_card_lt hc hw (hconn x hd he) (card_gt_one_of_not_free hd) a).trans_le hle
+    · exact Finset.card_image_le.trans_lt (lt_of_le_of_ne hle he)
+  simpa [nonfreeSize,hf] using hlt
+
+theorem semilatticeLevel_expanded_lt [DecidableEq A] [Fintype V]
+    (hc : Term.Conservative w) (hw : WNU3 w) (D : V → Finset A)
+    (hconn : ∀ x, ¬ SemilatticeFree (fun _ : Unit => (D x : Set A)) w →
+      StronglyConnected (fun a b : D x => Step w a.val b.val))
+    (hn : 0 < semilatticeLevel w D) :
+    semilatticeLevel w (expandedDomains (binary w) D) < semilatticeLevel w D :=
+  semilatticeLevel_expanded_lt_of_maximal hc hw D (fun x hx _ => hconn x hx) hn
+
+/-- A strand call can keep the level if it makes the maximal nonfree
+    domains connected. A Maróti test always decreases the level. -/
+noncomputable def branchRank [Fintype V] (w : A → A → A → A) (D : V → Finset A) : Nat := by
+  classical
+  exact 2 * semilatticeLevel w D + if MaximalNonfreeConnected w D then 0 else 1
+
+theorem branchRank_le [Fintype V] [Fintype A] (D : V → Finset A) :
+    branchRank w D ≤ 2 * Fintype.card A + 1 := by
+  classical
+  have hl := semilatticeLevel_le_card (w := w) D
+  unfold branchRank
+  split <;> omega
+
+theorem branchRank_lt_of_level_lt {U : Type*} [Fintype V] [Fintype U]
+    {D : V → Finset A} {E : U → Finset A} (h : semilatticeLevel w E < semilatticeLevel w D) :
+    branchRank w E < branchRank w D := by
+  classical
+  unfold branchRank
+  split <;> split <;> omega
+
+theorem branchRank_strand_lt {U : Type*} [Fintype V] [Fintype U]
+    {D : V → Finset A} {E : U → Finset A} (h : semilatticeLevel w E ≤ semilatticeLevel w D)
+    (hD : ¬ MaximalNonfreeConnected w D) (hE : MaximalNonfreeConnected w E) :
+    branchRank w E < branchRank w D := by
+  classical
+  simp only [branchRank,hE,ite_true,hD,ite_false]
+  omega
+
+theorem branchRank_restriction_le [Fintype V] {D E : V → Finset A} (hsub : ∀ x, E x ⊆ D x) :
+    branchRank w E ≤ branchRank w D := by
+  classical
+  have h := semilatticeLevel_mono (w := w) id hsub
+  by_cases he : semilatticeLevel w E = semilatticeLevel w D
+  · by_cases hD : MaximalNonfreeConnected w D
+    · have hE := maximalNonfreeConnected_of_restriction hD hsub he
+      simp [branchRank,he,hD,hE]
+    · simp [branchRank,he,hD]
+      split <;> omega
+  · exact (branchRank_lt_of_level_lt (lt_of_le_of_ne h he)).le
 
 end NspFormalization.FiniteCSPMarotiLevel
