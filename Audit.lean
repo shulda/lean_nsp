@@ -8737,3 +8737,7 @@ import NspFormalization
 #print axioms NspFormalization.StandardBatchCallBudget.rank_budget_bound
 #print axioms NspFormalization.StandardParentBatchController.solve_correct
 #print axioms NspFormalization.StandardParentBatchController.solve_calls
+#print axioms NspFormalization.FineEdgeBoundedRefinement.finite_edge_refinement_le_eight
+#print axioms NspFormalization.FineEdgeBoundedRefinement.pair_relIndex_le_eight
+#print axioms NspFormalization.ParentSearch.classCount_dedup
+#print axioms NspFormalization.ParentSearch.length_le_of_nodup_subset

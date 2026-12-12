@@ -902,3 +902,5 @@ import NspFormalization.StandardNativeStrictRowTrial
 import NspFormalization.RankOrderFromColour
 import NspFormalization.StandardBatchCallBudget
 import NspFormalization.StandardParentBatchController
+import NspFormalization.FineEdgeBoundedRefinement
+import NspFormalization.PartitionDistinctCounts
