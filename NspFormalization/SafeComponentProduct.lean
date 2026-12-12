@@ -1,4 +1,5 @@
 import NspFormalization.SafeComponentIndependence
+import NspFormalization.FiniteProductCorner
 
 namespace NspFormalization.SafeComponentProduct
 open OrderPlacement OrderPlacement.LocalOrder SafeComponentIndependence
@@ -594,48 +595,14 @@ theorem product_feasible [Finite S] [DecidableEq S]
     ∃ w, Valid L node cs w ∧ ∀ d ∈ ds, holds L node w d := by
   classical
   by_contra hb
-  let oracle (xs : List (Comparison B)) : Bool := decide (∃ w, Valid L node cs w ∧ ∀ d ∈ xs, holds L node w d)
-  have mono {xs ys : List (Comparison B)} (hsub : xs ⊆ ys) (hy : oracle ys = true) : oracle xs = true := by
-    obtain ⟨w,hw,hws⟩ := of_decide_eq_true hy
-    exact decide_eq_true ⟨w,hw,fun c hc => hws c (hsub hc)⟩
-  let bad := minimalFailed oracle ds
-  obtain ⟨hsub,hbad,hdel⟩ := minimalFailed_spec oracle (fun h => mono h) ds (decide_eq_false hb)
-  have fail : ¬ ∃ w, Valid L node cs w ∧ ∀ d ∈ bad, holds L node w d := of_decide_eq_false hbad
-  have rem (c : Comparison B) (hc : c ∈ bad) : ∃ w, Valid L node cs w ∧ ∀ d ∈ drop c bad, holds L node w d :=
-    of_decide_eq_true (hdel c hc)
-  have hnonempty : ∃ c ∈ bad, True := by
-    by_contra h
-    obtain ⟨w,hw⟩ := hbase
-    exact fail ⟨w,hw,fun c hc => (h ⟨c,hc,trivial⟩).elim⟩
-  obtain ⟨c,hc,_⟩ := hnonempty
-  have other : ∃ d ∈ bad, c.1 ≠ d.1 := by
-    by_contra h
-    obtain ⟨w,hw,hws⟩ := hfactor c.1
-    exact fail ⟨w,hw,fun d hd => hws d (hsub hd) (by
-      by_contra hn
-      exact h ⟨d,hd,Ne.symm hn⟩)⟩
-  obtain ⟨d,hd,hne⟩ := other
-  have hcne : c ≠ d := fun he => hne (congrArg Sigma.fst he)
-  let pre := drop c (drop d bad)
+  obtain ⟨pre,c,_,d,_,_,hne,⟨w,hw,hprew,hcw⟩,⟨z,hz,hprez,hdz⟩,hnoJoint⟩ :=
+    failed_product_corner Sigma.fst (Valid L node cs) (holds L node) ds hbase (fun c _ => hfactor c.1) hb
   let cs' := cs ++ pre.map (comparisonList L node)
-  obtain ⟨w,hw,hwc⟩ := rem d hd
-  obtain ⟨z,hz,hzd⟩ := rem c hc
-  have hcw : Valid L node cs' w ∧ holds L node w c :=
-    ⟨(append_iff L node cs w pre).mpr ⟨hw,fun t ht => hwc t (drop_subset _ _ ht)⟩,
-      hwc c ((mem_drop _ _ _).mpr ⟨hc,hcne⟩)⟩
-  have hdz : Valid L node cs' z ∧ holds L node z d :=
-    ⟨(append_iff L node cs z pre).mpr ⟨hz,fun t ht => hzd t
-      ((mem_drop _ _ _).mpr ⟨drop_subset _ _ (drop_subset _ _ ht),((mem_drop _ _ _).mp ht).2⟩)⟩,
-      hzd d ((mem_drop _ _ _).mpr ⟨hd,Ne.symm hcne⟩)⟩
-  obtain ⟨u,hu,huc,hud⟩ := two_feasible L node ref P hn hh hno hJ hsep cs' c d hne ⟨w,hcw⟩ ⟨z,hdz⟩
+  have hw' : Valid L node cs' w := (append_iff L node cs w pre).mpr ⟨hw,hprew⟩
+  have hz' : Valid L node cs' z := (append_iff L node cs z pre).mpr ⟨hz,hprez⟩
+  obtain ⟨u,hu,huc,hud⟩ := two_feasible L node ref P hn hh hno hJ hsep cs' c d hne ⟨w,hw',hcw⟩ ⟨z,hz',hdz⟩
   obtain ⟨hu₀,hus⟩ := (append_iff L node cs u pre).mp hu
-  apply fail ⟨u,hu₀,?_⟩
-  intro t ht
-  by_cases htc : t = c
-  · simpa [htc] using huc
-  by_cases htd : t = d
-  · simpa [htd] using hud
-  exact hus t ((mem_drop _ _ _).mpr ⟨(mem_drop _ _ _).mpr ⟨ht,htd⟩,htc⟩)
+  exact hnoJoint ⟨u,hu₀,hus,huc,hud⟩
 
 end Product
 end NspFormalization.SafeComponentProduct
