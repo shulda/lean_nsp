@@ -346,7 +346,8 @@ theorem final_exact [∀ s, Nonempty (X s)] [Nonempty (Sigma X)] (os : Order)
     (hE : ∀ b ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) b)
     (next : Packet A → Bool)
     (hn : ∀ K, next K = true ↔ K.1 ++ K.2 ∈ StandardIndexedCertificate.problem (mask H (prepend p ls)))
-    (hproduct : (StandardNativeRowFamily.assembly H p ls I).ProductRule (rawOrders H p I (orderAt os)))
+    (hproduct : (∃ g, (StandardNativeRowFamily.assembly H p ls I).base g) →
+      (StandardNativeRowFamily.assembly H p ls I).ProductRule (rawOrders H p I (orderAt os)))
     (hrows : ∀ d ∈ (StandardNativeOrientedAssembly.assembly H p ls I).displays,
       ((StandardNativeOrientedAssembly.assembly H p ls I).family d).StrictRows (orderAt os d)) :
     orientedNext (sortDirection H p) saved next (StandardRowOrder.compiled (os,I)) = true ↔
@@ -358,7 +359,8 @@ theorem final_exact [∀ s, Nonempty (X s)] [Nonempty (Sigma X)] (os : Order)
   · rintro ⟨_,g,hg,_⟩
     exact ⟨g,hg⟩
   · rintro ⟨g,hg⟩
+    have hbase : ∃ w, (StandardNativeRowFamily.assembly H p ls I).base w := ⟨g,hg.1⟩
     exact ⟨inferInstance,StandardNativePrepend.assemble_of_product H p ls I P hv extra hc he hs hI
-      done hb hprefix hP hE (orderAt os) ho ⟨g,hg.1⟩ hproduct hrows⟩
+      done hb hprefix hP hE (orderAt os) ho hbase (hproduct hbase) hrows⟩
 
 end NspFormalization.StandardNativeOrientedFinalSemantics
