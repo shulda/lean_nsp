@@ -17,6 +17,17 @@ variable [∀ s, Nonempty (X s)]
 
 open FineTableWNUBridge FiniteTermTheorem
 
+omit [Finite S] [DecidableEq S] [∀ s t, Finite (A.Colour s t)]
+  [∀ s, Countable (X s)] [∀ s, Nonempty (X s)] in
+/-- A common Siggers polymorphism of the realized fine table. Preserving
+    all unary lists is expressed by conservativity on each typed palette. -/
+def HasFineSiggers (A : Palette.{0, v, 0} S X) : Prop :=
+  ∃ g : (p : S × S) → (Fin 4 → Colour A p) → Colour A p,
+    (∀ p, Siggers (g p)) ∧ (∀ p (x : Fin 4 → Colour A p), ∃ i, g p x = x i) ∧
+    ∀ r (x : Fin 4 → ∀ i : (table A).Position r, Colour A ((table A).sort r i)),
+      (∀ k, (table A).holds r (x k)) →
+      (table A).holds r (fun i => g ((table A).sort r i) (fun k => x k i))
+
 omit [∀ s, Nonempty (X s)] in
 /-- For a nonhard template, the absence of ordered ranks characterizes
     conservative Siggers polymorphisms of its original fine table. -/
@@ -24,12 +35,7 @@ theorem fine_siggers_iff_no_ranks
     (hom : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
     (normal : ∀ I : S → Type v, TriangleNormal A I)
     (nonhard : ¬ NPHard (StandardNetwork.encoding A) (StandardNetwork.problem A)) :
-    (∃ g : (p : S × S) → (Fin 4 → Colour A p) → Colour A p,
-      (∀ p, Siggers (g p)) ∧ (∀ p (x : Fin 4 → Colour A p), ∃ i, g p x = x i) ∧
-      ∀ r (x : Fin 4 → ∀ i : (table A).Position r, Colour A ((table A).sort r i)),
-        (∀ k, (table A).holds r (x k)) →
-        (table A).holds r (fun i => g ((table A).sort r i) (fun k => x k i))) ↔
-      ¬ Nonempty (allHierarchy hom normal nonhard).Rank := by
+    HasFineSiggers A ↔ ¬ Nonempty (allHierarchy hom normal nonhard).Rank := by
   constructor
   · intro hs hr
     exact FineTableSiggersObstruction.no_siggers_of_nonempty_rank (allHierarchy hom normal nonhard) hr hs
