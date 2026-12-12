@@ -8720,3 +8720,8 @@ import NspFormalization
 #print axioms NspFormalization.UnaryRealAlgebraicity.fixed_without_coarsest
 #print axioms NspFormalization.StandardParentBatch.query_least
 #print axioms NspFormalization.StandardParentBatch.compile_valid
+#print axioms NspFormalization.SuccessiveHiddenAlignment.grid_of_bottom_injection
+#print axioms NspFormalization.SuccessiveHiddenAlignment.native_alignment
+#print axioms NspFormalization.RowSearch.Assembly.strictPlacement_of_rowPlacement
+#print axioms NspFormalization.RowSearch.Family.strictTrial_correct
+#print axioms NspFormalization.RowSearch.Family.strictTrial_calls

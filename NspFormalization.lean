@@ -892,3 +892,6 @@ import NspFormalization.StandardParentBatchPrefix
 import NspFormalization.StandardStrictRows
 import NspFormalization.SuccessiveHiddenSpokes
 import NspFormalization.StandardParentBatch
+import NspFormalization.SuccessiveHiddenAlignment
+import NspFormalization.StandardStrictRowPlacement
+import NspFormalization.StandardStrictRowTrial
