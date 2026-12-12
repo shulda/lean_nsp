@@ -8796,3 +8796,16 @@ import NspFormalization
 #print axioms NspFormalization.StandardIndexedTableReadout.compile_correct
 #print axioms NspFormalization.StandardIndexedTableReadout.wnu_of_native
 #print axioms NspFormalization.StandardIndexedTableReadout.polyTimeReducible
+#print axioms NspFormalization.StandardFiniteBatchReadout.compile_matches
+#print axioms NspFormalization.StandardFiniteBatchReadout.rank_matches
+#print axioms NspFormalization.StandardFiniteBatchReadout.native_rank
+#print axioms NspFormalization.StandardFiniteBatchSchedule.solve_levels
+#print axioms NspFormalization.StandardFiniteBatchSchedule.solve_native
+#print axioms NspFormalization.StandardFiniteBatchLeaf.leaf_correct
+#print axioms NspFormalization.StandardFiniteBatchEnumeration.mem_candidates
+#print axioms NspFormalization.StandardFiniteReadoutBounds.rank_card
+#print axioms NspFormalization.StandardFiniteBatchCandidate.actual_correct
+#print axioms NspFormalization.StandardFiniteBatchCandidate.coverage
+#print axioms NspFormalization.StandardFiniteBatchCandidate.certificate_iff
+#print axioms NspFormalization.StandardFiniteBatchCandidate.certificate_some
+#print axioms NspFormalization.StandardFiniteBatchCandidate.survivors_coverage
