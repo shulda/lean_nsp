@@ -21,28 +21,38 @@ private theorem apply_mem {R : Set (I → A)} (hR : IsPolymorphism (indexed w) R
     · exact hy
     · exact hz)
 
-/-- Transport a minority fork to a tuple with the same second value at the fork coordinate.
-The resulting tuple preserves the old entries wherever the two witnesses agree. -/
-theorem patch_minority (hw : IsGMM w) {R : Set (I → A)} (hR : IsPolymorphism (indexed w) R)
+/-- Transport a minority fork to a tuple with the same second value at the fork coordinate. -/
+def minorityPatch (w : A → A → A → A) (x y z : I → A) : I → A :=
+  fun j => w (x j) (x j) (w (x j) (z j) (y j))
+
+/-- The patch preserves the old entries wherever the two witnesses agree. -/
+theorem minorityPatch_spec (hw : IsGMM w) {R : Set (I → A)} (hR : IsPolymorphism (indexed w) R)
     {x y z : I → A} (hx : x ∈ R) (hy : y ∈ R) (hz : z ∈ R) (i : I)
     (hzi : z i = x i) (hi : OnPair w (y i) (x i) .minority) :
-    ∃ t ∈ R, t i = y i ∧ ∀ j, y j = z j → t j = x j := by
+    minorityPatch w x y z ∈ R ∧ minorityPatch w x y z i = y i ∧
+      ∀ j, y j = z j → minorityPatch w x y z j = x j := by
   let d := fun j => w (x j) (z j) (y j)
   have hd : d ∈ R := apply_mem hR hx hz hy
-  refine ⟨fun j => w (x j) (x j) (d j), apply_mem hR hx hx hd, ?_, ?_⟩
+  refine ⟨apply_mem hR hx hx hd, ?_, ?_⟩
   · have hm : w (x i) (x i) (y i) = y i := by
       simpa [pairValue, pairOp] using hi true true false
-    simp [d, hzi, hm]
+    simp [minorityPatch, hzi, hm]
   · intro j hj
     rcases hw (x j) (y j) with hm | hm
     · have h₁ : w (x j) (y j) (y j) = y j := by
         simpa [pairValue, pairOp] using hm false true true
       have h₂ : w (x j) (x j) (y j) = x j := by
         simpa [pairValue, pairOp] using hm false false true
-      simp [d, ← hj, h₁, h₂]
+      simp [minorityPatch, ← hj, h₁, h₂]
     · have h₁ : w (x j) (y j) (y j) = x j := by
         simpa [pairValue, pairOp] using hm false true true
-      simp [d, ← hj, h₁, gmm_idem hw]
+      simp [minorityPatch, ← hj, h₁, gmm_idem hw]
+
+theorem patch_minority (hw : IsGMM w) {R : Set (I → A)} (hR : IsPolymorphism (indexed w) R)
+    {x y z : I → A} (hx : x ∈ R) (hy : y ∈ R) (hz : z ∈ R) (i : I)
+    (hzi : z i = x i) (hi : OnPair w (y i) (x i) .minority) :
+    ∃ t ∈ R, t i = y i ∧ ∀ j, y j = z j → t j = x j :=
+  ⟨minorityPatch w x y z, minorityPatch_spec hw hR hx hy hz i hzi hi⟩
 
 /-- When a row agrees away from one majority coordinate, agreement on sets of at most
 two coordinates is enough to reconstruct agreement on the entire finite set. -/
