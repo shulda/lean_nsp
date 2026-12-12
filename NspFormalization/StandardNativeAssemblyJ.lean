@@ -1,5 +1,6 @@
 import NspFormalization.StandardNativeRowFamily
 import NspFormalization.FinitePower
+import NspFormalization.StandardNativeRowSignWindow
 
 namespace NspFormalization.StandardNativeAssemblyJ
 
@@ -161,5 +162,68 @@ theorem exact (o : Nat → List Nat) (hv : valid (n+2) (I.1 ++ I.2) = true)
     obtain ⟨i,_,hi⟩ := List.mem_flatMap.mp hmem
     obtain ⟨j,_,rfl⟩ := List.mem_map.mp hi
     exact ⟨g,hg,rfl⟩
+
+include hp hc he hs in
+/-- Moving a base witness with its internal display diagrams fixed
+    preserves the intermediate instance and all its strict comparisons. -/
+theorem kept_by_display_colours (o : Nat → List Nat) (ho : (assembly H p ls I).Valid o)
+    (g z : Values X) (hg : (assembly H p ls I).J o g) (hz : Base H p ls I z)
+    (hkeep : ∀ a ∈ occurrences I, ∀ b ∈ occurrences I, display a.2 = display b.2 →
+      A.colour a.1 b.1 (z a.1 a.2) (z b.1 b.2) = A.colour a.1 b.1 (g a.1 a.2) (g b.1 b.2)) :
+    (assembly H p ls I).J o z ∧
+      ∀ d, ∀ x ∈ active I d, ∀ y ∈ active I d,
+        (signAt H p I z d x y = .lt ↔ signAt H p I g d x y = .lt) := by
+  have signs (d : Nat) (x : Nat) (hx : x ∈ active I d) (y : Nat) (hy : y ∈ active I d) :
+      (signAt H p I z d x y = .eq → signAt H p I g d x y = .eq) ∧
+      (signAt H p I z d x y = .lt ↔ signAt H p I g d x y = .lt) := by
+    obtain ⟨hd,a,ha,had,hax⟩ := (active_iff I d x).mp hx
+    obtain ⟨_,b,hb,hbd,hby⟩ := (active_iff I d y).mp hy
+    have hc' := hkeep a ha b hb (had.trans hbd.symm)
+    have hzg := signs_of_colour H p ls I P hp extra hc he hs d z g hz hg.1 a b ha hb hd had hbd hc'
+    have hgz := signs_of_colour H p ls I P hp extra hc he hs d g z hg.1 hz a b ha hb hd had hbd hc'.symm
+    rw [hax,hby] at hzg hgz
+    exact ⟨hzg.1.mp,hzg.2,hgz.2⟩
+  refine ⟨⟨hz,?_,?_⟩,fun d x hx y hy => (signs d x hx y hy).2⟩
+  · intro d hd x hx y hy hn h
+    exact hg.2.1 d hd x hx y hy hn ((signs d x hx y hy).1 h)
+  · intro d hd x y before h
+    obtain ⟨hx,hy⟩ := before.members
+    have hx' := ((ho d hd).2 x).mp hx
+    have hy' := ((ho d hd).2 y).mp hy
+    exact StandardNativeRowSignWindow.spokes_of_display I d x y g z hkeep
+      (hg.2.2 d hd x y before ((signs d x hx' y hy').2.mp h))
+
+open StandardNativeRowSignWindow (displayLabel ordered_domain base_of_window_motion)
+open StandardNativeRowCompleteness (reassemble)
+open StandardNativeDisplayWindows (LevelMove)
+open StandardProtectedLevelMotion (config)
+open StandardWindowAudit (Protected ProtectedRel)
+
+include hp hc he hs in
+/-- The window motion used for fixed-terminal guards preserves the actual
+    intermediate network and each of its additional in-display comparisons. -/
+theorem kept_by_native_window_motion (o : Nat → List Nat) (ho : (assembly H p ls I).Valid o)
+    (done : List (Level (A := A))) (hb : ∀ q ∈ done, StandardHierarchyPrefix.Before q p)
+    (hprefix : ∀ i, ls i ∈ done)
+    (hP : Protected (done.map (config H)) P)
+    (hE : ∀ b ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) b)
+    (g : Values X) (hg : (assembly H p ls I).J o g) (z : Assignment (RowVar I) X)
+    (hmove : LevelMove (orderedAtlas H p) (displayLabel I) (values I g) z) :
+    let w := reassemble I g z
+    (assembly H p ls I).J o w ∧
+      ∀ d, ∀ x ∈ active I d, ∀ y ∈ active I d,
+        (signAt H p I w d x y = .lt ↔ signAt H p I g d x y = .lt) := by
+  have move : LevelMove (levelAtlas H p) (displayLabel I) (values I g) z := by
+    refine ⟨?_,hmove.parent,hmove.absent,?_⟩
+    · intro k q s i
+      exact (ordered_domain H p k q s _).symm.trans
+        ((hmove.domain k q s i).trans (ordered_domain H p k q s _))
+    · intro i j h
+      apply hmove.colour i j
+      refine h.imp_right ?_
+      rintro hn ⟨k,q,hi,hj⟩
+      exact hn ⟨k,q,(ordered_domain H p k q i.1 _).mp hi,(ordered_domain H p k q j.1 _).mp hj⟩
+  obtain ⟨hw,hcol⟩ := base_of_window_motion H p ls I P hp done hb hprefix extra hs hP hE g hg.1 z move
+  exact kept_by_display_colours H p ls I P hp extra hc he hs o ho g _ hg hw hcol
 
 end NspFormalization.StandardNativeAssemblyJ

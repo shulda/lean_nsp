@@ -81,6 +81,34 @@ variable (hP : Protected (done.map (config H)) P)
 variable (hpE : ∀ b ∈ extra.map Constraint.rel, ProtectedRel ((p :: done).map (config H)) b)
 
 include hv hb hprefix hs hP hpE in
+/-- Moving whole displays in their charts retains base feasibility and
+    their internal fine diagrams, including under prescribed bounds. -/
+theorem base_of_window_motion (g : Values X) (hg : Base H p ls I g)
+    (z : Assignment (RowVar I) X)
+    (hm : StandardNativeDisplayWindows.LevelMove (levelAtlas H p) (displayLabel I) (values I g) z) :
+    let h := reassemble I g z
+    Base H p ls I h ∧
+      ∀ a ∈ occurrences I, ∀ b ∈ occurrences I, display a.2 = display b.2 →
+        A.colour a.1 b.1 (h a.1 a.2) (h b.1 b.2) = A.colour a.1 b.1 (g a.1 a.2) (g b.1 b.2) := by
+  dsimp only
+  let h := reassemble I g z
+  have hon (a : Tag S) (ha : a ∈ occurrences I) : h a.1 a.2 = z a.1 (varOf (I.1 ++ I.2) a.1 a.2 ha) :=
+    reassemble_on I g z a.1 (varOf _ a.1 a.2 ha)
+  have he (a : Tag S) (ha : a ∈ occurrences I) (b : Tag S) (hb : b ∈ occurrences I)
+      (hd : display a.2 = display b.2) :
+      A.colour a.1 b.1 (h a.1 a.2) (h b.1 b.2) = A.colour a.1 b.1 (g a.1 a.2) (g b.1 b.2) := by
+    rw [hon a ha,hon b hb]
+    let i : Sigma (RowVar I) := ⟨a.1,varOf _ a.1 a.2 ha⟩
+    let j : Sigma (RowVar I) := ⟨b.1,varOf _ b.1 b.2 hb⟩
+    exact hm.colour i j (Or.inl ((displayLabel_eq I i j).mpr hd))
+  have hmove := row_move_of_windows H p I hm
+  have hwithin := within_reassemble H p I baseRow hmove
+  refine ⟨⟨?_,(oldMask_kept H p I ls (fun i => hb _ (hprefix i)) hwithin).mp hg.2.1,
+    lists_kept H p I baseRow P hv done hb extra hs hP hpE hmove hg.2.2⟩,he⟩
+  · intro k a ha b hbm hd hch hstrict
+    exact hg.1 k a ha b hbm hd hch ((H.strict_fine (he a ha b hbm hd)).mp hstrict)
+
+include hv hb hprefix hs hP hpE in
 /-- Move a base witness into disjoint windows, retaining its entire fine
     diagram inside each display and the actual domains of all charts. -/
 theorem place_base_windows (g : Values X) (hg : Base H p ls I g) :
@@ -96,19 +124,8 @@ theorem place_base_windows (g : Values X) (hg : Base H p ls I g) :
   let h := reassemble I g z
   have hon (a : Tag S) (ha : a ∈ occurrences I) : h a.1 a.2 = z a.1 (varOf (I.1 ++ I.2) a.1 a.2 ha) :=
     reassemble_on I g z a.1 (varOf _ a.1 a.2 ha)
-  have he (a : Tag S) (ha : a ∈ occurrences I) (b : Tag S) (hb : b ∈ occurrences I)
-      (hd : display a.2 = display b.2) :
-      A.colour a.1 b.1 (h a.1 a.2) (h b.1 b.2) = A.colour a.1 b.1 (g a.1 a.2) (g b.1 b.2) := by
-    rw [hon a ha,hon b hb]
-    let i : Sigma (RowVar I) := ⟨a.1,varOf _ a.1 a.2 ha⟩
-    let j : Sigma (RowVar I) := ⟨b.1,varOf _ b.1 b.2 hb⟩
-    exact hm.colour i j (Or.inl ((displayLabel_eq I i j).mpr hd))
-  have hmove := row_move_of_windows H p I hm
-  have hwithin := within_reassemble H p I baseRow hmove
-  refine ⟨h,⟨?_,(oldMask_kept H p I ls (fun i => hb _ (hprefix i)) hwithin).mp hg.2.1,
-    lists_kept H p I baseRow P hv done hb extra hs hP hpE hmove hg.2.2⟩,he,?_,?_⟩
-  · intro k a ha b hbm hd hch hstrict
-    exact hg.1 k a ha b hbm hd hch ((H.strict_fine (he a ha b hbm hd)).mp hstrict)
+  obtain ⟨hb',he⟩ := base_of_window_motion H p ls I P hv done hb hprefix extra hs hP hpE g hg z hm
+  refine ⟨h,hb',he,?_,?_⟩
   · intro k q a ha
     rw [ordered_domain H p,ordered_domain H p,hon a ha]
     exact hm.domain k q a.1 (varOf _ a.1 a.2 ha)

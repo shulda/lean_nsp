@@ -1,4 +1,4 @@
-import NspFormalization.StandardGroupedSearch
+import NspFormalization.StandardCopiedLeaf
 import NspFormalization.StandardFiniteDetachmentEndgame
 import NspFormalization.ZeroRankSiggers
 import NspFormalization.FineTableSiggersObstruction
@@ -8,7 +8,7 @@ namespace NspFormalization.StandardAsymmetricDichotomy
 open BinaryExtraction Cslib.Complexity
 open HierarchicalRankCoverage
 open StandardFiniteDetachmentEndgame (Side sidePalette)
-open StandardGroupedSearch (GeometricAssumptions)
+open StandardGroupedSearch (GeometricAssumptions DisplaySchedule)
 
 universe v
 variable {S : Type} {X : S → Type v} {A : Palette.{0,v,0} S X}
@@ -72,5 +72,24 @@ theorem dichotomy
   obtain ⟨s⟩ := hne
   exact native_mem_P ⟨⟨s, Classical.choice (inferInstance : Nonempty (X s.val))⟩⟩
     hom' normal' nonhard' hfinite (hgeometry hom' normal' nonhard')
+
+/-- With the actual leaf discharged, only display correctness on the
+    nonzero-rank infinite restriction and finite CSP tractability remain. -/
+theorem dichotomy_of_display
+    (normal : ∀ I : S → Type v, TriangleNormal A I)
+    (hom : ∀ I : S → Type v, ExtendsFiniteIsomorphisms A I)
+    (hfinite : FineWNUCertificate.FiniteWNUTractability)
+    (hdisplay :
+      ∀ (hom' : ∀ I : Side X false → Type v,
+        ExtendsFiniteIsomorphisms (sidePalette A false) I)
+      (normal' : ∀ I : Side X false → Type v, TriangleNormal (sidePalette A false) I)
+      (nonhard' : ¬ NPHard (StandardNetwork.encoding (sidePalette A false))
+        (StandardNetwork.problem (sidePalette A false))),
+        Nonempty (allHierarchy hom' normal' nonhard').Rank → DisplaySchedule hom' normal' nonhard') :
+    StandardNetwork.problem A ∈ P (StandardNetwork.encoding A) ∨
+    NPComplete (StandardNetwork.encoding A) (StandardNetwork.problem A) := by
+  apply dichotomy normal hom hfinite
+  intro hom' normal' nonhard' hr
+  exact ⟨hdisplay hom' normal' nonhard' hr,StandardCopiedLeaf.copies_available hom' normal' nonhard'⟩
 
 end NspFormalization.StandardAsymmetricDichotomy
