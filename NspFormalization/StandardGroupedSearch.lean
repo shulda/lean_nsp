@@ -156,7 +156,11 @@ theorem solveLevels_correct
     (F : StandardCertificateTime.Input A) :
     solveLevels step leaf 0 L (StandardSearchRecursion.inputPacket
       (StandardSearchRecursion.rootInput F)) = true ↔ F ∈ StandardNetwork.problem A := by
-  have h := solveSuffix_correct H L step hstep leaf hl [] L rfl
+  have h : DecidesOn (ProtectedRel ([] : List (RankConfig.{v,v} A)))
+      (StandardHierarchyPrefix.mask H (processed L 0)) (solveLevels step leaf 0 L) := by
+    have he := solveSuffix_correct H L step hstep leaf hl [] L rfl
+    rw [List.length_nil] at he
+    exact he
   have hr : StandardSearchRecursion.RootMask (StandardHierarchyPrefix.mask H (processed L 0)) :=
     fun s t rel x y => (StandardHierarchyPrefix.empty_mask H (processed L 0) s t rel _).mpr ⟨x,y,rfl⟩
   have hc : HardOK (ProtectedRel ([] : List (StandardSearchRecursion.RankConfig.{v,v} A)))

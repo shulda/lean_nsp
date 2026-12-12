@@ -71,7 +71,9 @@ theorem runTrace_eq (oracle : Packet A → Tests S → Bool) (probeFuel fuel : N
           · simp only [List.length_cons, List.length_map]
             omega
         · rename_i q hq
-          rw [hq, ← ih (StandardParentBatchController.merge I q)]
+          rw [hq]
+          dsimp only
+          rw [← ih (StandardParentBatchController.merge I q)]
           apply Prod.ext
           · rfl
           · simp only [List.length_cons, List.length_append, List.length_map]

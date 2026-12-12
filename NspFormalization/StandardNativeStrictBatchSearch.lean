@@ -1,4 +1,4 @@
-import NspFormalization.StandardParentBatchController
+import NspFormalization.StandardNativeStrictBatchRank
 import NspFormalization.StandardParentBatchDisplay
 import NspFormalization.StandardNativeProductSchedule
 import NspFormalization.StandardNativeStrictChild
@@ -14,6 +14,7 @@ open StandardSearchRecursion (Decides flat semanticOracle semanticOracle_correct
 open StandardWindowAudit (ProtectedRel)
 open StandardNativeDisplayUniformOrientation (sortDirection)
 open StandardNativeOrientedQueries (orientedNext reflectName)
+open StandardNativeStrictBatchRank (answer rankRun)
 open StandardGroupedSearch (processed prefix_mem processed_append processed_injective processed_image)
 open Cslib.Logic.PL (Constraint)
 
@@ -32,24 +33,6 @@ local instance rootFinite : Finite (H).RootType :=
   HierarchicalRankCoverage.all_root_finite hom normal nonhard
 local instance properFinite (k : ActualCutForest.CutIndex.Kind A) : Finite ((H).ProperType k) :=
   HierarchicalRankCoverage.all_proper_finite hom normal nonhard k
-
-noncomputable def answer (p : Level (A := A)) (n : Nat) (next : Packet A → Bool)
-    (I : Packet A) (E : StandardParentBatch.Tests S) : Bool :=
-  let raw := StandardParentBatch.compile (levelScope H p) (levelComponent H p) I E
-  StandardStrictChildController.solve n (orientedNext (sortDirection H p) raw next) raw
-
-/-- The guarded native rank uses the strict-row solver for each batched
-    parent request. Its second projection counts those requests. -/
-noncomputable def rankRun (p : Level (A := A)) (n : Nat) (next : Packet A → Bool)
-    (J : Packet A) : Bool × Nat :=
-  StandardParentBatchController.solve (levelScope H p) n (answer hom normal nonhard p n next) J
-
-omit [∀ s, Nonempty (X s)] in
-theorem rankRun_calls (p : Level (A := A)) (n : Nat) (next : Packet A → Bool) (J : Packet A) :
-    let m := StandardParentPartitionState.count (levelScope H p) (StandardParentPartitionState.initial J)
-    (rankRun hom normal nonhard p n next J).2 ≤ (m+1)*(StandardParentBatch.budget (m^2)+2) :=
-  StandardParentBatchController.solve_calls (levelScope H p) (d := n)
-    (answer hom normal nonhard p n next) J
 
 /-- Correctness of one stage of the actual hierarchy with both of the
     shorter search procedures. The protection predicate is the one
@@ -82,6 +65,8 @@ theorem scheduled_rank_correct (hp : Nonempty (Sigma X))
   have hbefore (q : Level (A := A)) (hq : q ∈ done) : Before q p :=
     (List.pairwise_append.mp (hL ▸ ho)).2.2 q hq p List.mem_cons_self
   intro J hJ
+  change (StandardParentBatchController.solve R done.length
+    (answer hom normal nonhard p done.length next) J).1 = true ↔ flat J ∈ problem M
   apply StandardParentBatchController.solve_correct R M _ hp (allowed := HardOK B)
     (fun I q hI => (StandardProtectedOracle.hard_relabel _ I).mpr hI) _ _
     J ((StandardProtectedOracle.hard_parent_initial J).mpr hJ)

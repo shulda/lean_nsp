@@ -68,7 +68,11 @@ private theorem read_mapped (xs : List Nat) (d e : Nat) :
     orderAt (xs.map (fun x => (d,x))) e = if d = e then xs else [] := by
   induction xs with
   | nil => by_cases h : d = e <;> simp [orderAt,h]
-  | cons x xs ih => by_cases h : d = e <;> (simp [orderAt,h] at ih ⊢; exact ih)
+  | cons x xs ih =>
+    by_cases h : d = e
+    · simp [orderAt,h] at ih ⊢
+      exact ih
+    · simp [orderAt,h] at ih ⊢
 
 private theorem read_absent (os : Order) (ds : List Nat) (e : Nat)
     (hs : ∀ k ∈ os, k.1 ∈ ds) (he : e ∉ ds) : orderAt os e = [] := by

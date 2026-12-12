@@ -1,4 +1,5 @@
-import NspFormalization.StandardNativeStrictBatchSearch
+import NspFormalization.StandardNativeStrictBatchRank
+import NspFormalization.StandardStrictChildCallBounds
 import NspFormalization.StandardParentBatchTrace
 import NspFormalization.StandardBatchVariableBounds
 import NspFormalization.StandardBatchCallBudget
@@ -9,11 +10,11 @@ open BinaryExtraction Cslib.Complexity HierarchicalProjectionReadout
 open StandardIndexEncoding StandardParentQueries StandardHierarchyPrefix
 open StandardNativeDisplayUniformOrientation (sortDirection)
 open StandardNativeOrientedQueries (orientedNext)
-open StandardNativeStrictBatchSearch (rankRun answer)
+open StandardNativeStrictBatchRank (rankRun answer)
 open StandardRowQueries (occurrences)
 open StandardParentBatchTrace (Request solveTrace traceWeight)
 open StandardBatchCallBudget
-open StandardBatchVariableBounds (variables)
+open StandardBatchVariableBounds (variableCount)
 
 universe v
 
@@ -32,7 +33,7 @@ local instance properFinite (k : ActualCutForest.CutIndex.Kind A) : Finite ((H).
 
 noncomputable def childCalls (p : Level (A := A)) (n : Nat) (next : Packet A → Bool)
     (I : Packet A) (E : StandardParentBatch.Tests S) : Nat :=
-  let raw := StandardParentBatchDisplay.compiled H p I E
+  let raw := StandardParentBatch.compile (levelScope H p) (levelComponent H p) I E
   StandardStrictChildController.runCalls n (orientedNext (sortDirection H p) raw next)
     ((occurrences raw).length+1) (StandardChildController.start raw)
 
@@ -57,21 +58,21 @@ theorem countedRank_result (p : Level (A := A)) (n : Nat) (next : Packet A → B
 /-- The product bound is in distinct input variables, including when
     the same variable occurs in many lists. -/
 theorem rankCalls_le (p : Level (A := A)) (n : Nat) (next : Packet A → Bool) (J : Packet A) :
-    rankCalls hom normal nonhard p n next J ≤ parentBudget (variables J)*childBudget (variables J) := by
+    rankCalls hom normal nonhard p n next J ≤ parentBudget (variableCount J)*childBudget (variableCount J) := by
   let R := levelScope H p
   let oracle := answer hom normal nonhard p n next
   by_cases hv : valid n (J.1 ++ J.2) = true
   · have hb := StandardBatchVariableBounds.parent_initial_le R J hv
     apply (StandardParentBatchTrace.solveTrace_weight_le R n oracle J
-      (childCalls hom normal nonhard p n next) (childBudget (variables J)) ?_).trans
+      (childCalls hom normal nonhard p n next) (childBudget (variableCount J)) ?_).trans
       (Nat.mul_le_mul_right _ (parentBudget_mono hb))
     intro req hreq
     obtain ⟨hreq_valid,hreq_tests⟩ := StandardParentBatchTrace.solveTrace_valid R n oracle J req hreq
-    let raw := StandardParentBatchDisplay.compiled H p req.1 req.2
+    let raw := StandardParentBatch.compile R (levelComponent H p) req.1 req.2
     have hr_valid : valid (n+1) (raw.1 ++ raw.2) = true :=
       StandardParentBatch.compile_valid R _ hreq_tests hreq_valid
     have hb_raw := StandardBatchVariableBounds.child_initial_le raw hr_valid
-    have hb_req : variables raw ≤ variables J := by
+    have hb_req : variableCount raw ≤ variableCount J := by
       have hh := StandardBatchVariableBounds.compiled_le R (levelComponent H p) req.1 req.2 hreq_valid hreq_tests
       rw [StandardParentBatchTrace.solveTrace_original R n oracle J req hreq] at hh
       exact hh
@@ -83,7 +84,7 @@ theorem rankCalls_le (p : Level (A := A)) (n : Nat) (next : Packet A → Bool) (
     invocations at one rank of the native strict-row batched solver. -/
 theorem countedRank_calls (p : Level (A := A)) (n : Nat) (next : Packet A → Bool) (J : Packet A) :
     (countedRank hom normal nonhard p n next J).2 ≤
-      4*(variables J+1)^4*(StandardParentBatch.budget (variables J+1)+1) :=
-  (rankCalls_le hom normal nonhard p n next J).trans (rank_budget_bound (variables J))
+      4*(variableCount J+1)^4*(StandardParentBatch.budget (variableCount J+1)+1) :=
+  (rankCalls_le hom normal nonhard p n next J).trans (rank_budget_bound (variableCount J))
 
 end NspFormalization.StandardNativeStrictBatchBounds
